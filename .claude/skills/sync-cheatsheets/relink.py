@@ -69,8 +69,8 @@ def check():
             if not os.path.exists(h):
                 print('BROKEN', f, '->', h)
                 bad += 1
-        if 'claude.ai/' in s:
-            print('claude.ai link left in', f)
+        if re.search(r'claude\.ai/(?:code/)?artifact/', s):    # artifact links only: install URLs and the like are fine
+            print('claude.ai artifact link left in', f)
             bad += 1
     print(len(files), 'files; problems:', bad)
     sys.exit(1 if bad else 0)
