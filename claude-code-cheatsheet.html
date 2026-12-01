@@ -952,21 +952,21 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: 'Claude Code Cheatsheet',
   lang: 'bash',
-  lede: 'Claude Code is Anthropic’s coding agent: it reads your repo, runs commands and edits files from your terminal, your IDE or CI. This sheet covers **everyday use**: asking and steering, keeping long sessions sharp, setting up a repo (CLAUDE.md, permissions, settings), extending it with skills, subagents, hooks and MCP, and running it in scripts and CI. **Words you need** explains every term in one line.',
+  lede: 'Claude Code is Anthropic’s coding agent: it reads your repo, runs commands and edits files from your terminal, your IDE or CI. This sheet covers **everyday use**: asking and steering, keeping long sessions sharp, setting up a repo (CLAUDE.md, permissions, settings), extending it with skills, subagents, hooks and MCP, and running it in scripts and CI. A picture opens every section, the main flows step through one action at a time, and **Words you need** explains every term in one line.',
   now: { label: 'What this sheet covers', items: [
-    { tone: 'g', t: 'Claude Code 2.1.332', d: 'The latest release (25 Nov 2026); the stable channel is on 2.1.326. Facts checked on 29 Nov 2026.' },
+    { tone: 'g', t: 'Claude Code 2.1.333', d: 'The latest release (30 Nov 2026); the stable channel is on 2.1.330. Versions checked on 1 Dec 2026, other facts on 29 Nov 2026.' },
     { tone: 'a', t: 'Auto mode by default', d: 'Since 2.1.283 interactive sessions start in auto mode where your model and organization allow it. `Shift+Tab` changes mode.' },
     { tone: 'b', t: 'Advice vs. enforcement', d: '`CLAUDE.md` and skills are instructions Claude follows. Permission rules and hooks are enforced by Claude Code itself.' }
   ] },
   map: 'Six groups in the order you meet them: get started, daily work, long sessions, set up a repo, extend it, then automate and fix.',
-  tryIt: 'Step through one turn in **How it works**, test commands against permission rules in **PERM**, flip the two-state diagrams, and use the pickers to find a command, a feature or a fix.',
+  tryIt: 'Step through one turn in **How it works**, one MCP call in **MCP** and one `@claude` run in **CI**; test commands against permission rules in **PERM**; flip the two-state diagrams; and use the pickers to find a command, a feature or a fix.',
   search: {
     placeholder: 'Search commands, keys and files: “/compact”, “rewind”, “hook”',
     hint: 'a command, a key or a file: “/rewind”, “Shift+Tab”, “settings.json”.',
     empty: 'Try a command (“/clear”), a key (“Esc”) or a file (“CLAUDE.md”).'
   },
   foot: [
-    'Claude Code Cheatsheet: {count}. Claude Code 2.1.332 (latest channel; stable 2.1.326) with Opus 5.5, Sonnet 5.5 and Haiku 5.5. Facts checked against the official docs at [code.claude.com/docs](https://code.claude.com/docs/en/overview) on 29 Nov 2026. Commands and defaults change often: `/release-notes` shows what is new in your version.',
+    'Claude Code Cheatsheet: {count}. Claude Code 2.1.333 (latest channel; stable 2.1.330) with Opus 5.5, Sonnet 5.5 and Haiku 5.5. Facts checked against the official docs at [code.claude.com/docs](https://code.claude.com/docs/en/overview) on 29 Nov 2026; release versions and the 2.1.333 changelog on 1 Dec 2026. Commands and defaults change often: `/release-notes` shows what is new in your version.',
     'See also: [React & JavaScript Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/react-javascript-cheatsheet.html), [.NET Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/dotnet-cheatsheet.html), [Docker & Kubernetes Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/docker-kubernetes-cheatsheet.html).'
   ],
   prog: {
@@ -1101,17 +1101,20 @@ window.NCS_GROUPS = [
 /* "I want to…" rows on the map: [task, hint, [card ids]]. The first card decides the group. */
 window.NCS_TASKS = [
   ['See what happens in one turn', 'tools, permissions, hooks', ['core-turn']],
+  ['See how the parts fit together', 'one picture', ['terms-map', 'core-turn']],
   ['Look up a Claude Code term', 'glossary', ['terms-core', 'terms-setup', 'terms-ext']],
-  ['Install Claude Code', 'one command', ['inst-steps', 'inst-ways']],
+  ['Install Claude Code', 'one command', ['inst-path', 'inst-steps', 'inst-ways']],
   ['Update, or pick a release channel', 'claude update', ['inst-update']],
   ['Sign in with an API key or a cloud provider', 'accounts', ['inst-accounts']],
+  ['See what /, ! and @ do', 'the prompt box', ['keys-map', 'keys-prefix']],
   ['Point Claude at a file or a screenshot', '@ and Ctrl+V', ['keys-prefix', 'keys-at']],
   ['Stop Claude, or switch mode', 'Esc, Shift+Tab', ['keys-main']],
   ['Type a new line in a prompt', 'Shift+Enter, Ctrl+J', ['keys-multi']],
   ['Write a prompt that works the first time', 'files, scope, a check', ['prompt-before-after', 'prompt-loop']],
   ['Recover when a session goes in circles', '/clear and re-prompt', ['prompt-correct']],
   ['Commit, branch and open a PR', 'just ask', ['prompt-git']],
-  ['Plan a change before any edit', 'plan mode', ['plan-flow', 'plan-approve']],
+  ['Plan a change before any edit', 'plan mode', ['plan-map', 'plan-flow', 'plan-approve']],
+  ['Know which command to use when', 'a task, in commands', ['cmd-day', 'cmd-all']],
   ['Find the right command', 'the / menu', ['cmd-pick', 'cmd-all']],
   ['Review my changes before I commit', '/diff, /code-review', ['cmd-skills', 'cmd-pick']],
   ['See what fills the context window', '/context', ['ctx-commands', 'ctx-fill']],
@@ -1120,13 +1123,14 @@ window.NCS_TASKS = [
   ['Undo Claude’s last change', 'Esc Esc', ['rew-menu', 'rew-what']],
   ['Continue yesterday’s session', 'claude -c, claude -r', ['sess-cmds', 'sess-life']],
   ['Try an idea without losing my session', '/branch', ['sess-life', 'sess-cmds']],
-  ['Switch model or effort', '/model, /effort', ['model-aliases', 'model-effort']],
+  ['Switch model or effort', '/model, /effort', ['model-dials', 'model-aliases', 'model-effort']],
   ['Spend fewer tokens', '/usage', ['model-cost']],
   ['Write a good CLAUDE.md', '/init, under 200 lines', ['mem-file', 'mem-incl']],
   ['Give one folder its own rules', '.claude/rules', ['mem-rules']],
   ['Use an existing AGENTS.md', 'no extra file', ['mem-agents']],
   ['See or turn off auto memory', '/memory', ['mem-auto']],
   ['Choose a permission mode', 'Manual, auto, plan', ['mode-all', 'mode-flow']],
+  ['See which permission rule wins', 'deny, ask, allow', ['perm-order', 'perm-test']],
   ['Check whether a rule matches a command', 'wildcards', ['perm-test', 'perm-bash']],
   ['Get fewer permission prompts', 'allow rules', ['perm-fewer', 'perm-json']],
   ['Stop Claude reading secrets', 'deny Read', ['perm-other', 'perm-json']],
@@ -1140,16 +1144,18 @@ window.NCS_TASKS = [
   ['Format every file Claude edits', 'PostToolUse', ['hook-format']],
   ['Block edits to .env', 'PreToolUse, exit 2', ['hook-protect', 'hook-exit']],
   ['Get a desktop alert when Claude needs me', 'Notification hook', ['hook-more']],
+  ['See what happens when Claude uses an MCP tool', 'step by step', ['mcp-walk']],
   ['Connect GitHub, Sentry or a database', 'claude mcp add', ['mcp-add', 'mcp-scope']],
   ['Share MCP servers with the team', '.mcp.json', ['mcp-json']],
   ['Install a plugin', '/plugin', ['plug-install', 'plug-scope']],
   ['Run Claude from a script', 'claude -p', ['head-basic', 'head-flags']],
   ['Get JSON out of Claude', '--output-format json', ['head-json']],
   ['Run one change over many files', 'a loop or /batch', ['head-loop']],
-  ['Answer @claude in issues and PRs', 'GitHub Action', ['ci-mention', 'ci-flow']],
+  ['Answer @claude in issues and PRs', 'GitHub Action', ['ci-walk', 'ci-mention']],
   ['Review every pull request automatically', 'prompt input', ['ci-review']],
   ['Run two sessions without conflicts', 'claude -w', ['par-w', 'par-tree']],
   ['Let Claude keep going until the tests pass', '/goal', ['par-goal']],
+  ['Find where a problem comes from', 'five layers', ['dbg-map', 'dbg-tools']],
   ['Fix a setup that stopped working', '/doctor, --safe-mode', ['dbg-pick', 'dbg-tools']],
   ['Test a hook by hand', 'pipe sample JSON', ['dbg-hook-test']]
 ];
@@ -1157,11 +1163,11 @@ window.NCS_TASKS = [
 /* ===== [10-start.js] Group: Start here ===== */
 window.NCS.push({
   id: 'core', code: 'CORE', name: 'How it works',
-  blurb: 'Claude Code is an **agent**: a program that lets Claude read files, run commands and edit code in your project, in a loop, until the task is done. You describe the goal; Claude gathers context, acts, checks the result and repeats. You can watch, steer, or step away.',
+  blurb: 'Claude Code is an **agent**: Claude working in your project through a program on your computer. Like a teammate at your keyboard, it reads files, runs commands and edits code, one step at a time, until the task is done. You say what you want, and you decide what it may do without asking.',
   short: [
-    'A **turn** is one prompt plus every action Claude takes for it; each action is a **tool call**.',
-    'Claude Code (the program) checks every tool call against your **permissions** before it runs.',
-    'Everything Claude reads lands in one **context window**: keep it lean and Claude stays sharp.'
+    'A **turn** is one prompt and everything Claude does for it. Each action is a **tool call**.',
+    'Every tool call passes your **permission** checks before it runs.',
+    'All Claude can see is its **context window**. Keep it lean and Claude stays sharp.'
   ],
   blocks: [
     { k: 'widget', id: 'core-turn', w: 'walk', t: 'One turn, step by step', minw: 560,
@@ -1215,13 +1221,35 @@ add input validation to the sign-up form, then run the tests`,
 
 window.NCS.push({
   id: 'terms', code: 'TERMS', name: 'Words you need',
-  blurb: 'Every Claude Code word on this page, in one plain line. The **See** column names the section that explains it.',
+  blurb: 'Every Claude Code word on this page, in one plain line. The picture shows where each one lives; the **See** column names the section that explains it.',
   short: [
-    '**Session**: one saved conversation in one folder. **Turn**: one prompt and everything Claude does for it.',
-    '**Context window**: everything Claude can see right now. When it fills, **compaction** summarises it.',
-    '**CLAUDE.md** and **skills** are instructions; **permissions** and **hooks** are enforced rules.'
+    '**Session**: one saved conversation. **Turn**: one prompt and everything Claude does for it.',
+    '**Context window**: all Claude can see right now. **Compaction** summarises it when it is full.',
+    '**CLAUDE.md** and **skills** are advice Claude follows; **permissions** and **hooks** are enforced.'
   ],
   blocks: [
+    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+      cap: '**Three layers:** what Claude sees, what it does, and what you control. The checks in the bottom row hold whatever Claude decides.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 92, minw: 540,
+        nodes: [
+          { id: 'cm', x: 0, y: 0, w: 128, l: 'CLAUDE.md', sub: 'read every session', s: 'doc', k: 'a' },
+          { id: 'sk', x: 1, y: 0, w: 128, l: 'Skills', sub: 'loaded when needed', s: 'doc', k: 'a' },
+          { id: 'ch', x: 2, y: 0, w: 128, l: 'Chat and files', sub: 'everything it read', k: 'a' },
+          { id: 'am', x: 3, y: 0, w: 128, l: 'Auto memory', sub: 'Claude’s own notes', s: 'doc', k: 'a' },
+          { id: 'rd', x: 0, y: 1, w: 128, l: 'Read, Edit', sub: 'your files', k: 's' },
+          { id: 'sh', x: 1, y: 1, w: 128, l: 'Bash', sub: 'shell commands', k: 's' },
+          { id: 'mc', x: 2, y: 1, w: 128, l: 'MCP tools', sub: 'other systems', k: 's' },
+          { id: 'ag', x: 3, y: 1, w: 128, l: 'Subagents', sub: 'helpers', k: 's' },
+          { id: 'pm', x: 0, y: 2, w: 128, l: 'Permission mode', sub: 'Shift+Tab', k: 'g' },
+          { id: 'ru', x: 1, y: 2, w: 128, l: 'Rules', sub: 'allow, ask, deny', k: 'g' },
+          { id: 'hk', x: 2, y: 2, w: 128, l: 'Hooks', sub: 'your scripts', k: 'g' },
+          { id: 'sb', x: 3, y: 2, w: 128, l: 'Sandbox', sub: 'OS-level walls', k: 'g' }
+        ],
+        groups: [
+          { n: ['cm', 'sk', 'ch', 'am'], l: 'context window: what Claude sees', k: 'a' },
+          { n: ['rd', 'sh', 'mc', 'ag'], l: 'tool calls: what Claude does', k: 's' },
+          { n: ['pm', 'ru', 'hk', 'sb'], l: 'checks: what you control', k: 'g' }
+        ] } },
     { k: 'table', id: 'terms-core', t: 'The basics',
       cols: ['Term', 'In plain words', 'See'],
       rows: [
@@ -1274,13 +1302,28 @@ window.NCS.push({
 
 window.NCS.push({
   id: 'inst', code: 'INST', name: 'Install and sign in',
-  blurb: 'Claude Code is one program, `claude`, that you start inside a project folder. It needs a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console account with API credits. The native installer keeps itself up to date.',
+  blurb: 'Claude Code is one program, `claude`, that you start inside a project folder. You need a paid Claude plan (Pro, Max, Team or Enterprise) or a Claude Console account with API credits. Install it once; the native installer keeps it up to date.',
   short: [
     'Install with one command, open a **new** terminal, then check it with `claude --version`.',
-    'The first `claude` run opens your browser to sign in; `/login` switches account later.',
+    'The first `claude` run signs you in through the browser; `/login` switches account.',
     '`claude doctor` checks the install and your settings files without starting a session.'
   ],
   blocks: [
+    { k: 'dg', id: 'inst-path', t: 'Install once, sign in once',
+      cap: '**Many ways in, one program:** every installer gives you the same `claude` command. Run it in a new terminal and sign in once.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 80, minw: 540,
+        nodes: [
+          { id: 'na', x: 0, y: 0, w: 132, l: 'Native installer', sub: 'recommended', k: 'g' },
+          { id: 'br', x: 1, y: 0, w: 124, l: 'Homebrew', sub: 'macOS' },
+          { id: 'wg', x: 2, y: 0, w: 124, l: 'WinGet', sub: 'Windows' },
+          { id: 'np', x: 3, y: 0, w: 124, l: 'npm', sub: 'needs Node.js 22+' },
+          { id: 'cl', x: 1.5, y: 1, w: 150, l: 'claude', mono: true, sub: 'in a new terminal', s: 'pill', k: 'a' },
+          { id: 'pl', x: 0.5, y: 2, w: 140, l: 'Claude plan', sub: 'Pro, Max, Team…', k: 'g' },
+          { id: 'co', x: 1.5, y: 2, w: 140, l: 'Console account', sub: 'API credits' },
+          { id: 'cp', x: 2.5, y: 2, w: 140, l: 'Cloud provider', sub: 'Bedrock, Vertex…' }
+        ],
+        edges: [{ f: 'na', t: 'cl' }, { f: 'br', t: 'cl' }, { f: 'wg', t: 'cl' }, { f: 'np', t: 'cl' },
+          { f: 'cl', t: 'pl', l: 'first run', k: 'g' }, { f: 'cl', t: 'co', d: true }, { f: 'cl', t: 'cp', d: true }] } },
     { k: 'widget', id: 'inst-steps', w: 'steps', t: 'From nothing to a first session',
       good: [
         ['curl -fsSL https://claude.ai/install.sh | bash', 'macOS, Linux and WSL. On Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`.'],
@@ -1301,7 +1344,7 @@ window.NCS.push({
       call: { kind: 'trap', text: 'Never `sudo npm install -g`: it causes permission errors later. On native Windows, install Git for Windows too, so Claude gets a Bash tool instead of only PowerShell.' } },
     { k: 'snip', id: 'inst-update', t: 'Update and check', code: `
 claude update            # install the newest version now
-claude --version         # e.g. 2.1.332 (Claude Code)
+claude --version         # e.g. 2.1.333 (Claude Code)
 claude doctor            # install health, settings errors, last update result
 claude install stable    # reinstall from the stable channel`,
       note: 'The `latest` channel (the default) gets each release at once; `stable` is about a week behind and skips releases with big regressions. Set it in `/config` or with `"autoUpdatesChannel": "stable"` in settings.' },
@@ -1320,20 +1363,36 @@ claude install stable    # reinstall from the stable channel`,
 /* ===== [20-daily.js] Group: Everyday work ===== */
 window.NCS.push({
   id: 'keys', code: 'KEYS', name: 'The prompt box and keys',
-  blurb: 'You talk to Claude in the prompt box. The first character can change what a line means: `/` runs a command or skill, `!` runs a shell command yourself, `@` adds a file. A few keys let you stop, rewind and switch modes without typing anything.',
+  blurb: 'The **prompt box** is where you type to Claude. The first character changes what a line does: `/` runs a command, `!` runs a shell command yourself, `@` points at a file. A few keys stop, rewind or switch modes without typing anything.',
   short: [
-    '`Esc` stops Claude mid-turn and keeps the work so far; `Esc` `Esc` opens rewind.',
+    '`Esc` stops Claude and keeps its work so far; `Esc` `Esc` opens rewind.',
     '`Shift+Tab` cycles the permission mode: Manual, accept edits, plan, auto.',
-    'Keep typing while Claude works: your message waits in a queue and is read at the next step.'
+    'Type while Claude works: your message waits and is read at its next step.'
   ],
   blocks: [
+    { k: 'dg', id: 'keys-map', t: 'The first character decides',
+      cap: '**One box, four kinds of line:** a command, your own shell command, a file for Claude to read, or a prompt that starts a turn. `Esc` stops a turn at any time.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 4, ch: 62, minw: 540,
+        nodes: [
+          { id: 'pb', x: 0, y: 1.5, w: 128, l: 'Prompt box', sub: 'type, then Enter', s: 'pill', k: 'a' },
+          { id: 'c1', x: 1.5, y: 0, w: 168, l: '/compact', mono: true },
+          { id: 'c2', x: 1.5, y: 1, w: 168, l: '! npm test', mono: true },
+          { id: 'c3', x: 1.5, y: 2, w: 168, l: '@web/src/Cart.tsx', mono: true },
+          { id: 'c4', x: 1.5, y: 3, w: 168, l: 'fix the cart total', mono: true },
+          { id: 'r1', x: 3, y: 0, w: 160, l: 'A command runs', sub: 'or a skill', k: 's' },
+          { id: 'r2', x: 3, y: 1, w: 160, l: 'Runs in your shell', sub: 'output joins the chat', k: 'w' },
+          { id: 'r3', x: 3, y: 2, w: 160, l: 'Claude reads it', sub: 'before answering', k: 's' },
+          { id: 'r4', x: 3, y: 3, w: 160, l: 'Claude starts a turn', k: 'g' }
+        ],
+        edges: [{ f: 'pb', t: 'c1' }, { f: 'pb', t: 'c2' }, { f: 'pb', t: 'c3' }, { f: 'pb', t: 'c4' },
+          { f: 'c1', t: 'r1' }, { f: 'c2', t: 'r2' }, { f: 'c3', t: 'r3' }, { f: 'c4', t: 'r4' }] } },
     { k: 'table', id: 'keys-prefix', t: 'What the first character does', first: 'mono',
       cols: ['Type', 'What happens', 'Example'],
       rows: [
         ['/', 'run a command or a skill', '`/compact`, `/code-review`'],
         ['!', '**shell mode**: you run the command, not Claude. No approval; the output joins the conversation and Claude responds to it', '`! npm test`'],
         ['@', 'mention a file or folder; Claude reads it before answering. Paths autocomplete', '`@web/src/Cart.tsx`'],
-        ['?', 'on an empty prompt: show the shortcut help', ''],
+        ['?', 'on an empty prompt: show the shortcut help', '`?` on an empty line'],
         ['Ctrl+V', 'paste an image from the clipboard as `[Image #1]`; `Cmd+V` in iTerm2, `Alt+V` on Windows. Dragging a file in works too', 'a screenshot of the bug']
       ] },
     { k: 'table', id: 'keys-main', t: 'Keys you will use every day', first: 'mono',
@@ -1383,10 +1442,10 @@ compare @web/src/cart/ with @web/src/checkout/ and list the differences
 
 window.NCS.push({
   id: 'prompt', code: 'PROMPT', name: 'Prompts that work',
-  blurb: 'Claude infers a lot, but it can’t read your mind. A good prompt names the files, the constraint, and how to check the result. Then Claude runs the check itself, instead of you.',
+  blurb: 'Claude infers a lot, but it can’t read your mind. A good prompt says which files, what “done” means, and how to check it. Give Claude a check it can run, and it tests its own work instead of handing that job to you.',
   short: [
-    'Say **where** (files), **what done means** (a test, a build, a screenshot) and **what must not change**.',
-    'Give Claude a check it can run: it will iterate until the check passes.',
+    'Say **where** (files), **what done means** (a test, a build) and **what must not change**.',
+    'Give Claude a check to run: it keeps fixing until the check passes.',
     'Corrected it twice and it is still wrong? `/clear` and write a better first prompt.'
   ],
   blocks: [
@@ -1464,13 +1523,26 @@ When we have covered everything, write the spec to SPEC.md.`,
 
 window.NCS.push({
   id: 'plan', code: 'PLAN', name: 'Plan before you build',
-  blurb: '**Plan mode** lets Claude read the code and write a plan without editing anything. You review the plan, change it if you need to, and only then let Claude build. Use it when the approach is unclear or the change spans several files.',
+  blurb: '**Plan mode** is look, don’t touch: Claude reads the code and writes a plan, and edits nothing. You check the plan, change it if you need to, and only then let Claude build. Use it when the approach is unclear or the change spans several files.',
   short: [
-    'Enter it with `Shift+Tab` (until the bar says *plan mode on*), `/plan <task>`, or `claude --permission-mode plan`.',
+    'Enter it with `Shift+Tab` until the bar says *plan mode on*, or with `/plan <task>`.',
     '`Ctrl+G` opens the plan in your editor; approve it to start building.',
-    'Skip the plan when you could describe the whole diff in one sentence.'
+    'Skip the plan when you could describe the whole change in one sentence.'
   ],
   blocks: [
+    { k: 'dg', id: 'plan-map', t: 'Look first, then build',
+      cap: '**Edits wait for your yes:** in plan mode Claude only reads and plans. A plan is cheap to change; forty edits are not.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
+        nodes: [
+          { id: 'ex', x: 0, y: 0, w: 124, l: 'Explore', sub: 'Claude reads code', k: 'a' },
+          { id: 'pl', x: 1, y: 0, w: 138, l: 'Plan', sub: 'files, steps, tests', s: 'doc', k: 'a' },
+          { id: 'rv', x: 2, y: 0, w: 124, l: 'You review', sub: 'and change it', k: 'a' },
+          { id: 'ap', x: 3, y: 0, w: 124, l: 'Approve', s: 'pill', k: 'g' },
+          { id: 'bd', x: 3, y: 1, w: 124, l: 'Build', sub: 'edits, runs tests', k: 'g' },
+          { id: 'cm', x: 2, y: 1, w: 124, l: 'Commit', sub: 'git and gh', k: 'g' }
+        ],
+        edges: [{ f: 'ex', t: 'pl' }, { f: 'pl', t: 'rv' }, { f: 'rv', t: 'ap' }, { f: 'ap', t: 'bd', l: 'yes', k: 'g', lx: 20 }, { f: 'bd', t: 'cm' }],
+        groups: [{ n: ['ex', 'pl', 'rv'], l: 'plan mode: nothing is edited', k: 'a' }] } },
     { k: 'widget', id: 'plan-flow', w: 'steps', t: 'Explore, plan, build, commit', label: 'Approach', modes: ['Plan first', 'Straight to code'],
       good: [
         ['/plan read api/Orders and web/src/orders. How do refunds flow today?', '**Explore**: Claude reads files and answers. Nothing is edited.'],
@@ -1509,13 +1581,28 @@ claude --model opusplan           # Opus while planning, Sonnet while building`,
 
 window.NCS.push({
   id: 'cmd', code: 'CMD', name: 'Everyday commands',
-  blurb: 'Commands start with `/` and control the session: switch model, clear context, rewind, review the diff. Type `/` to see them all, then a few letters to filter. Some are **bundled skills**: prompts that Claude carries out, rather than fixed code.',
+  blurb: 'Commands are shortcuts that start with `/`. They control the session: clear it, rewind it, switch model, review the diff. Type `/` to list them and a few letters to filter. Some, such as `/code-review`, are **bundled skills**: written instructions Claude follows, not fixed code.',
   short: [
     '`/init` once per repo, `/clear` between tasks, `/compact` when a long task fills up.',
     '`/diff` and `/code-review` before you commit; `/rewind` when a turn went wrong.',
-    'A command only counts at the start of a message; the rest of the line is its argument.'
+    'A command works only at the start of a message; the rest of the line is its input.'
   ],
   blocks: [
+    { k: 'dg', id: 'cmd-day', t: 'A task, in commands',
+      cap: '**One loop per task:** start clean, check the change before you commit, then `/clear` for the next task. `/rewind` undoes a bad turn at any point.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 540,
+        nodes: [
+          { id: 'in', x: 0, y: 0, w: 128, l: '/init', mono: true, sub: 'once per repo' },
+          { id: 'cl', x: 1, y: 0, w: 128, l: '/clear', mono: true, sub: 'start a task', k: 'a' },
+          { id: 'pn', x: 2, y: 0, w: 128, l: '/plan', mono: true, sub: 'approach unclear?' },
+          { id: 'cx', x: 3, y: 0, w: 128, l: '/context', mono: true, sub: 'running long?' },
+          { id: 'cp', x: 3, y: 1, w: 128, l: '/compact', mono: true, sub: 'shrink, keep going', k: 'w' },
+          { id: 'df', x: 2, y: 1, w: 128, l: '/diff', mono: true, sub: 'see the change' },
+          { id: 'cr', x: 1, y: 1, w: 128, l: '/code-review', mono: true, sub: 'before you commit', k: 'g' },
+          { id: 'rw', x: 0, y: 1, w: 128, l: '/rewind', mono: true, sub: 'after a bad turn', k: 'w' }
+        ],
+        edges: [{ f: 'in', t: 'cl' }, { f: 'cl', t: 'pn' }, { f: 'pn', t: 'cx' }, { f: 'cx', t: 'cp' }, { f: 'cp', t: 'df' }, { f: 'df', t: 'cr' },
+          { f: 'cr', t: 'cl', l: 'next task', k: 'a', lx: 36 }] } },
     { k: 'widget', id: 'cmd-pick', w: 'picker', t: 'Find the command', prompt: 'I want to', watch: 'Good to know:',
       items: [
         { lang: 'prompt', need: 'Set Claude up in a new repo', use: '/init', hint: 'once', code: '/init', why: 'Writes a first CLAUDE.md from what it finds; on an existing one it suggests improvements.' },
@@ -1554,24 +1641,18 @@ window.NCS.push({
         ['/loop [every] <prompt>', 'repeats a prompt while the session stays open, such as checking a deploy'],
         ['/fewer-permission-prompts', 'scans your past sessions and adds an allowlist of safe commands to project settings'],
         ['/update-config <change>', 'describe a settings change in words; Claude edits the right `settings.json`']
-      ] },
-    { k: 'snip', id: 'cmd-args', t: 'Arguments and timing', lang: 'prompt', code: `
-/compact focus on the refund API changes
-/code-review high --fix
-/clear refunds-v1          # names the old conversation for /resume
-/plan fix the auth bug     # plan mode, starting with this task`,
-      note: 'Sent while Claude is working, most commands wait until the turn ends; `/status`, `/usage`, `/model` and `/effort` act at once.' }
+      ] }
   ]
 });
 /*@@FILE sheet/30-session.js@@*/
 /* ===== [30-session.js] Group: Sessions and context ===== */
 window.NCS.push({
   id: 'ctx', code: 'CTX', name: 'The context window',
-  blurb: 'The **context window** is everything Claude can see at once: your messages, every file it read, every command output, plus CLAUDE.md and the skills it loaded. It fills up fast, and Claude gets less precise as it fills. Managing it is the most useful habit you can build.',
+  blurb: 'The **context window** is Claude’s working memory, like a desk: your messages, every file it read, every command output, plus CLAUDE.md and loaded skills must all fit on it. It fills fast, and Claude gets less precise as it fills. Keeping it clear is the most useful habit you can build.',
   short: [
-    '`/clear` between unrelated tasks; `/compact <focus>` to shrink a long task you are still on.',
-    '`/context` shows what is using space; subagents do big reads in a window of their own.',
-    'After compaction CLAUDE.md, auto memory and your plan reload from disk; things said only in chat may be lost.'
+    '`/clear` between tasks; `/compact <focus>` to shrink a long task you are still on.',
+    '`/context` shows what takes space; subagents read big things on a desk of their own.',
+    'After compaction, CLAUDE.md, auto memory and the plan reload; details said only in chat may be lost.'
   ],
   blocks: [
     { k: 'dg', id: 'ctx-fill', t: 'One long session, or one session per task', seg: ['One long session', 'Clear between tasks'],
@@ -1619,11 +1700,11 @@ window.NCS.push({
 
 window.NCS.push({
   id: 'rew', code: 'REW', name: 'Undo with checkpoints',
-  blurb: 'Each prompt you send saves a **checkpoint** of the files Claude is about to edit. If a turn goes wrong, rewind the code, the conversation, or both, to any earlier prompt. It is a fast undo inside one session, not a replacement for git.',
+  blurb: 'A **checkpoint** is a save point, like in a game: each prompt you send saves one for the files Claude is about to edit. If a turn goes wrong, rewind the code, the conversation or both to an earlier prompt. It is a quick undo inside one session, not a replacement for git.',
   short: [
-    '`Esc` `Esc` on an empty prompt, or `/rewind`, lists your prompts; pick the point to go back to.',
-    'Restore the code, the conversation or both; or summarise from that point to free space.',
-    'Changes made by shell commands (`rm`, `mv`, `sed -i`, scripts) are not tracked: commit before risky work.'
+    '`Esc` `Esc` on an empty prompt, or `/rewind`, lists your prompts; pick where to go back to.',
+    'Restore the code, the chat or both; or summarise from that point to free space.',
+    'Shell commands (`rm`, `mv`, `sed -i`, scripts) are not tracked: commit before risky work.'
   ],
   blocks: [
     { k: 'dg', id: 'rew-what', t: 'What a rewind can put back', seg: ['Claude’s edits', 'Shell commands'],
@@ -1679,10 +1760,10 @@ git restore . && git clean -fd            # files a script changed: back to the 
 
 window.NCS.push({
   id: 'sess', code: 'SESS', name: 'Resume, name and branch sessions',
-  blurb: 'A **session** is one saved conversation, tied to the folder you started in. Claude Code saves it as you go, so you can close the terminal, come back tomorrow and carry on, or branch it to try another idea.',
+  blurb: 'A **session** is one conversation, saved as you go like a document, and tied to the folder you started in. Close the terminal, come back tomorrow and carry on; or **branch** it to try another idea while the original stays as it was.',
   short: [
-    '`claude -c` continues the latest session in this folder; `claude -r` picks one from a list.',
-    'Name sessions (`-n`, `/rename`) and treat them like branches: one workstream each.',
+    '`claude -c` continues the latest session here; `claude -r` picks one from a list.',
+    'Name sessions (`-n`, `/rename`) and keep one per workstream, like git branches.',
     '`/clear` starts a new session; the old one stays saved, ready for `/resume`.'
   ],
   blocks: [
@@ -1723,13 +1804,29 @@ claude purge . --dry-run               # what deleting this project's history wo
 
 window.NCS.push({
   id: 'model', code: 'MODEL', name: 'Models, effort and cost',
-  blurb: 'Pick a **model** for the job and an **effort** level for how hard it thinks. A bigger model and more effort do better on hard problems, but they are slower and cost more. Aliases such as `opus` always point to the newest model of that family.',
+  blurb: 'Two dials decide how Claude works: the **model** (which brain does the work) and the **effort** (how long it thinks before answering). Turn them up for hard problems and down for routine ones; higher is slower and costs more. Aliases such as `opus` always mean the newest model of that family.',
   short: [
     '`/model` switches the model and saves it as your default; `/effort` sets low to max.',
-    'Write `ultrathink` anywhere in a prompt for one turn of deeper reasoning.',
+    'Write `ultrathink` anywhere in a prompt for one turn of deeper thinking.',
     '`/usage` shows what the session cost and how much of your plan’s limits you have used.'
   ],
   blocks: [
+    { k: 'dg', id: 'model-dials', t: 'Two dials: model and effort',
+      cap: '**Which brain, and how long it thinks:** further right handles harder problems, but is slower and uses more tokens. `ultrathink` turns effort up for one turn.',
+      d: { type: 'flow', w: 680, cols: 5, rows: 2, ch: 92, minw: 540,
+        nodes: [
+          { id: 'hk', x: 0.5, y: 0, w: 132, l: 'haiku', mono: true, sub: 'quick, cheap tasks', k: 's' },
+          { id: 'sn', x: 2, y: 0, w: 132, l: 'sonnet', mono: true, sub: 'everyday coding', k: 's' },
+          { id: 'op', x: 3.5, y: 0, w: 132, l: 'opus', mono: true, sub: 'hard problems', k: 'a' },
+          { id: 'e1', x: 0, y: 1, w: 106, l: 'low', mono: true },
+          { id: 'e2', x: 1, y: 1, w: 106, l: 'medium', mono: true, sub: 'the default', k: 'g' },
+          { id: 'e3', x: 2, y: 1, w: 106, l: 'high', mono: true },
+          { id: 'e4', x: 3, y: 1, w: 106, l: 'xhigh', mono: true },
+          { id: 'e5', x: 4, y: 1, w: 106, l: 'max', mono: true, k: 'w' }
+        ],
+        edges: [{ f: 'hk', t: 'sn' }, { f: 'sn', t: 'op' }, { f: 'e1', t: 'e2' }, { f: 'e2', t: 'e3' }, { f: 'e3', t: 'e4' }, { f: 'e4', t: 'e5' }],
+        groups: [{ n: ['hk', 'sn', 'op'], l: 'model: which brain (/model)', k: 's' },
+          { n: ['e1', 'e2', 'e3', 'e4', 'e5'], l: 'effort: how long it thinks (/effort)', k: 'a' }] } },
     { k: 'table', id: 'model-aliases', t: 'Model aliases', first: 'mono',
       cols: ['Alias', 'Today (Anthropic API)', 'Good for'],
       rows: [
@@ -1738,7 +1835,7 @@ window.NCS.push({
         ['haiku', 'Haiku 5.5', 'quick, cheap tasks; subagents that only search'],
         ['opusplan', 'Opus in plan mode, Sonnet to build', 'plan-heavy work at a lower cost'],
         ['fable', 'the Fable model, where your account has access', 'the hardest problems'],
-        ['default', 'clears your choice; back to the account default', '']
+        ['default', 'clears your choice; back to the account default', 'resetting your choice']
       ],
       note: 'On Amazon Bedrock, Google Cloud and Microsoft Foundry the aliases can point to older models. Pin a full name such as `claude-opus-5-5` to be sure.' },
     { k: 'table', id: 'model-effort', t: 'Effort: how hard Claude thinks',
@@ -1781,16 +1878,16 @@ export ANTHROPIC_MODEL=haiku`,
 /* ===== [40-setup.js] Group: Set up a project ===== */
 window.NCS.push({
   id: 'mem', code: 'MEM', name: 'CLAUDE.md, rules and memory',
-  blurb: '**CLAUDE.md** is a Markdown file of instructions that Claude reads at the start of every session: build commands, conventions, the things it would otherwise get wrong. **Auto memory** is the notes Claude keeps for itself. Both are advice Claude follows, not rules it cannot break.',
+  blurb: '**CLAUDE.md** is a note you leave for Claude, like an onboarding doc for a new teammate: build commands, conventions, the things it would otherwise get wrong. Claude reads it at the start of every session. **Auto memory** is notes Claude keeps for itself. Both are advice Claude follows, not rules it cannot break.',
   short: [
     'Run `/init` for a first draft, then keep it under about 200 lines of things Claude can’t guess.',
-    'Instructions for one part of the repo go in `.claude/rules/` with `paths:`, so they load only when needed.',
+    'Rules for one part of the repo go in `.claude/rules/` with `paths:`, and load only there.',
     'Something must never happen? Use a permission rule or a hook, not CLAUDE.md.'
   ],
   blocks: [
     { k: 'sub', t: 'CLAUDE.md' },
     { k: 'dg', id: 'mem-load', t: 'Which files load, and when',
-      cap: '**They all add up:** every file Claude Code finds is loaded, from the broadest to the most specific, so the project file is read after your personal one. A CLAUDE.md in a subfolder joins only once Claude works in that folder.',
+      cap: '**They all add up:** every CLAUDE.md found is loaded, broadest first, so the project file comes after your personal one. One in a subfolder joins when Claude works there.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
           { id: 'org', x: 0, y: 0, w: 132, l: 'Organization', sub: 'managed policy file', s: 'doc', k: 'm' },
@@ -1881,11 +1978,11 @@ cents, never a float               # ✓`,
 
 window.NCS.push({
   id: 'mode', code: 'MODE', name: 'Permission modes',
-  blurb: 'A **permission mode** sets the baseline for what Claude may do without asking you. Switch it at any time with `Shift+Tab`. Rules (next section) refine it: a deny rule blocks in every mode, and an ask rule asks in every mode.',
+  blurb: 'A **permission mode** is how much Claude may do before it asks you, like the trust you give a new teammate. Switch it at any time with `Shift+Tab`. Rules (next section) refine it: a deny rule blocks and an ask rule asks, in every mode.',
   short: [
-    '**Manual** asks before edits and commands; **accept edits** lets file edits through; **plan** only reads.',
-    '**Auto** lets a separate classifier model check risky actions instead of you; most sessions now start in it.',
-    '**bypassPermissions** skips every check: only inside a throwaway container or VM.'
+    '**Manual** asks before edits and commands; **accept edits** lets edits through; **plan** only reads.',
+    '**Auto** has a separate model check risky actions instead of you; most sessions now start in it.',
+    '**bypassPermissions** skips every check: use it only inside a throwaway container or VM.'
   ],
   blocks: [
     { k: 'dg', id: 'mode-flow', t: 'Who approves a call that no rule covers', seg: ['Manual', 'Auto'],
@@ -1936,10 +2033,9 @@ claude --permission-mode manual`,
       rows: [
         ['downloading and running code: `curl … | bash`', 'reading and editing files in the project'],
         ['sending secrets to an unknown endpoint', 'installing the dependencies your lock file lists'],
-        ['production deploys and database migrations', 'read-only HTTP requests'],
+        ['production deploys, database migrations, granting IAM or repo permissions', 'read-only HTTP requests'],
         ['force-push, `git reset --hard`, `git clean -fd`', 'pushing to a normal branch of this repo'],
-        ['`terraform destroy` and friends; mass cloud deletes', 'sending a credential to its own API, such as a key in `.env`'],
-        ['granting IAM or repository permissions', '']
+        ['`terraform destroy` and friends; mass cloud deletes', 'sending a credential to its own API, such as a key in `.env`']
       ],
       note: 'An ask rule still asks in auto mode. `/auto-mode-setup` teaches the classifier about your own infrastructure, and `/permissions` shows its recent denials.',
       call: { kind: 'trap', text: 'Auto mode cuts prompts; it does not guarantee safety. Keep reviewing sensitive changes, and add `ask` rules for anything that must always ask.' } },
@@ -1959,13 +2055,29 @@ claude --dangerously-skip-permissions   # ✓
 
 window.NCS.push({
   id: 'perm', code: 'PERM', name: 'Allow, ask and deny rules',
-  blurb: '**Permission rules** in `settings.json` decide single tools and commands: `allow` runs without asking, `ask` always asks, `deny` always blocks. Claude Code enforces them on every call; Claude can’t talk its way around them.',
+  blurb: '**Permission rules** are short patterns in `settings.json`: `allow` runs without asking, `ask` always asks, `deny` always blocks. Claude Code checks them on every tool call, so Claude can’t talk its way around them.',
   short: [
-    'The order is **deny, then ask, then allow**: the first match wins, however specific the allow rule.',
-    '`Bash(npm run *)` matches `npm run build`; put the `*` after the subcommand, never before it.',
-    'Compound commands are split: every part of `a && b` must be allowed on its own.'
+    'Order: **deny, then ask, then allow**. The first match wins, however specific an allow rule is.',
+    '`Bash(npm run *)` matches `npm run build`: put the `*` after the subcommand, never before it.',
+    'Compound commands are split: each part of `a && b` must be allowed on its own.'
   ],
   blocks: [
+    { k: 'dg', id: 'perm-order', t: 'Which rule wins',
+      cap: '**Deny first, then ask, then allow:** the first match decides, so no allow rule beats a deny. When nothing matches, the permission mode decides.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
+        nodes: [
+          { id: 'dn', x: 0, y: 0, w: 124, l: 'Deny rule?', sub: 'checked first', k: 'b' },
+          { id: 'as', x: 1, y: 0, w: 124, l: 'Ask rule?', k: 'w' },
+          { id: 'al', x: 2, y: 0, w: 124, l: 'Allow rule?', k: 'g' },
+          { id: 'no', x: 3, y: 0, w: 132, l: 'No rule matched', k: 'a' },
+          { id: 'o1', x: 0, y: 1, w: 124, l: 'Blocked', s: 'pill', k: 'b' },
+          { id: 'o2', x: 1, y: 1, w: 124, l: 'Asks you', s: 'pill', k: 'w' },
+          { id: 'o3', x: 2, y: 1, w: 124, l: 'Runs', s: 'pill', k: 'g' },
+          { id: 'o4', x: 3, y: 1, w: 132, l: 'Mode decides', sub: 'Manual, auto…', s: 'pill', k: 'a' }
+        ],
+        edges: [{ f: 'dn', t: 'as', l: 'no', ly: -13 }, { f: 'as', t: 'al', l: 'no', ly: -13 }, { f: 'al', t: 'no', l: 'no', ly: -13 },
+          { f: 'dn', t: 'o1', l: 'match', k: 'b', lx: 26 }, { f: 'as', t: 'o2', l: 'match', k: 'w', lx: 26 },
+          { f: 'al', t: 'o3', l: 'match', k: 'g', lx: 26 }, { f: 'no', t: 'o4' }] } },
     { k: 'widget', id: 'perm-test', w: 'permtest', t: 'Test a call against the rules',
       rules: { allow: ['Bash(npm run *)', 'Bash(git commit *)'], ask: ['Bash(git push *)'], deny: ['Bash(rm -rf *)', 'Read(./.env)'] },
       calls: [
@@ -2006,7 +2118,7 @@ window.NCS.push({
         ['Bash(npm run *)', '`npm run build`, `npm run test --watch`, `npm run`', '`npm install`'],
         ['Bash(git log *)', '`git log`, `git log --oneline main`', '`git push`'],
         ['Bash(ls *)', '`ls`, `ls -la`', '`lsof`'],
-        ['Bash(ls*)', '`ls -la`, and also `lsof`', ''],
+        ['Bash(ls*)', '`ls -la`, and also `lsof`', 'anything not starting with `ls`'],
         ['Bash(git * main)', '`git merge main`, and also `git push origin main`', '`git log`']
       ],
       note: 'A `*` matches any text, spaces included. A trailing ` *` also matches the bare command; `:*` at the end means the same as ` *`.',
@@ -2035,7 +2147,7 @@ window.NCS.push({
 
 window.NCS.push({
   id: 'set', code: 'SET', name: 'Settings files',
-  blurb: 'Settings are JSON files at three levels: yours (`~/.claude/settings.json`), the team’s (`.claude/settings.json`, committed) and your private overrides for one repo (`.claude/settings.local.json`). The most specific file wins, and lists such as `allow` are merged.',
+  blurb: '**Settings** are JSON files that configure Claude Code, at three levels: yours (`~/.claude/settings.json`), the team’s (`.claude/settings.json`, committed) and your private overrides for one repo (`.claude/settings.local.json`). The most specific file wins, and lists such as `allow` are merged.',
   short: [
     'Team rules go in `.claude/settings.json`; your own tweaks in `settings.local.json` or your user file.',
     'Precedence: managed policy, then command-line flags, then local, then project, then user.',
@@ -2043,7 +2155,7 @@ window.NCS.push({
   ],
   blocks: [
     { k: 'dg', id: 'set-layers', t: 'Which value wins',
-      cap: '**Specific beats general:** your local file overrides the team file, which overrides your user file. Flags override all three for one launch, and managed policy from your organization overrides everything. Lists such as `permissions.allow` are combined, not replaced.',
+      cap: '**Specific beats general:** local beats project, project beats user. Flags win for one launch, your organization’s managed policy beats everything, and lists such as `permissions.allow` are combined.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
           { id: 'u', x: 0, y: 0, w: 120, l: 'User', sub: '~/.claude/settings.json', s: 'doc', k: 's' },
@@ -2114,7 +2226,7 @@ window.NCS.push({
 /* ===== [50-extend.js] Group: Extend it ===== */
 window.NCS.push({
   id: 'ext', code: 'EXT', name: 'Pick the right feature',
-  blurb: 'Claude Code has six ways to extend it, and each fits a different need. Most teams add them one at a time, when a trigger shows up: the same correction twice, the same prompt typed again, a rule that must never break.',
+  blurb: 'Claude Code has six ways to extend it, and each fits a different need. Add them one at a time, when a trigger shows up: the same correction twice, the same prompt typed again, a rule that must never break.',
   short: [
     '**CLAUDE.md** for what Claude should always know; **skills** for know-how and workflows needed sometimes.',
     '**Subagents** for side work that would flood your context; **hooks** for what must happen every time.',
@@ -2180,7 +2292,7 @@ description: Our REST API conventions. Use when adding or changing an endpoint.
 
 window.NCS.push({
   id: 'skill', code: 'SKILL', name: 'Skills and custom commands',
-  blurb: 'A **skill** is a folder with a `SKILL.md` file: instructions, know-how or a workflow. You run it as `/name`, or Claude loads it by itself when its description fits the task. Custom commands in `.claude/commands/*.md` still work, but skills have replaced them.',
+  blurb: 'A **skill** is a recipe card for Claude: a folder with a `SKILL.md` file of instructions, know-how or a workflow. You run it as `/name`, or Claude picks it up by itself when its description fits the task. Custom commands in `.claude/commands/*.md` still work, but skills have replaced them.',
   short: [
     'Put it in `.claude/skills/<name>/SKILL.md` for the team, or `~/.claude/skills/` just for you.',
     'The `description` decides when Claude uses it: say what it does and when to use it, first.',
@@ -2260,7 +2372,7 @@ allowed-tools: Bash(npm test *), Bash(dotnet test *), Bash(git commit *), Bash(g
 
 window.NCS.push({
   id: 'agent', code: 'AGENT', name: 'Subagents',
-  blurb: 'A **subagent** is a helper Claude starts for one task. It works in its **own context window**, with its own instructions, tools and model, and sends back only a summary. Use one for big searches, reviews and side tasks that would otherwise flood your conversation.',
+  blurb: 'A **subagent** is a helper Claude sends off with one job. It works at its own desk (its own **context window**), with its own instructions, tools and model, and brings back only a short report. Use one for big searches, reviews and side tasks that would otherwise flood your conversation.',
   short: [
     'Built in: **Explore** (fast read-only search), **Plan** (research for plan mode) and **general-purpose**.',
     'Your own: a Markdown file in `.claude/agents/` with `name`, `description`, and optionally `tools` and `model`.',
@@ -2330,11 +2442,11 @@ use the reviewer subagent on my changes
 
 window.NCS.push({
   id: 'hook', code: 'HOOK', name: 'Hooks',
-  blurb: 'A **hook** is your own command that Claude Code runs at a fixed moment: before a tool runs, after a file is edited, when Claude finishes or needs you. Hooks always fire, so they turn “please remember to…” into “it always happens”.',
+  blurb: 'A **hook** is your own script that Claude Code runs at a fixed moment, like a git hook: before a tool runs, after a file is edited, when Claude finishes or needs you. Hooks always fire, so “please remember to…” becomes “it always happens”.',
   short: [
-    'They live under `"hooks"` in a settings file; `/hooks` lists what is configured.',
-    'The hook gets JSON on stdin (`tool_name`, `tool_input`); exit code **2** blocks the action.',
-    'Exit 0 lets the normal flow go on: it does not approve anything by itself.'
+    'Hooks live under `"hooks"` in a settings file; `/hooks` lists what is set up.',
+    'The hook reads JSON on stdin (`tool_name`, `tool_input`); exit code **2** blocks the action.',
+    'Exit 0 lets things go on as normal: it does not approve anything by itself.'
   ],
   blocks: [
     { k: 'dg', id: 'hook-flow', t: 'A PreToolUse hook at work', seg: ['Exit 0: carry on', 'Exit 2: block'],
@@ -2426,15 +2538,27 @@ exit 2      # ✓`,
 
 window.NCS.push({
   id: 'mcp', code: 'MCP', name: 'MCP servers',
-  blurb: '**MCP** (Model Context Protocol) is an open standard for giving Claude tools from other systems: GitHub, Jira, Sentry, a database, a browser. You add a **server** once; its tools then appear to Claude like built-in ones and go through the same permission checks.',
+  blurb: '**MCP** (Model Context Protocol) is a standard plug for tools, a bit like USB: one way to connect Claude to GitHub, Jira, Sentry, a database or a browser. You add a **server** once; its tools then work like built-in ones and pass the same permission checks.',
   short: [
     'Remote: `claude mcp add --transport http <name> <url>`. Local: `claude mcp add <name> -- <command>`.',
     'The default scope is **local** (you, this repo); `--scope project` writes `.mcp.json` for the team.',
     '`/mcp` shows each server’s status and signs you in; tool names look like `mcp__github__create_issue`.'
   ],
   blocks: [
+    { k: 'widget', id: 'mcp-walk', w: 'walk', t: 'One MCP call, step by step', minw: 560,
+      actors: [{ l: 'You', k: 'a' }, { l: 'Claude Code' }, { l: 'Claude', k: 's' }, { l: 'GitHub MCP server', k: 'w' }],
+      steps: [
+        { f: 0, t: 1, l: 'sum up the review comments on PR 482', x: 'You ask for something that lives in another system: here, the comments on a GitHub pull request.' },
+        { f: 1, t: 2, l: 'prompt + tools, GitHub’s included', x: 'Claude Code sends your prompt with the list of tools Claude may call. Each connected **MCP server** adds its own, named `mcp__<server>__<tool>`.' },
+        { f: 2, t: 1, l: 'call an mcp__github__ tool', x: 'Claude picks the GitHub tool that reads PR comments, the same way it picks a built-in tool such as Read.' },
+        { self: 1, l: 'check permission rules', x: 'MCP calls pass the same **permission** checks as any other. With `mcp__github__get_*` in `allow`, GitHub’s read tools run without asking.' },
+        { f: 1, t: 3, l: 'the call, over HTTP', x: 'Claude Code sends the call to the server, with the token or sign-in you set up when you added it.' },
+        { f: 3, t: 1, l: '14 comments as JSON', d: true, x: 'The server calls the GitHub API and sends the result back.' },
+        { f: 1, t: 2, l: 'tool result', x: 'The result joins Claude’s **context window**, like a file it read. Big results take a lot of space.' },
+        { f: 1, t: 0, l: '3 requests: rename, add a test, split the PR', d: true, k: 'g', x: 'Claude answers from real data instead of a guess. The same server can write too, such as posting a reply, if your rules allow it.' }
+      ] },
     { k: 'dg', id: 'mcp-flow', t: 'Two kinds of server',
-      cap: '**Remote and local:** a remote server is a web service Claude Code reaches over HTTP, usually after you sign in with OAuth. A local one is a program Claude Code starts itself and talks to over stdin and stdout.',
+      cap: '**Remote and local:** a remote server is a web service reached over HTTP, usually after an OAuth sign-in. A local one is a program Claude Code starts and talks to over stdin and stdout.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
         nodes: [
           { id: 'cc', x: 0, y: 0.5, w: 120, l: 'Claude Code', k: 'a' },
@@ -2490,7 +2614,7 @@ how many orders were refunded last month? use the db server, read-only`,
 
 window.NCS.push({
   id: 'plug', code: 'PLUG', name: 'Plugins',
-  blurb: 'A **plugin** packages skills, subagents, hooks and MCP servers into one install. Plugins come from **marketplaces**: Anthropic’s official one is added for you, and a team can host its own in a git repo.',
+  blurb: 'A **plugin** is like an app for Claude Code: one install that adds skills, subagents, hooks and MCP servers together. Plugins come from **marketplaces**, catalogs kept in a git repo: Anthropic’s official one is added for you, and a team can host its own.',
   short: [
     '`/plugin` opens the browser; `/plugin install <name>@<marketplace>` installs one.',
     'Pick a scope: you everywhere (user), the whole team (project), or you in this repo (local).',
@@ -2516,12 +2640,6 @@ window.NCS.push({
 /plugin marketplace add your-org/claude-plugins        # a team marketplace on GitHub
 /reload-plugins                                        # apply changes without restarting`,
       note: '`/plugin install` opens the plugin’s details first: what it adds and roughly what it costs in context. Then you pick the scope.' },
-    { k: 'snip', id: 'plug-shell', t: 'From the shell or a setup script', code: `
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install commit-commands@claude-plugins-official --scope project
-claude plugin list
-claude plugin disable commit-commands@claude-plugins-official`,
-      note: 'The official marketplace is added the first time you open an interactive session; a script on a fresh machine adds it first, as above.' },
     { k: 'table', id: 'plug-scope', t: 'Install scopes', first: 'mono',
       cols: ['Scope', 'Written to', 'Who gets it'],
       rows: [
@@ -2537,7 +2655,7 @@ claude plugin disable commit-commands@claude-plugins-official`,
 /* ===== [60-auto.js] Group: Automate and fix ===== */
 window.NCS.push({
   id: 'head', code: 'HEAD', name: 'Scripts with claude -p',
-  blurb: '`claude -p "<prompt>"` runs one task without the interactive screen, prints the result and exits, like any other command-line tool. Pipe data in, get text or JSON out, and decide up front which tools it may use, because nobody is there to approve anything.',
+  blurb: '`claude -p "<prompt>"` turns Claude into an ordinary command-line tool: it runs one task with no chat screen, prints the result and exits. Pipe data in, get text or JSON out. Nobody is there to approve anything, so decide up front which tools it may use.',
   short: [
     'Pre-approve tools with `--allowedTools`, or set a mode such as `--permission-mode dontAsk`.',
     '`--output-format json` returns `result`, `session_id` and `total_cost_usd`; `--json-schema` gives typed output.',
@@ -2600,25 +2718,24 @@ claude -p "Summarize what you changed" --continue`,
 
 window.NCS.push({
   id: 'ci', code: 'CI', name: 'GitHub Actions',
-  blurb: 'The **Claude Code GitHub Action** runs Claude in your workflows. Mention `@claude` in an issue or PR comment and it answers, fixes, or opens a PR; give it a `prompt` and it runs by itself on any event, such as every new PR or a nightly schedule.',
+  blurb: 'The **Claude Code GitHub Action** puts Claude in your workflows, like a teammate who answers in GitHub. Mention `@claude` in an issue or PR comment and it answers, fixes or opens a PR. Give it a `prompt` and it runs by itself on any event, such as every new PR or a nightly schedule.',
   short: [
     'Quickest setup: run `/install-github-app` in Claude Code (you need repo admin and the `gh` CLI).',
     'Store the key as a secret: `ANTHROPIC_API_KEY`, or `CLAUDE_CODE_OAUTH_TOKEN` from `claude setup-token`.',
     'Without a `prompt` input it waits for `@claude`; with one, it runs on its own.'
   ],
   blocks: [
-    { k: 'dg', id: 'ci-flow', t: 'From a comment to a commit',
-      cap: '**Ask in the PR, get a commit:** your comment starts a workflow run; Claude Code works on a checkout of the repo and reports back in the same thread.',
-      d: { type: 'seq', w: 680, minw: 540, actors: [{ l: 'You', k: 'a' }, 'GitHub', { l: 'Action runner', k: 's' }, { l: 'Claude', k: 's' }],
-        steps: [
-          { f: 0, t: 1, l: '“@claude fix the TypeError in the cart”' },
-          { f: 1, t: 2, l: 'issue_comment event' },
-          { self: 2, l: 'checkout, start Claude Code' },
-          { f: 2, t: 3, l: 'the request + repo context' },
-          { f: 3, t: 2, l: 'edits, tests', d: true },
-          { f: 2, t: 1, l: 'push a commit, reply in the thread', k: 'g' },
-          { note: 'Only people with write access can trigger it; bots are ignored unless you list them in allowed_bots.', at: [0, 3], k: 'w' }
-        ] } },
+    { k: 'widget', id: 'ci-walk', w: 'walk', t: 'From a comment to a commit', minw: 560,
+      actors: [{ l: 'You', k: 'a' }, { l: 'GitHub' }, { l: 'Actions runner', k: 's' }, { l: 'Claude', k: 's' }],
+      steps: [
+        { f: 0, t: 1, l: '“@claude fix the TypeError in the cart”', x: 'You mention `@claude` in a pull request comment. Only people with write access to the repo can start a run.' },
+        { f: 1, t: 2, l: 'issue_comment event', x: 'Your comment is an event. GitHub starts the `claude.yml` workflow on a fresh runner.' },
+        { self: 2, l: 'checkout, start Claude Code', x: 'The workflow checks out the repo, and the action starts Claude Code with the key from your repo’s secrets.' },
+        { f: 2, t: 3, l: 'your request + the PR', x: 'Claude gets your comment and the pull request it belongs to, and reads the repo’s CLAUDE.md like any session.' },
+        { f: 3, t: 2, l: 'edits, runs the tests', d: true, x: 'Claude reads and edits files and runs commands on the runner, within the tools the workflow allows.' },
+        { f: 2, t: 1, l: 'push a commit', k: 'g', x: 'The action commits the fix to the pull request’s branch.' },
+        { f: 1, t: 0, l: 'reply in the same thread', d: true, k: 'g', x: 'Claude answers in the thread with what it changed. Review the commit like a teammate’s.' }
+      ] },
     { k: 'snip', id: 'ci-mention', t: 'Answer @claude in issues and PRs', lang: 'yaml', code: `
 name: Claude Code
 on:
@@ -2690,7 +2807,7 @@ jobs:
 
 window.NCS.push({
   id: 'par', code: 'PAR', name: 'Parallel and long-running work',
-  blurb: 'You can run several Claude sessions at once: one builds a feature while another fixes a bug or reviews. Give each one its own **git worktree**, a second checkout of the same repo on its own branch, so their edits never collide.',
+  blurb: 'You can run several Claude sessions at once: one builds a feature while another fixes a bug or reviews. Give each one its own **git worktree**, a second copy of the repo on its own branch in another folder, so their edits never collide.',
   short: [
     '`claude -w <name>` starts a session in a fresh worktree under `.claude/worktrees/`.',
     '`/batch` splits one big change across many subagents, each in its own worktree.',
@@ -2743,9 +2860,9 @@ web/.env.development`,
     { k: 'table', id: 'par-review', t: 'Writer and reviewer',
       cols: ['Session A: writer', 'Session B: reviewer'],
       rows: [
-        ['“Implement a rate limiter for the API endpoints.”', ''],
-        ['', '“Review the rate limiter in `api/Middleware/RateLimiter.cs`: edge cases, races, consistency with our middleware.”'],
-        ['“Here is the review: [paste]. Address these issues.”', '']
+        ['“Implement a rate limiter for the API endpoints.”', '—'],
+        ['—', '“Review the rate limiter in `api/Middleware/RateLimiter.cs`: edge cases, races, consistency with our middleware.”'],
+        ['“Here is the review: [paste]. Address these issues.”', '—']
       ],
       note: 'The reviewer has not seen the reasoning behind the code, so it judges the result on its own terms. The same works for tests: one session writes them, another makes them pass.' },
     { k: 'snip', id: 'par-goal', t: 'Let it keep going without you', lang: 'prompt', code: `
@@ -2759,13 +2876,29 @@ web/.env.development`,
 
 window.NCS.push({
   id: 'dbg', code: 'DBG', name: 'When things go wrong',
-  blurb: 'Most problems have a quick check: did the file load, does the rule match, is the server connected? Start with `/doctor` in a session or `claude doctor` in the shell, then look up the symptom below.',
+  blurb: 'Most problems have a quick check: did the file load, does the rule match, is the server connected? Find the layer in the picture, run its check, then look up your symptom in the picker. `claude doctor` checks the install itself.',
   short: [
     '`/context` shows which CLAUDE.md and rules actually loaded.',
     '`/hooks`, `/mcp` and `/permissions` show what is set up, and where it came from.',
     '`claude --safe-mode` starts with every customization off, to find the one that breaks things.'
   ],
   blocks: [
+    { k: 'dg', id: 'dbg-map', t: 'Find the layer, then check it',
+      cap: '**Five places to look:** find the layer, then run its command to see what actually loaded.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 5, ch: 60, minw: 540,
+        nodes: [
+          { id: 'l1', x: 0.5, y: 0, w: 196, l: 'What Claude was told', sub: 'CLAUDE.md, rules, skills', k: 'a' },
+          { id: 'l2', x: 0.5, y: 1, w: 196, l: 'What it may do', sub: 'mode and permission rules', k: 'w' },
+          { id: 'l3', x: 0.5, y: 2, w: 196, l: 'What runs by itself', sub: 'hooks', k: 'g' },
+          { id: 'l4', x: 0.5, y: 3, w: 196, l: 'Outside tools', sub: 'MCP servers', k: 's' },
+          { id: 'l5', x: 0.5, y: 4, w: 196, l: 'The install', sub: 'version, settings files' },
+          { id: 'r1', x: 2.5, y: 0, w: 212, l: '/context', mono: true, sub: 'did it load?' },
+          { id: 'r2', x: 2.5, y: 1, w: 212, l: '/permissions', mono: true, sub: 'each rule and its file' },
+          { id: 'r3', x: 2.5, y: 2, w: 212, l: '/hooks', mono: true, sub: 'then claude --debug' },
+          { id: 'r4', x: 2.5, y: 3, w: 212, l: '/mcp', mono: true, sub: 'status and sign-in' },
+          { id: 'r5', x: 2.5, y: 4, w: 212, l: 'claude doctor', mono: true, sub: 'then claude --safe-mode' }
+        ],
+        edges: [{ f: 'l1', t: 'r1' }, { f: 'l2', t: 'r2' }, { f: 'l3', t: 'r3' }, { f: 'l4', t: 'r4' }, { f: 'l5', t: 'r5' }] } },
     { k: 'widget', id: 'dbg-pick', w: 'picker', t: 'Find the fix', prompt: 'My problem is', watch: 'What to do:',
       items: [
         { need: 'claude: command not found, after installing', use: 'Open a new terminal', hint: 'PATH', code: `
@@ -2970,6 +3103,23 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   window.NCS_WIDGETS.walk = walkWidget;
   window.NCS_WIDGETS.permtest = permWidget;
 })();
+/*@@FILE sheet/90-parked.js@@*/
+/* ===== [90-parked.js] Cards taken off the page in version 2 (1 Dec 2026). Nothing renders them.
+   To bring one back, move it into a section’s blocks and drop its why. ===== */
+window.NCS_PARKED = [
+    { why: 'Arguments and timing are a detail: the picker already shows `/compact` and `/code-review` with arguments.', k: 'snip', id: 'cmd-args', t: 'Arguments and timing', lang: 'prompt', code: `
+/compact focus on the refund API changes
+/code-review high --fix
+/clear refunds-v1          # names the old conversation for /resume
+/plan fix the auth bug     # plan mode, starting with this task`,
+      note: 'Sent while Claude is working, most commands wait until the turn ends; `/status`, `/usage`, `/model` and `/effort` act at once.' },
+    { why: 'Installing plugins from a script is rare; `/plugin` covers everyday use.', k: 'snip', id: 'plug-shell', t: 'From the shell or a setup script', code: `
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install commit-commands@claude-plugins-official --scope project
+claude plugin list
+claude plugin disable commit-commands@claude-plugins-official`,
+      note: 'The official marketplace is added the first time you open an interactive session; a script on a fresh machine adds it first, as above.' }
+];
 </script>
 <script>
 /*@@FILE kit/30-app.js@@*/
