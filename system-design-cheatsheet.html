@@ -583,7 +583,7 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
     <header class="hero">
       <p class="eyebrow" id="eyebrow">Cheatsheet</p>
       <h1>System Design Interview Cheatsheet</h1>
-      <p class="lede">What to reach for in a 45-minute design round: the framework, the numbers, the building blocks and patterns, and more than 40 case studies worked through one template, from URL shorteners to LLM chat. Examples use C#, SQL, Redis and Azure; the ideas carry to any stack. Start with the model answer, pick one of the three paths below it, or find a task.</p>
+      <p class="lede">What to reach for in a 45-minute design round: the framework, the numbers, the building blocks and patterns, and more than 50 case studies worked through one template, from URL shorteners to LLM chat. Examples use C#, SQL, Redis and Azure; the ideas carry to any stack. Start with the model answer, pick one of the three paths below it, or find a task.</p>
       <div class="now" role="list" aria-label="Three rules for the round">
         <div class="now-i now-g" role="listitem"><b>Clarify, then count</b>The first ten minutes on requirements and numbers decide every later choice.</div>
         <div class="now-i now-b" role="listitem"><b>Draw the boring version</b>One box per job, end to end, before any sharding, Kafka or second region.</div>
@@ -629,7 +629,7 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
 
     <footer class="foot">
       <p>The System Design Interview Cheatsheet: <span id="foot-count"></span>. Latency, throughput and size figures are rounded orders of magnitude from widely cited references, for estimates on a whiteboard, not for capacity plans. Numbers in the worked case studies are assumptions chosen to size the design; the real-system rows link to their sources, read in November 2026. Cloud prices and product names checked in October 2026.</p>
-      <p>Companions in this library: the <a href="https://claude.ai/code/artifact/2515cfe1-8f30-404e-8100-a30c7c38223b" target="_blank" rel="noopener">System Design Cheatsheet</a> for the full component and workflow reference, the <a href="https://claude.ai/code/artifact/5fd0af50-99af-4eac-b5b3-5ef64d770f6a" target="_blank" rel="noopener">.NET Cheatsheet</a> for the code behind these patterns, the <a href="https://claude.ai/code/artifact/b8cbbda6-06a7-4410-8f5a-0591af328935" target="_blank" rel="noopener">SQL Server</a>, <a href="https://claude.ai/code/artifact/0c3a79b1-e4ca-4c38-93ca-46fef84dba89" target="_blank" rel="noopener">Docker &amp; Kubernetes</a>, <a href="https://claude.ai/code/artifact/33ee7420-ade3-4c47-b956-68cd1e156904" target="_blank" rel="noopener">React &amp; JavaScript</a> and <a href="https://claude.ai/code/artifact/7ff663fd-78c5-4cb6-9953-d26c4c145655" target="_blank" rel="noopener">Angular</a> cheatsheets, <a href="https://claude.ai/code/artifact/1e724ea7-17a0-488a-90bb-3bd58f69f93d" target="_blank" rel="noopener">Failure Modes &amp; Fixes</a> for production bugs, and <a href="https://claude.ai/code/artifact/72315897-f921-4e5d-8267-85a80ccff78e" target="_blank" rel="noopener">Eighteen Shapes</a> for the mechanisms behind them.</p>
+      <p>Companions in this library: the <a href="dotnet-cheatsheet.html">.NET Cheatsheet</a> for the code behind these patterns, the <a href="sql-server-cheatsheet.html">SQL Server</a>, <a href="docker-kubernetes-cheatsheet.html">Docker &amp; Kubernetes</a>, <a href="react-javascript-cheatsheet.html">React &amp; JavaScript</a> and <a href="angular-cheatsheet.html">Angular</a> cheatsheets, and <a href="failure-modes-and-fixes.html">Failure Modes &amp; Fixes</a> for production bugs.</p>
     </footer>
   </main>
 </div>
@@ -1015,7 +1015,10 @@ window.SDI_TERMS = [
     { t: 'Object storage', tip: false, m: 'A store for large files addressed by key (S3, Azure Blob Storage): cheap and durable, with no in-place edits.', s: 'pat-blob' },
     { t: 'Erasure coding', a: ['erasure-code', 'erasure-coded'], m: 'Split data into k pieces plus m parity pieces; any k rebuild it. Durable at about 1.4× the size instead of 3×.', s: 'inf-object' },
     { t: 'Cardinality', m: 'The number of distinct values. A high-cardinality label such as a user ID multiplies metric series and index size.', s: 'data-metrics' },
-    { t: 'RU', x: 'request unit', a: ['RCU', 'WCU'], m: 'Cosmos DB’s unit of throughput: every read and write costs RUs. DynamoDB counts read and write capacity units.', s: 'tech-nosql' }
+    { t: 'RU', x: 'request unit', a: ['RCU', 'WCU'], m: 'Cosmos DB’s unit of throughput: every read and write costs RUs. DynamoDB counts read and write capacity units.', s: 'tech-nosql' },
+    { t: 'Access pattern', tip: false, m: 'A query the app runs, and how often. Keys and indexes are designed from these, not from the entities.', s: 'db-model' },
+    { t: 'Adjacency list', m: 'A tree or graph stored as rows that point to their parent or neighbor.', s: 'db-shapes' },
+    { t: 'Materialized path', a: ['path column'], m: 'Each row in a tree stores its full path (`0001/0004/0009`), so a whole subtree is one prefix query.', s: 'db-shapes' }
   ] },
   { id: 'dist', rows: [
     { t: 'CAP', m: 'During a network partition a system must choose: refuse some requests (consistent) or answer with possibly stale data (available).', s: 'dist-cap' },
@@ -1106,7 +1109,8 @@ window.SDI_TERMS = [
     { t: 'SSRF', x: 'server-side request forgery', m: 'Tricking your server into calling an internal address by giving it a URL to fetch.', s: 'inf-hooks' },
     { t: 'STRIDE', m: 'A checklist of threats: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege.', s: 'sec-stride' },
     { t: 'Pre-signed URL', a: ['presigned URL', 'SAS'], m: 'A short-lived URL signed by your server that lets a client upload or download one object directly. Azure calls it a SAS.', s: 'pat-blob' },
-    { t: 'PCI', x: 'PCI DSS, the card industry’s security standard', m: 'Rules for anyone who handles card numbers. Letting the provider collect them keeps you mostly out of scope.', s: 'txn-pay' }
+    { t: 'PCI', x: 'PCI DSS, the card industry’s security standard', m: 'Rules for anyone who handles card numbers. Letting the provider collect them keeps you mostly out of scope.', s: 'txn-pay' },
+    { t: 'FIX', x: 'Financial Information eXchange', m: 'The standard protocol brokers and exchanges use to send orders and receive execution reports.', s: 'txn-broker' }
   ] },
   { id: 'edge', rows: [
     { t: 'CDN', x: 'content delivery network', m: 'Caches close to users that serve static and cacheable content.', s: 'blk-parts' },
@@ -1125,7 +1129,13 @@ window.SDI_TERMS = [
     { t: 'DRM', x: 'digital rights management', m: 'Encrypting paid video so that only a licensed player can decode it.', s: 'media-video' },
     { t: 'WebRTC', m: 'Audio and video between browsers or apps over UDP, with well under a second of delay.', s: 'rtm-call' },
     { t: 'SFU', x: 'selective forwarding unit', m: 'A media server that forwards each participant’s stream to the others without decoding or mixing it.', s: 'rtm-call' },
-    { t: 'TURN', a: ['STUN'], m: 'STUN tells a client its public address; a TURN server relays the media when no direct path works.', s: 'rtm-call' }
+    { t: 'TURN', a: ['STUN'], m: 'STUN tells a client its public address; a TURN server relays the media when no direct path works.', s: 'rtm-call' },
+    { t: 'RTT', x: 'round-trip time', a: ['round trip'], m: 'The time for a message to reach the other side and the answer to come back: well under a millisecond in a data center, ~150 ms across an ocean.', s: 'blk-https' },
+    { t: 'DNS', x: 'Domain Name System', m: 'Turns a name such as api.shop.com into an IP address; answers are cached for their TTL.', s: 'blk-https' },
+    { t: 'TLS', x: 'Transport Layer Security', a: ['HTTPS'], m: 'Encryption plus proof of the server’s identity for a connection. HTTPS is HTTP over TLS.', s: 'blk-https' },
+    { t: 'QUIC', a: ['HTTP/3'], m: 'A transport over UDP that carries HTTP/3: encryption built in, one handshake, and a lost packet stalls only its own stream.', s: 'blk-net' },
+    { t: 'Head-of-line blocking', m: 'Everything queued behind one slow or lost item waits for it.', s: 'blk-net' },
+    { t: 'Keep-alive', a: ['connection pool', 'connection pooling'], m: 'Reusing open connections for many requests, which skips the DNS, TCP and TLS setup each time.', s: 'blk-net' }
   ] },
   { id: 'ai', rows: [
     { t: 'Token', tip: false, m: 'The unit an LLM reads and writes: about three quarters of an English word. Limits and prices are counted in tokens.', s: 'ai-numbers' },
@@ -1143,7 +1153,14 @@ window.SDI_TERMS = [
     { t: 'Quantization', a: ['FP8', 'INT4'], m: 'Storing weights in fewer bits, such as FP8 (8-bit floats) or INT4: less memory and more speed for a small loss of quality.', s: 'ai-serving' },
     { t: 'Continuous batching', m: 'Requests join and leave the GPU batch at every decoding step, instead of waiting for a batch to finish.', s: 'ai-serving' },
     { t: 'Prefix caching', a: ['prompt caching'], m: 'Reusing the work already done for a prompt prefix that many requests share.', s: 'ai-serving' },
-    { t: 'Prompt injection', m: 'Text inside retrieved data or user input that tries to give the model instructions.', s: 'ai-ops' }
+    { t: 'Prompt injection', m: 'Text inside retrieved data or user input that tries to give the model instructions.', s: 'ai-ops' },
+    { t: 'AI agent', a: ['agent loop'], m: 'A model working toward a goal in a loop: it picks a tool, your code runs it, and the result goes back to the model.', s: 'ai-agent' },
+    { t: 'Tool calling', a: ['tool call', 'function calling'], m: 'The model asks for a named function to run with JSON arguments; your code runs it and sends back the result.', s: 'ai-agent' },
+    { t: 'MCP', x: 'Model Context Protocol', m: 'An open protocol for offering tools and data to models: a server lists its tools with schemas, and any compatible agent can call them.', s: 'ai-agent' },
+    { t: 'Guardrails', a: ['guardrail'], m: 'Checks around a model: filters on what goes in and what comes out, such as personal data, unsafe content or instructions hidden in documents.', s: 'ai-agent' },
+    { t: 'Evals', a: ['eval set'], m: 'A fixed set of test questions or tasks with expected results, run before every prompt or model change.', s: 'ai-agent' },
+    { t: 'LLM gateway', a: ['model gateway'], m: 'One internal API in front of every model provider: keys, budgets, routing, fallback and usage records in one place.', s: 'ai-gateway' },
+    { t: 'Semantic cache', a: ['semantic caching'], m: 'Answers a new prompt from the cache when it means nearly the same as an earlier one, judged by embedding similarity.', s: 'ai-gateway' }
   ] }
 ];
 
@@ -1537,6 +1554,8 @@ window.SDI.push({
   id: 'blk', code: 'BLK', grp: 'Building blocks', name: 'Building blocks',
   blurb: 'One box per job. Add a component only when the access path needs it, and say what it costs: every box is one more thing to scale, secure and monitor.',
   blocks: [
+    { k: 'sub', t: 'The reference design', d: 'The boxes most answers start from, and what each one is for.' },
+
     { k: 'dg', id: 'blk-ref', t: 'The reference architecture', v: 'Must know', kw: 'high level design skeleton diagram components DNS CDN load balancer gateway cache queue workers replicas object storage',
       cap: '**Most designs are this skeleton,** scaled where the numbers demand. Requests flow down the middle; the queue and workers take slow work off the request path.',
       d: { type: 'flow', w: 680, cols: 4, rows: 6, ch: 84, minw: 560,
@@ -1597,6 +1616,37 @@ window.SDI.push({
       ['Observability', 'CloudWatch, X-Ray', 'Azure Monitor, Application Insights']
     ] },
 
+    { k: 'sub', t: 'How a request travels', d: 'What the network costs before your code runs, and the boxes that spread requests over servers.' },
+
+    { k: 'dg', id: 'blk-https', t: 'One HTTPS request, round trip by round trip', v: 'Common', kw: 'what happens when you type a URL https request DNS TCP handshake TLS handshake round trip RTT latency keep-alive connection reuse',
+      cap: '**A cold HTTPS request pays up to four round trips before the answer arrives.** Across an ocean, the last three cost about 150 ms each: close to half a second before the server does any work. A reused connection pays only the last one, which is why connection pools, keep-alive and CDN edges near users matter. HTTP/3 folds steps 2 and 3 into one.',
+      d: { type: 'seq', w: 680, minw: 520,
+        actors: [{ l: 'Browser', s: 'browser' }, { l: 'DNS resolver' }, { l: 'Load balancer', k: 'a' }, { l: 'App server' }],
+        steps: [
+          { div: '1 · DNS lookup, often answered from a cache' },
+          { f: 0, t: 1, l: 'api.shop.com?' }, { f: 1, t: 0, l: '203.0.113.7, TTL 60 s', d: true },
+          { div: '2 · TCP handshake: 1 round trip' },
+          { f: 0, t: 2, l: 'SYN' }, { f: 2, t: 0, l: 'SYN-ACK', d: true },
+          { div: '3 · TLS 1.3 handshake: 1 round trip' },
+          { f: 0, t: 2, l: 'ClientHello, key share' }, { f: 2, t: 0, l: 'ServerHello, certificate, Finished', d: true },
+          { div: '4 · The request: 1 round trip plus server time' },
+          { f: 0, t: 2, l: 'GET /orders/42' }, { f: 2, t: 3, l: 'forward on a pooled connection' },
+          { self: 3, l: 'query, render: 20 ms' }, { f: 3, t: 2, l: '200 OK', d: true }, { f: 2, t: 0, l: '200 OK {…}', d: true, k: 'g' }
+        ] } },
+
+    { k: 'table', id: 'blk-net', t: 'Network choices and what they cost', v: 'Must know',
+      lead: 'Most designs need only TCP, HTTP and a connection pool. The rest come up when the interviewer asks about mobile networks, real-time media or failover.',
+      cols: ['Choice', 'What it gives you', 'What it costs', 'Use it for'], rows: [
+      ['TCP', 'Reliable, ordered bytes: anything lost is sent again', 'A handshake first; one lost packet holds up everything behind it', 'Almost everything: HTTP, databases, queues'],
+      ['UDP', 'Packets with no handshake, no resending, no order', 'You handle loss and order yourself', 'Voice and video, games, DNS, QUIC'],
+      ['HTTP/1.1', 'One request at a time per connection; keep-alive reuses it', 'Browsers open about 6 connections per host to work in parallel', 'Simple APIs; server to server with a pool'],
+      ['HTTP/2', 'Many requests interleaved on one connection, compressed headers', 'A lost packet still stalls every stream on that connection', 'The default for browsers and gRPC'],
+      ['HTTP/3 (QUIC)', 'HTTP over UDP: a lost packet stalls only its own stream, and the connection survives a switch from Wi-Fi to 4G', 'Some networks block UDP, so clients fall back to HTTP/2', 'Mobile apps, lossy networks, CDNs'],
+      ['TLS 1.3', 'Encryption and proof of the server’s identity in one round trip', 'Handshake CPU and certificates to renew', 'Every external connection; mTLS between services'],
+      ['Connection pool', 'Warm connections that skip DNS, TCP and TLS setup', 'Each open connection holds memory on both ends', 'Every client of a database or a busy API'],
+      ['DNS', 'A name that can point anywhere; a short TTL lets you move traffic', 'Stale answers until the TTL runs out', 'Failover between regions, routing users by location']
+    ] },
+
     { k: 'table', id: 'blk-lb', t: 'Layer 4 or layer 7?', v: 'Common', half: true, cols: ['Aspect', 'L4', 'L7'], rows: [
       ['Sees', 'IP, port, TCP or UDP', 'HTTP: path, host, headers, cookies'],
       ['TLS', 'Passes it through', 'Terminates it, can re-encrypt'],
@@ -1604,6 +1654,7 @@ window.SDI.push({
       ['Cost per request', 'Lowest', 'Higher: parses every request'],
       ['Examples', 'AWS NLB, Azure Load Balancer', 'AWS ALB, Application Gateway, Nginx, Envoy']
     ] },
+
     { k: 'table', id: 'blk-algos', t: 'Load-balancing algorithms', v: 'Common', half: true, cols: ['Algorithm', 'Picks', 'Use when'], rows: [
       ['Round robin', 'The next instance in turn', 'Instances and requests are alike'],
       ['Weighted round robin', 'In proportion to weights', 'Instances differ in size'],
@@ -1713,6 +1764,40 @@ window.SDI.push({
   id: 'db', code: 'DB', grp: 'Building blocks', name: 'Databases',
   blurb: 'Default to one relational primary with read replicas. Move to NoSQL or partitioning when the access patterns or the write volume demand it, and say which.',
   blocks: [
+    { k: 'sub', t: 'Model the data', d: 'Start from the questions the app asks, then pick keys and decide what to copy.' },
+
+    { k: 'snip', id: 'db-model', t: 'Data modeling in four steps', v: 'Must know', lang: 'text', code: `
+1 ENTITIES  user · post · follow · like · comment
+            (the nouns in the requirements)
+
+2 QUERIES   home feed: posts by people I follow, newest first
+            a post with its like count            (every view)
+            comments on a post, as a thread
+            who follows me?                       (rare)
+
+3 KEYS      posts     PK (author_id, created_at DESC)
+            follows   PK (follower_id, followee_id)
+                      + INDEX (followee_id, follower_id)
+            likes     PK (post_id, user_id)   -- one like each
+            comments  PK (post_id, path)      -- 0001/0004/0009
+
+4 COPIES    posts.like_count   summed from likes, in batches
+            timeline:{user}    post IDs, rebuilt from posts`,
+      note: 'Write the queries before the tables: the partition keys and indexes fall out of them. Every copy (a counter, a feed, a search index) needs one source of truth and a way to rebuild it.' },
+
+    { k: 'table', id: 'db-shapes', t: 'Common data shapes and how to store them', v: 'Common',
+      lead: 'Most schemas mix a few of these shapes. Name the shape, and the storage choice follows.',
+      cols: ['Shape', 'Example', 'How to store it', 'Watch out for'], rows: [
+      ['One to many', 'A user’s orders', 'A child table with the parent’s ID; in a document store, embed only lists that stay small', 'Arrays inside one document that grow without limit'],
+      ['Many to many', 'Students and courses, likes', 'A join table keyed by both IDs', 'Index both directions if you query both ways'],
+      ['Graph', 'Followers, friends', 'Edge rows `(from, to)`, indexed both ways; a graph database only for multi-hop queries', 'A celebrity’s millions of edges make a hot key'],
+      ['Tree', 'Comment threads, categories', 'A parent ID per row (an adjacency list); add a path column (`0001/0004`) to read a subtree with one prefix query', 'Moving a subtree rewrites every path under it'],
+      ['Time series', 'Metrics, prices, locations', 'Key by (series, time bucket), append only, drop old buckets', 'One partition per series that grows forever'],
+      ['Counter', 'Likes, views, stock', 'Its own row, updated in batches from events', 'A hot row when every event updates it'],
+      ['Event history', 'Orders, payments, audit trails', 'An append-only table or log; current state is derived from it', 'Replays from the start get slow: keep snapshots'],
+      ['File', 'Photos, video, documents', 'The bytes in object storage; the key and metadata in the database', 'Blobs inside the database bloat backups']
+    ] },
+
     { k: 'sub', t: 'Choose a store', d: 'Start from the access pattern, not from a product name.' },
 
     { k: 'table', id: 'db-choose', t: 'SQL or NoSQL?', v: 'Must know',
@@ -3071,7 +3156,7 @@ window.SDI.push({
 
 window.SDI.push({
   id: 'play', code: 'PLAY', grp: 'Case studies', name: 'Case studies at a glance',
-  blurb: 'Forty-two prompts worked through one template, in eight families, plus sixteen more assembled from the same parts. Start with the template, scan the index, then pick a family: the same few moves keep coming back.',
+  blurb: 'Fifty-one prompts worked through one template, in eight families, plus nine more assembled from the same parts. Start with the template, scan the index, then pick a family: the same few moves keep coming back.',
   blocks: [
     { k: 'snip', id: 'play-template', t: 'One template for every prompt', v: 'Must know', lang: 'text', code: `
 PROMPT      design <X>
@@ -3099,18 +3184,11 @@ SUMMARY     the design in one sentence, the two risks, what comes next`,
       ['[[ai]]\u00a0LLM\u00a0systems', 'How do I serve a slow, expensive, scarce model to many users?', 'Streaming, token budgets, retrieval, evaluation sets', '[[ai-chat|Chat service]], [[ai-rag|RAG]]']
     ], note: 'When a new prompt arrives, place it in a family first. That tells you which numbers to estimate and which deep dive the interviewer is waiting for.' },
 
-    { k: 'table', id: 'play-more', t: 'Sixteen more prompts, built from parts you already have', v: 'Common', cols: ['Prompt', 'Built from', 'The twist'], rows: [
+    { k: 'table', id: 'play-more', t: 'Nine more prompts, built from parts you already have', v: 'Common', cols: ['Prompt', 'Built from', 'The twist'], rows: [
       ['Pastebin', '[[feed-short|URL shortener]] + [[pat-blob|object storage]]', 'The same key design; the value is a blob with a TTL'],
       ['Reddit, comment threads', '[[feed-news|News feed]] + [[data-counter|vote counters]]', 'Rank by score with a time decay; store each thread as a tree with a path per comment'],
-      ['Post search', '[[feed-search|Search engine]] fed by [[style-cdc|change data capture]]', 'Index at the write rate; rank by recency and engagement'],
-      ['News aggregator', '[[data-crawl|Web crawler]] + [[feed-news|a ranked feed]]', 'Cluster near-duplicate stories with SimHash; rank with a freshness decay'],
       ['Recommendations', '[[idx-vector|Vector indexes]] + [[style-batch|batch pipelines]] + [[cache-aside|a cache]]', 'Two stages: retrieve a few hundred candidates cheaply, then rank them with a heavier model'],
-      ['Online chess', '[[rtm-chat|WebSocket gateways]] + one server per game, as in [[rtm-docs|the editor]]', 'The server owns the board and both clocks; a reconnect resumes from the move log'],
-      ['Strava', '[[geo-ride|Location ingest]] + [[data-board|leaderboards]] + [[feed-news|a feed]]', 'Whole activities upload after the fact; segment leaderboards live in sorted sets'],
-      ['Local delivery (Gopuff)', '[[geo-food|Food delivery]] + [[txn-shop|inventory]]', 'Reserve stock only at warehouses that can deliver in time'],
-      ['Brokerage (Robinhood)', '[[txn-exchange|An exchange]] behind an API + [[txn-wallet|a ledger]] + [[rtm-live|quote fan-out]]', 'Save the order before sending it; reconcile fills that arrive asynchronously'],
       ['Calendar', '[[txn-book|Booking]] + [[inf-sched|a scheduler]] + [[rtm-notify|reminders]]', 'A recurring event is a rule, expanded when read; free/busy lookups across people'],
-      ['Price tracker', '[[inf-sched|Job scheduler]] + [[data-crawl|crawler]] + [[rtm-notify|notifications]]', 'Crawl popular products more often; alert once per threshold crossing'],
       ['Email service', '[[inf-queue|Queues]] + [[inf-object|blob storage]] + [[feed-search|search]]', 'Filter spam before storing; partition mailboxes by user'],
       ['Music streaming', '[[media-video|Video streaming]] without the transcoding ladder', 'Files are small: cache on the device; recommendations come from offline jobs'],
       ['Web analytics', '[[data-ads|Click aggregation]] + [[style-data|a warehouse]]', 'Group events into sessions with windows; sample for dashboards'],
@@ -3203,6 +3281,44 @@ window.SDI.push({
 
     { k: 'widget', id: 'feed-fanout', w: 'fanout', t: 'Fan-out calculator: push, pull or hybrid?', v: 'Deep dive', kw: 'fan-out push pull hybrid celebrity timeline write amplification' },
 
+    { k: 'dg', id: 'feed-agg', t: 'News aggregator (Google News)', v: 'Common', kw: 'google news aggregator RSS publishers sitemaps dedupe cluster stories ranking freshness region topic feed CDN',
+      cap: '**Collect, group, rank, then serve the same feed to many readers.** Fetchers poll publishers’ feeds. A pipeline cleans each article, drops duplicates and groups articles about the same story; a ranking job rebuilds the feed for each region and topic every few minutes. Readers in one region mostly see the same page, so a CDN serves most requests.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 104, minw: 560,
+        alt: 'Publishers’ feeds are polled by fetchers, which pass articles to a pipeline that dedupes and clusters them into an articles and stories store; a ranking job turns that store into ranked feeds per region and topic; readers fetch the feed through a CDN and a feed service that reads the ranked feeds',
+        nodes: [
+          { id: 'pb', x: 0, y: 0, l: 'Publishers', sub: 'RSS, sitemaps', s: 'ext', w: 124 },
+          { id: 'fe', x: 1, y: 0, l: 'Fetchers', sub: 'poll on a schedule', s: 'stack', w: 124 },
+          { id: 'ap', x: 2, y: 0, l: 'Article pipeline', sub: 'clean, dedupe, group', k: 'a', w: 124 },
+          { id: 'st', x: 3, y: 0, l: 'Stories', sub: 'articles by story', s: 'db', w: 124 },
+          { id: 'rd', x: 0, y: 1, l: 'Reader app', s: 'browser', w: 124 },
+          { id: 'cdn', x: 1, y: 1, l: 'CDN', sub: 'caches each feed', w: 124 },
+          { id: 'fs', x: 2, y: 1, l: 'Feed service', sub: 'cursor, re-rank', w: 124 },
+          { id: 'rf', x: 3, y: 1, l: 'Ranked feeds', sub: 'per region, topic', k: 's', w: 124 }
+        ],
+        edges: [
+          { f: 'pb', t: 'fe' }, { f: 'fe', t: 'ap' }, { f: 'ap', t: 'st' }, { f: 'st', t: 'rf', l: 'rank every few minutes', k: 'w' },
+          { f: 'rd', t: 'cdn' }, { f: 'cdn', t: 'fs', l: 'miss' }, { f: 'fs', t: 'rf' }
+        ] },
+      brief: { name: 'News aggregator', core: 'Poll publishers, group articles into stories, rank per region and topic, cache the feeds',
+        tests: 'Freshness against cost: what to precompute, how to group duplicates, how to page a list that keeps changing',
+        ask: 'A feed of recent news from thousands of publishers, by region and topic, with the many articles about one event grouped as a story. **Targets:** breaking news within minutes, the feed loads in under 200 ms, infinite scroll.',
+        num: '50k publishers polled every 5 minutes ≈ 170 fetches/s · ~2 M new articles a day ≈ 25 writes/s · 100 M readers but only a few thousand distinct feeds (region × topic), so caching does most of the work',
+        api: [
+          'GET /feed?region=vn&topic=tech&cursor=… → 200 {stories, nextCursor}',
+          'GET /stories/{id} → 200 {headline, articles}'],
+        data: [
+          '`articles(id, publisher_id, url UNIQUE, title, summary, published_at, story_id)`',
+          '`stories(id, headline, score, updated_at)`',
+          '`feed:{region}:{topic}`: ranked story IDs, rebuilt every few minutes'],
+        deep: [
+          '**Fetching:** poll each publisher’s feed or sitemap as often as it publishes; there is no need to crawl whole sites ([[data-crawl|web crawler]]).',
+          '**Duplicates:** the same article arrives under several URLs, so dedupe on the canonical URL first.',
+          '**Stories:** group articles about one event by text similarity (SimHash or embeddings), and keep the group up to date as new articles arrive.',
+          '**Ranking:** score stories by freshness, how many publishers cover them and source quality, with a time decay so yesterday’s story sinks.',
+          '**Precompute:** a few thousand (region, topic) feeds can each be rebuilt every few minutes and cached, even at the CDN.',
+          '**Paging a list that changes:** a cursor that carries the feed version and a position keeps infinite scroll from showing a story twice ([[api-page|pagination]]).'],
+        see: ['data-crawl', 'feed-news', 'api-page', 'blk-parts'] } },
+
     { k: 'dg', id: 'feed-type', t: 'Typeahead (search suggestions)', v: 'Common', kw: 'autocomplete search suggestions trie prefix top-k query logs',
       cap: '**Precompute, then serve from memory.** Every trie node stores its top completions, so a lookup is one walk down the prefix; the trie is rebuilt offline from query logs and loaded into the servers.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 560,
@@ -3270,6 +3386,45 @@ window.SDI.push({
           '**Typos:** n-gram or edit-distance matching for misspelled terms.',
           '**Deep pages and re-indexing:** page with `search_after`, not offsets; rebuild into a new index and swap an alias.'],
         see: ['idx-inverted', 'style-cdc', 'tech-map'] } },
+
+    { k: 'dg', id: 'feed-posts', t: 'Post search (Facebook)', v: 'Common', kw: 'facebook post search keyword search recency likes inverted index sorted sets write-heavy indexing hot queries',
+      cap: '**Index every post by its words, in two orders.** Post and like events flow through Kafka to ingestion workers, which keep, for every word, a list of post IDs sorted by time and another sorted by likes. A search reads the lists for its words, intersects them and returns the first page; popular searches come from a cache, and old entries move to cheaper storage.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 100, minw: 520,
+        alt: 'Post and like services publish events to Kafka; ingestion workers tokenize posts, batch like updates and write the index; the user app calls the search service, which reads the index and a query cache; old index entries move to cold storage',
+        nodes: [
+          { id: 'ps', x: 0, y: 0, l: 'Post, like services', sub: 'events', w: 150 },
+          { id: 'kf', x: 1, y: 0, l: 'Kafka', sub: 'posts, likes', s: 'queue', w: 150 },
+          { id: 'iw', x: 2, y: 0, l: 'Ingestion workers', sub: 'split words, batch likes', s: 'stack', w: 150 },
+          { id: 'us', x: 0, y: 1, l: 'User app', s: 'browser', w: 150 },
+          { id: 'ss', x: 1, y: 1, l: 'Search service', sub: 'intersect, rank, page', k: 'a', w: 150 },
+          { id: 'ix', x: 2, y: 1, l: 'Index', sub: 'word → post IDs', s: 'db', k: 's', w: 150 },
+          { id: 'qc', x: 1, y: 2, l: 'Query cache', sub: 'popular searches', w: 150 },
+          { id: 'cd', x: 2, y: 2, l: 'Cold index', sub: 'old posts, object storage', w: 150 }
+        ],
+        edges: [
+          { f: 'ps', t: 'kf' }, { f: 'kf', t: 'iw' }, { f: 'iw', t: 'ix', l: 'write' },
+          { f: 'us', t: 'ss', l: 'search' }, { f: 'ss', t: 'ix' }, { f: 'ss', t: 'qc' }, { f: 'ix', t: 'cd', l: 'age out', d: true }
+        ] },
+      brief: { name: 'Post search', core: 'An inverted index fed by post and like events; per word, post IDs sorted by time and by likes',
+        tests: 'Indexing at the write rate: batch like updates, cache hot searches, move old data to cheap storage',
+        ask: 'Search posts by keyword, sorted by recency or by likes; a new post shows up in results within a minute. **Targets:** p99 under 500 ms over billions of posts, while likes keep changing the order.',
+        num: '500 M posts a day ≈ 6k/s × ~50 distinct words ≈ 300k index writes/s · 5 B likes a day ≈ 58k/s · 10k searches/s: writes outnumber reads 30 to 1',
+        api: [
+          'GET /search?q=chess+club&sort=recent|likes&cursor=… → 200 {posts, nextCursor}',
+          'event PostCreated {postId, authorId, text, at}',
+          'event PostLiked {postId, at}'],
+        data: [
+          '`idx:{word}:time` and `idx:{word}:likes`: sorted sets of post IDs, in Redis or a search engine',
+          '`posts(post_id, author_id, text, like_count, created_at)`: the source of truth',
+          'Index entries for old posts: compacted files in object storage'],
+        deep: [
+          '**Two orders, two lists:** a list per word sorted by time and another sorted by likes, so either sort reads the start of a list instead of scoring every match.',
+          '**Likes move the order:** rewriting the like-sorted lists on every like is too many writes. Update them only when a count crosses a step (1, 2, 4, 8 …), then re-rank the top results with exact counts.',
+          '**Several words:** intersect the lists starting with the rarest word; index common two-word phrases if intersections get slow.',
+          '**Hot searches:** cache the first page of popular searches for a minute, even at the CDN; a new post appears when the entry expires.',
+          '**Old posts:** move index entries for posts older than a few months to cheap storage, and search them only when recent results run out.',
+          '**Privacy:** drop results the searcher is not allowed to see before returning them ([[sec-bola|object-level checks]]).'],
+        see: ['idx-inverted', 'feed-search', 'data-counter', 'cache-aside'] } },
 
     { k: 'call', kind: 'trap', text: 'Storing whole posts in every follower’s timeline multiplies storage by the follower count and makes edits and deletes a fan-out of their own. Store post IDs, and hydrate them from a post cache when the feed is read.' }
   ]
@@ -3475,6 +3630,43 @@ window.SDI.push({
           '**Failure:** when an SFU dies, clients rejoin through signaling and land on another node within seconds.'],
         see: ['api-rt', 'rtm-chat', 'media-live', 'num-latency'] } },
 
+    { k: 'dg', id: 'rtm-chess', t: 'Online chess (Chess.com, Lichess)', v: 'Common', kw: 'chess.com lichess online chess multiplayer game server matchmaking rating Elo Glicko clocks websocket spectators reconnect turn-based game',
+      cap: '**One server owns each game.** Matchmaking pairs players of similar rating and assigns the game to a game server. Both players connect to that server; it checks every move, runs both clocks, appends each move to a log and publishes it to spectators. When the game ends, the ratings are updated.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 112, minw: 520,
+        alt: 'Players ask matchmaking for a game; matchmaking assigns the game to a game server; players exchange moves with the game server, which appends moves to a move log, publishes them to spectators and sends the result to ratings',
+        nodes: [
+          { id: 'mm', x: 0, y: 0, l: 'Matchmaking', sub: 'pairs similar ratings', w: 150 },
+          { id: 'ra', x: 1, y: 0, l: 'Ratings', sub: 'updated after a game', s: 'db', w: 150 },
+          { id: 'sp', x: 2, y: 0, l: 'Spectators', sub: 'watch live', s: 'browser', w: 150 },
+          { id: 'pl', x: 0, y: 1, l: 'Players', sub: 'WebSocket', s: 'browser', w: 150 },
+          { id: 'gs', x: 1, y: 1, l: 'Game server', sub: 'owns board and clocks', s: 'stack', k: 'a', w: 150 },
+          { id: 'ml', x: 2, y: 1, l: 'Move log', sub: 'every move, in order', s: 'db', k: 's', w: 150 }
+        ],
+        edges: [
+          { f: 'pl', t: 'mm', l: 'find a game' }, { f: 'mm', t: 'gs', l: 'assign' }, { f: 'pl', t: 'gs', both: true, l: 'moves', k: 's' },
+          { f: 'gs', t: 'ml', l: 'append' }, { f: 'gs', t: 'sp', l: 'publish' }, { f: 'gs', t: 'ra', l: 'result', d: true }
+        ] },
+      brief: { name: 'Online chess', core: 'Matchmaking by rating; one game server owns each board, its clocks and its move log',
+        tests: 'An authoritative server per game: check moves, keep time on the server, resume from the log',
+        ask: 'Players find an opponent of similar strength, play timed games and can watch others play live. **Targets:** a move reaches the opponent in about 100 ms, clocks are fair, a dropped player can rejoin.',
+        num: '10 M games a day, ~10 minutes each ≈ 70k games live at once · ~80 moves a game ≈ 9k moves/s · a game’s state is a few hundred bytes, so one server holds thousands of games',
+        api: [
+          'POST /seeks {timeControl: "5+0"} → 202   # join the matchmaking queue',
+          'WS  move {gameId, ply, uci: "e2e4"} → ack {clocks}',
+          'WS  state {fen, clocks, lastMove}   # to both players and every spectator'],
+        data: [
+          '`games(id, white_id, black_id, time_control, result, rating_changes)`',
+          '`moves(game_id, ply, uci, clock_ms)`: append-only; replaying it rebuilds the board',
+          '`ratings(player_id, pool, rating, deviation)`: one row per time control'],
+        deep: [
+          '**Server authority:** the client may show a move at once, but the game server checks legality and turn order; what it accepts is the game.',
+          '**Clocks:** the server notes when each move arrives and charges the time to the player who moved; clients only display the countdown.',
+          '**Matchmaking:** a queue per time control that pairs ratings within a window, widening the window the longer someone waits.',
+          '**Routing:** hash the game ID to a server, so both players and every spectator reach the same one ([[dist-ring|consistent hashing]]).',
+          '**Reconnects and crashes:** a client rejoins with the last move number it saw; a replacement server rebuilds the board from the move log.',
+          '**Ratings and cheating:** after the game, the winner takes rating points from the loser (Elo or Glicko); compare moves with a chess engine in the background, never on the move path.'],
+        see: ['api-rt', 'rtm-docs', 'data-board', 'dist-ring'] } },
+
     { k: 'call', kind: 'key', text: 'A real-time design has two halves: which server holds each connection, and how a message finds that server. Draw the connection registry or the pub/sub channel first; storage, ordering and offline delivery hang off it.' }
   ]
 });
@@ -3674,6 +3866,43 @@ window.SDI.push({
           '**Tracking:** courier positions go to the location service; the customer’s app subscribes to one order’s stream.'],
         see: ['geo-ride', 'txn-pay', 'rtm-notify', 'msg-saga'] } },
 
+    { k: 'dg', id: 'geo-local', t: 'Local delivery (Gopuff, Instacart)', v: 'Common', kw: 'gopuff instacart quick commerce local delivery warehouses distribution centers inventory availability one hour delivery reserve stock',
+      cap: '**“Can I get it within the hour?” is a question about stock in nearby warehouses.** The availability service looks up which warehouses can reach the address in time, from a precomputed map, and adds up their stock. Placing an order reserves every item at one warehouse in a transaction, so two shoppers can’t both buy the last unit.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 100, minw: 520,
+        alt: 'The shopper app asks the availability service, which reads the warehouses in reach of the address and their stock; orders go to the order service, which reserves stock in the inventory database and sends a pick list to the warehouse app, which hands the order to a courier',
+        nodes: [
+          { id: 'sa', x: 0, y: 0, l: 'Shopper app', s: 'browser', w: 150 },
+          { id: 'av', x: 1, y: 0, l: 'Availability', sub: 'warehouses in reach × stock', k: 'a', w: 150 },
+          { id: 'rc', x: 2, y: 0, l: 'Reach map', sub: 'cell → warehouses', w: 150 },
+          { id: 'os', x: 0, y: 1, l: 'Order service', sub: 'reserve, pay, dispatch', w: 150 },
+          { id: 'inv', x: 1, y: 1, l: 'Inventory', sub: 'stock per warehouse', s: 'db', k: 's', w: 150 },
+          { id: 'wh', x: 0, y: 2, l: 'Warehouse app', sub: 'pick and pack', s: 'browser', w: 150 },
+          { id: 'co', x: 1, y: 2, l: 'Couriers', sub: 'deliver', w: 150 }
+        ],
+        edges: [
+          { f: 'sa', t: 'av', l: 'in stock?' }, { f: 'av', t: 'rc' }, { f: 'av', t: 'inv', l: 'read' },
+          { f: 'sa', t: 'os', l: 'order' }, { f: 'os', t: 'inv', l: 'reserve', k: 'w' }, { f: 'os', t: 'wh', l: 'pick list' }, { f: 'wh', t: 'co', l: 'ready' }
+        ] },
+      brief: { name: 'Local delivery', core: 'Availability = stock summed over warehouses that can deliver in time; an order reserves at one',
+        tests: 'A read-heavy availability check over a small inventory that must stay exact',
+        ask: 'Shoppers see which items can reach their address within the hour, then order from the nearest warehouse that has everything. **Targets:** availability in under 100 ms, never sell stock a warehouse doesn’t have.',
+        num: '200 M product views a day ≈ 2,300 availability checks/s · 500k orders a day ≈ 6/s · 500 warehouses × 10k items ≈ 5 M stock rows: one database holds them',
+        api: [
+          'GET /availability?lat=…&lng=…&items=… → 200 {itemId: inStock}',
+          'POST /orders {items, address}   # header Idempotency-Key → 201 | 409'],
+        data: [
+          '`stock(warehouse_id, item_id, on_hand, reserved)`: the source of truth',
+          '`warehouses(id, location, opening_hours)`',
+          '`reach:{cell}`: warehouses that can deliver to a map cell in time, refreshed every few minutes'],
+        deep: [
+          '**Which warehouses:** for each map cell, precompute the warehouses within the delivery time and refresh them every few minutes from a routing service, instead of calling it on every page view.',
+          '**Availability:** stock summed over those warehouses, read from a replica or a cache a few seconds old; the order checks again.',
+          '**Ordering:** reserve every item at one warehouse in one transaction (`on_hand - reserved >= qty`), or split the order and tell the shopper.',
+          '**Exact where it counts:** availability may be a little stale; the reservation may not ([[db-iso|isolation]]).',
+          '**Hours and capacity:** a warehouse that is closing or overloaded drops out of reach, even with stock.',
+          '**Fulfillment:** the order becomes the warehouse’s pick list, then a courier job, as in [[geo-food|food delivery]].'],
+        see: ['txn-shop', 'geo-food', 'idx-geo', 'pat-contention'] } },
+
     { k: 'dg', id: 'geo-maps', t: 'Maps and navigation (Google Maps)', v: 'Deep dive', kw: 'google maps navigation routing tiles vector tiles road graph contraction hierarchies A* ETA traffic map matching',
       cap: '**Precompute what is static, and stream what changes.** Map tiles are files behind a CDN. Routing searches a road graph that is stored in pieces and carries precomputed shortcuts. Location pings from people who are driving become speeds per road segment, which flow back into the graph as live weights.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 84, minw: 520,
@@ -3711,6 +3940,44 @@ window.SDI.push({
           '**ETA:** add up segment times at the moment you will reach each one; historical speeds by hour fill in where live data is thin.',
           '**Rerouting:** track which active routes cross a jammed segment and recompute only those.'],
         see: ['pat-blob', 'idx-geo', 'geo-ride', 'style-windows'] } },
+
+    { k: 'dg', id: 'geo-fitness', t: 'Fitness tracking (Strava)', v: 'Common', kw: 'strava fitness running cycling GPS track activity upload segments leaderboard feed followers offline first',
+      cap: '**Record on the phone, upload when done.** The app saves GPS points on the device during the workout, so a run with no signal still counts. When it ends, the app uploads the track; workers compute distance and pace, find the segments it covered, update their leaderboards and post the activity to followers’ feeds.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 100, minw: 520,
+        alt: 'The phone app uploads a finished activity to the activity API, which stores the GPS track in object storage and queues a processing job; processing workers save stats to the activities database, post the activity to followers’ feeds and add times to segment leaderboards',
+        nodes: [
+          { id: 'ph', x: 0, y: 0, l: 'Phone app', sub: 'records offline', s: 'browser', w: 150 },
+          { id: 'api', x: 1, y: 0, l: 'Activity API', sub: 'upload, then 202', w: 150 },
+          { id: 'ts', x: 2, y: 0, l: 'Track storage', sub: 'GPS files', w: 150 },
+          { id: 'ff', x: 0, y: 1, l: 'Followers’ feeds', sub: 'fan-out on write', w: 150 },
+          { id: 'pw', x: 1, y: 1, l: 'Processing', sub: 'stats, segment matching', s: 'stack', k: 'a', w: 150 },
+          { id: 'ad', x: 2, y: 1, l: 'Activities', sub: 'stats, route line', s: 'db', w: 150 },
+          { id: 'sl', x: 1, y: 2, l: 'Segment leaderboards', sub: 'sorted sets', k: 's', w: 150 }
+        ],
+        edges: [
+          { f: 'ph', t: 'api', l: 'upload' }, { f: 'api', t: 'ts', l: 'store' }, { f: 'api', t: 'pw', l: 'job' },
+          { f: 'pw', t: 'ad', l: 'save' }, { f: 'pw', t: 'ff', l: 'post' }, { f: 'pw', t: 'sl', l: 'times' }
+        ] },
+      brief: { name: 'Fitness tracking', core: 'Record GPS on the device, upload the finished activity, process it in the background',
+        tests: 'Offline-first capture, big uploads off the request path, leaderboards from matched routes',
+        ask: 'Athletes record runs and rides, see distance, pace and a map, follow friends, and compare times on popular stretches of road (segments). **Targets:** recording works without signal; an upload is processed within a minute.',
+        num: '20 M activities a day ≈ 230 uploads/s · one GPS point a second for an hour ≈ 3,600 points ≈ 100 KB compressed ≈ 2 TB a day · live tracking, if offered, is a separate path like [[geo-ride|ride-hailing]]',
+        api: [
+          'POST /activities {id, type, startedAt} → 201 {uploadUrl}',
+          'PUT {uploadUrl}   # the GPS file, straight to object storage',
+          'GET /segments/{id}/leaderboard?period=year → 200 [efforts]'],
+        data: [
+          '`activities(id, athlete_id, type, distance_m, moving_s, route_line, started_at)`',
+          'Raw tracks in object storage, one file per activity',
+          '`efforts(segment_id, athlete_id, activity_id, elapsed_s)` and a sorted set per segment'],
+        deep: [
+          '**Offline first:** the phone stores points locally and uploads when the activity ends, retrying until the server confirms; an activity ID made on the phone makes the retry safe.',
+          '**Upload path:** big GPS files go straight to object storage ([[pat-blob|large files]]); a queue starts the processing.',
+          '**Segment matching:** find segments whose bounding boxes the track crosses with a geo index, then check that the track follows each one from start to end.',
+          '**Leaderboards:** a sorted set per segment and period, as in the [[data-board|leaderboard]]; reject impossible times, such as a run at car speed.',
+          '**Feed:** fan the finished activity out to followers, as in the [[feed-news|news feed]].',
+          '**Privacy zones:** hide the start and end of a track near a home address before anyone else sees it.'],
+        see: ['pat-blob', 'data-board', 'idx-geo', 'feed-news'] } },
 
     { k: 'call', kind: 'key', text: 'Presence and location are short-lived: a value that is wrong in ten seconds needs a TTL, not a transaction. Keep it in memory with expiry, and persist only what you need later.' }
   ]
@@ -4015,7 +4282,46 @@ WHERE  id = @auction
           '**Risk checks:** balance and limit checks run at the gateway, before sequencing.',
           '**Market data:** a separate publisher fans trades and quotes out to subscribers.',
           '**Brokerages:** an app like Robinhood doesn’t match orders; it routes them to exchanges and tracks the fills asynchronously.'],
-        see: ['pat-contention', 'msg-order', 'dist-consensus'] } }
+        see: ['pat-contention', 'msg-order', 'dist-consensus'] } },
+
+    { k: 'dg', id: 'txn-broker', t: 'Stock brokerage (Robinhood)', v: 'Common', kw: 'robinhood brokerage trading app orders exchange FIX execution report fills market data quotes positions buying power',
+      cap: '**A brokerage doesn’t match orders: it records them and routes them.** The order is saved first, then sent to an exchange through a gateway. Fills come back later, sometimes in parts, and update the order and the user’s position. Prices flow the other way: a market-data feed fans each symbol’s quotes out to every app that is watching it.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 100, minw: 560,
+        alt: 'The app sends an order to the order service, which saves it in the orders and positions database and exchanges orders and fills with exchanges through an exchange gateway; a market-data feed sends prices to a quote service, which streams them to the watchlist screen',
+        nodes: [
+          { id: 'ap', x: 0, y: 0, l: 'App', sub: 'buy 10 AAPL', s: 'browser', w: 124 },
+          { id: 'os', x: 1, y: 0, l: 'Order service', sub: 'save, then send', k: 'a', w: 124 },
+          { id: 'gw', x: 2, y: 0, l: 'Exchange gateway', sub: 'FIX sessions', w: 124 },
+          { id: 'ex', x: 3, y: 0, l: 'Exchanges', sub: 'match orders', s: 'ext', w: 124 },
+          { id: 'db', x: 1, y: 1, l: 'Orders, positions', sub: 'fills update both', s: 'db', k: 's', w: 124 },
+          { id: 'wl', x: 0, y: 2, l: 'Watchlist', sub: 'live prices', s: 'browser', w: 124 },
+          { id: 'qs', x: 1, y: 2, l: 'Quote service', sub: 'a channel per symbol', k: 'g', w: 124 },
+          { id: 'md', x: 2, y: 2, l: 'Market data', sub: 'vendor feed', s: 'ext', w: 124 }
+        ],
+        edges: [
+          { f: 'ap', t: 'os' }, { f: 'os', t: 'gw', both: true }, { f: 'gw', t: 'ex', both: true, l: 'orders, fills' },
+          { f: 'os', t: 'db', l: 'save first', k: 'w' }, { f: 'md', t: 'qs' }, { f: 'qs', t: 'wl', l: 'SSE', k: 'g' }
+        ] },
+      brief: { name: 'Brokerage', core: 'Save the order, route it to an exchange, apply fills as they arrive; stream quotes per symbol',
+        tests: 'Another company’s system finishes your transaction: idempotent order IDs and reconciled fills',
+        ask: 'Users watch live prices, buy and sell stocks, and see their orders and positions update. **Targets:** no order sent twice or lost, positions always match the fills, quotes about a second old.',
+        num: '10 M users, 5 M orders a day ≈ 60/s, 10× at the market open · 10k symbols × ~1 quote a second ≈ 10k ticks/s in, fanned out to millions of open screens',
+        api: [
+          'POST /orders {symbol, side, qty, type, limitPrice?}   # header Idempotency-Key',
+          'GET /orders/{id} → 200 {status, filledQty, avgPrice}',
+          'GET /quotes/stream?symbols=AAPL,TSLA   # SSE'],
+        data: [
+          '`orders(id, user_id, symbol, side, qty, status, client_order_id UNIQUE)`',
+          '`fills(order_id, exec_id UNIQUE, qty, price, at)`',
+          '`positions(user_id, symbol, qty, cost_basis)`: changed only by fills'],
+        deep: [
+          '**Save first, then send:** write the order as `pending` with its own ID before routing it, so a crash between the two can be found and finished, never repeated.',
+          '**Fills arrive later:** the exchange answers over FIX with execution reports, sometimes several partial fills; dedupe on the execution ID and update the order and the position in one transaction.',
+          '**Lost answers:** when no reply comes, ask the exchange for the order’s status by its ID instead of sending it again, and reconcile with the end-of-day files.',
+          '**Buying power:** hold the cash when the order is placed and release the unused part as fills arrive, as in a [[txn-wallet|wallet]].',
+          '**Quotes:** one upstream subscription per symbol; every app watching it gets the same update ([[rtm-live|live fan-out]]).',
+          '**The open:** orders spike at 9:30; queue them, and keep quotes flowing even if order entry slows down.'],
+        see: ['txn-exchange', 'txn-wallet', 'rel-idem', 'rtm-live'] } }
   ]
 });
 
@@ -4399,6 +4705,46 @@ ZREVRANGE lb:2026-10 145 155 WITHSCORES     # the players around rank 150`,
           '**JavaScript pages:** a separate, slower pool of headless browsers for pages that need rendering.'],
         see: ['dist-bloom', 'dist-prob', 'inf-sched', 'feed-search'] } },
 
+    { k: 'dg', id: 'data-price', t: 'Price tracker (CamelCamelCamel)', v: 'Common', kw: 'camelcamelcamel keepa price tracker price drop alert amazon product crawl schedule priority price history watch target',
+      cap: '**Check what people watch, and alert on the change.** A scheduler decides which product pages to check and how often, favoring products with many watchers. Crawlers record a price only when it changes; each change goes to an alert service that finds the watchers whose target it crossed and notifies each of them once.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 100, minw: 560,
+        alt: 'A scheduler fills a crawl queue that crawlers read before fetching store pages; crawlers write price changes to price history, which feeds an alert service; the alert service looks up watches, which users create in the app, and sends notifications',
+        nodes: [
+          { id: 'sc', x: 0, y: 0, l: 'Scheduler', sub: 'more watchers, more often', w: 124 },
+          { id: 'cq', x: 1, y: 0, l: 'Crawl queue', s: 'queue', w: 124 },
+          { id: 'cr', x: 2, y: 0, l: 'Crawlers', sub: 'polite per store', s: 'stack', w: 124 },
+          { id: 'sp', x: 3, y: 0, l: 'Store pages', s: 'ext', w: 124 },
+          { id: 'ph', x: 2, y: 1, l: 'Price history', sub: 'only changes', s: 'db', k: 's', w: 124 },
+          { id: 'al', x: 3, y: 1, l: 'Alert service', sub: 'targets crossed?', k: 'w', w: 124 },
+          { id: 'ua', x: 0, y: 2, l: 'User app', sub: 'set a target price', s: 'browser', w: 124 },
+          { id: 'wd', x: 1, y: 2, l: 'Watches', sub: 'product → targets', s: 'db', w: 124 },
+          { id: 'nt', x: 3, y: 2, l: 'Notifications', sub: 'email, push', w: 124 }
+        ],
+        edges: [
+          { f: 'sc', t: 'cq' }, { f: 'cq', t: 'cr' }, { f: 'cr', t: 'sp', l: 'fetch' }, { f: 'cr', t: 'ph', l: 'new price' },
+          { f: 'ph', t: 'al' }, { f: 'al', t: 'wd', l: 'who?' }, { f: 'ua', t: 'wd', l: 'watch' }, { f: 'al', t: 'nt', l: 'once' }
+        ] },
+      brief: { name: 'Price tracker', core: 'Crawl product pages by priority, keep price history, alert watchers when a target is crossed',
+        tests: 'Spending a limited crawl budget by popularity, and alerting exactly once per price drop',
+        ask: 'Users watch a product with a target price and get an alert when it drops below; product pages show the price history. **Targets:** popular products checked at least hourly, one alert per drop, stores never block us.',
+        num: '100 M products, but 1 M of them carry most of the watchers · those hourly ≈ 280 fetches/s; the rest daily ≈ 1,200/s · history: 100 M × 365 changes × ~16 B ≈ 600 GB a year at most',
+        api: [
+          'POST /watches {productUrl, targetPrice} → 201',
+          'GET /products/{id}/history?from=… → 200 [{at, price}]',
+          'event PriceChanged {productId, old, new, at}'],
+        data: [
+          '`products(id, url, store, last_price, next_check_at, priority)`',
+          '`prices(product_id, at, price)`: a row only when the price changes',
+          '`watches(product_id, user_id, target, last_alerted_price)`: indexed by (product_id, target)'],
+        deep: [
+          '**Crawl budget:** stores limit how fast you may fetch, so spend fetches where they matter: by watcher count and by how often a price has changed before.',
+          '**Store only changes:** record a price when it differs from the last one, so history stays small and every row is an event.',
+          '**Who to alert:** on a drop, query the watches for that product with `target >= new price`; the (product, target) index makes it one range scan.',
+          '**Once per drop:** keep the price each user was last alerted at, so a price that flickers doesn’t send ten emails ([[rtm-notify|notifications]]).',
+          '**Cheaper sources:** an official product API, or a browser extension that reports the prices users see, cuts most of the crawling.',
+          '**Being polite:** a queue and a rate limit per store, as in the [[data-crawl|web crawler]], or the store blocks you.'],
+        see: ['data-crawl', 'inf-sched', 'rtm-notify', 'idx-ts'] } },
+
     { k: 'call', kind: 'trap', text: 'Exact, real-time and cheap: a counting pipeline gets two of the three. Ask which pair the product needs. Dashboards take fast and approximate; billing takes exact and late.' }
   ]
 });
@@ -4696,9 +5042,9 @@ RETURNING id, type, payload;`,
 
 window.SDI.push({
   id: 'ai', code: 'AI', grp: 'Case studies', name: 'LLM-backed systems',
-  blurb: 'Prompts about LLM features now sit beside the classics: a chat service, retrieval over company documents, a model gateway. The usual building blocks apply; the new parts are GPU memory, tokens and evaluation.',
+  blurb: 'Prompts about LLM features now sit beside the classics: a chat service, answers from company documents, an agent that uses tools, a gateway in front of the models. The usual building blocks apply; the new parts are GPU memory, tokens and evaluation.',
   blocks: [
-    { k: 'sub', t: 'Case studies', d: 'The two LLM prompts that come up most.' },
+    { k: 'sub', t: 'Case studies', d: 'The four LLM prompts that come up most.' },
 
     { k: 'dg', id: 'ai-chat', t: 'A ChatGPT-style chat service', v: 'Must know', kw: 'ChatGPT LLM chat service streaming SSE tokens model gateway inference GPU rate limit tokens per minute',
       cap: '**A streaming request path in front of an expensive, scarce backend.** The gateway limits users by tokens rather than requests, the chat service builds the prompt from stored history, and a model gateway picks a model and fails over. Tokens stream back to the client as they are generated.',
@@ -4731,7 +5077,7 @@ window.SDI.push({
         deep: [
           '**Context window:** long histories outgrow it; summarize or retrieve the older turns.',
           '**Capacity:** scale GPUs on queue depth and tokens per second, not CPU; when full, queue or shed by priority.',
-          '**Fallbacks:** the model gateway retries on another replica, another region or a smaller model.',
+          '**Fallbacks:** the [[ai-gateway|model gateway]] retries on another replica, another region or a smaller model.',
           '**Billing:** an idempotent request ID, so a retry is not charged twice.',
           '**Prefix caching:** a shared system prompt is computed once and reused.',
           '**Disconnects:** stop generating when the client goes away; GPU time is the cost.'],
@@ -4773,6 +5119,87 @@ window.SDI.push({
           '**Prompt injection:** treat retrieved text as data, not instructions.',
           '**Evaluation:** a fixed question set, run before every change to chunking, prompts or models.'],
         see: ['idx-vector', 'idx-inverted', 'ai-ops', 'sec-bola'] } },
+
+    { k: 'dg', id: 'ai-agent', t: 'AI agent that uses tools', v: 'Common', kw: 'ai agent agentic tool calling function calling MCP agent loop memory guardrails human approval durable workflow evals budget',
+      cap: '**An agent is a loop: the model picks a tool, your code runs it, the result goes back to the model.** Run the loop as a durable workflow, so a crash resumes at the last step instead of starting over. Tools sit behind a gateway that uses the user’s own permissions and waits for approval before anything that can’t be undone; every step is logged for replay and evaluation.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 112, minw: 560,
+        alt: 'The user app sends a goal and approvals to the agent API, which starts the agent loop; the loop exchanges context and tool calls with the LLM gateway, appends every step to a steps and memory store, and runs tools through a tool gateway that checks permissions and approvals before calling APIs and MCP servers',
+        nodes: [
+          { id: 'ua', x: 0, y: 0, l: 'User app', sub: 'goal, approvals', s: 'browser', w: 124 },
+          { id: 'api', x: 1, y: 0, l: 'Agent API', sub: 'start, stream, approve', w: 124 },
+          { id: 'lp', x: 2, y: 0, l: 'Agent loop', sub: 'durable workflow', s: 'stack', k: 'a', w: 124 },
+          { id: 'lg', x: 3, y: 0, l: 'LLM gateway', sub: 'models, budgets', w: 124 },
+          { id: 'sm', x: 1, y: 1, l: 'Steps, memory', sub: 'log, facts per user', s: 'db', w: 124 },
+          { id: 'tg', x: 2, y: 1, l: 'Tool gateway', sub: 'scopes, approvals', k: 'w', w: 124 },
+          { id: 'tl', x: 3, y: 1, l: 'Tools', sub: 'APIs, MCP servers', s: 'ext', w: 124 }
+        ],
+        edges: [
+          { f: 'ua', t: 'api' }, { f: 'api', t: 'lp' }, { f: 'lp', t: 'lg', both: true },
+          { f: 'lp', t: 'tg', l: 'run tool' }, { f: 'tg', t: 'tl' }, { f: 'lp', t: 'sm', l: 'append' }
+        ] },
+      brief: { name: 'AI agent', core: 'A model-and-tools loop run as a durable workflow; tools sit behind a permission gateway',
+        tests: 'Long, failure-prone, costly runs: checkpoint every step, make tools safe to repeat, cap the budget',
+        ask: 'A user states a goal (“refund my damaged order”, “fix this failing test”); the agent plans, calls tools, asks before risky actions and reports back. **Targets:** most tasks finish in minutes, it never acts beyond the user’s rights, it stays within a cost budget.',
+        num: '1 M tasks a day ≈ 12/s · ~10 model calls each, re-sending a growing context: about 100k input tokens a task, so tokens are the main cost · 2 minutes a task ≈ 1,400 tasks running at once',
+        api: [
+          'POST /tasks {goal} → 202 {taskId}',
+          'GET /tasks/{id}/events   # SSE: step, tool_call, needs_approval, done',
+          'POST /tasks/{id}/approvals/{stepId} {approve: true} → 204'],
+        data: [
+          '`tasks(id, user_id, goal, status, token_budget, tokens_used)`',
+          '`steps(task_id, n, kind, input, output, tokens)`: append-only; the audit log, and where a crash resumes',
+          '`tools(name, json_schema, scopes, needs_approval)`',
+          'Long-term memory: facts per user in a vector index'],
+        deep: [
+          '**Durable loop:** every model call and tool call is a checkpointed step, so a crashed worker resumes where it stopped ([[pat-durable|durable execution]]).',
+          '**Tools that may run twice:** a retried step can repeat a tool call, so each call carries an idempotency key ([[rel-idem|idempotency]]).',
+          '**Permissions outside the model:** the tool gateway calls tools with the user’s own scopes; a prompt is not a security boundary ([[sec-bola|object-level checks]]).',
+          '**Human approval:** refunds, deletes and payments pause the workflow until the user approves; a paused task costs nothing while it waits.',
+          '**Budgets:** limits on steps, tokens and time stop loops that go nowhere; return the partial result instead.',
+          '**Context:** summarize old steps, fetch memories by relevance, and keep the start of the prompt stable so it can be cached.',
+          '**Guardrails:** tool results and web pages are data, not instructions; filter what goes into the model and what comes out ([[ai-ops|production concerns]]).',
+          '**Tools and evals:** describe tools with JSON schemas, or serve them over MCP so many agents can share them; replay a fixed set of tasks before every prompt or model change.'],
+        see: ['pat-durable', 'rel-idem', 'ai-gateway', 'ai-ops'] } },
+
+    { k: 'dg', id: 'ai-gateway', t: 'LLM gateway: one API for every model', v: 'Common', kw: 'llm gateway model router proxy openai compatible token rate limits budgets fallback providers semantic cache usage metering PII redaction',
+      cap: '**One door in front of every model.** Services call the gateway with a team key and a model alias. It checks the team’s token budget, picks a provider, streams the answer back and records usage. When a provider is slow or returns 429s, it retries on another; a cache answers repeated prompts.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 84, minw: 520,
+        alt: 'Your services call the LLM gateway, which checks budgets and the cache in Redis, routes requests to provider A, provider B or self-hosted models, and emits usage events that feed billing and dashboards',
+        nodes: [
+          { id: 'rd', x: 1, y: 0, l: 'Redis', sub: 'budgets, cache', k: 's', w: 150 },
+          { id: 'pa', x: 2, y: 0, l: 'Provider A', sub: 'hosted API', s: 'ext', w: 150 },
+          { id: 'sv', x: 0, y: 1, l: 'Your services', sub: 'team key, model alias', s: 'stack', w: 150 },
+          { id: 'gw', x: 1, y: 1, l: 'LLM gateway', sub: 'check, route, stream', k: 'a', w: 150 },
+          { id: 'pb', x: 2, y: 1, l: 'Provider B', sub: 'hosted API', s: 'ext', w: 150 },
+          { id: 'bd', x: 0, y: 2, l: 'Billing, dashboards', sub: 'cost per team', w: 150 },
+          { id: 'ue', x: 1, y: 2, l: 'Usage events', sub: 'tokens per request', s: 'queue', w: 150 },
+          { id: 'sh', x: 2, y: 2, l: 'Self-hosted models', sub: 'GPU fleet', w: 150 }
+        ],
+        edges: [
+          { f: 'sv', t: 'gw', l: 'request' }, { f: 'gw', t: 'rd' }, { f: 'gw', t: 'pa' }, { f: 'gw', t: 'pb', l: 'route' },
+          { f: 'gw', t: 'sh', l: 'fallback', d: true }, { f: 'gw', t: 'ue' }, { f: 'ue', t: 'bd' }
+        ] },
+      brief: { name: 'LLM gateway', core: 'A proxy with per-team token budgets, provider routing and fallback, a cache, and usage metering',
+        tests: 'Limits and costs are counted in tokens, answers stream, and providers fail or throttle often',
+        ask: 'Every team calls models through one internal API instead of holding provider keys. **Targets:** adds under 20 ms, keeps each team within its budget, survives a provider outage, shows the cost per team.',
+        num: '2,000 requests/s × ~1,500 tokens ≈ 3 M tokens/s · 10-second streams ≈ 20k open at once · full prompt logs ≈ 2,000/s × 6 KB ≈ 1 TB a day, so sample and redact them',
+        api: [
+          'POST /v1/chat/completions {model: "chat-default", messages, stream: true}',
+          'header Authorization: Bearer <team key>',
+          '429 Too Many Requests + Retry-After   # the team is out of tokens for now'],
+        data: [
+          '`routes(alias, provider, model, weight, fallback_order)`',
+          '`budget:{team}:{minute}`: tokens used, in Redis',
+          '`usage(team, model, day, tokens_in, tokens_out, cost)`: built from usage events',
+          'Prompt logs, sampled and redacted, in object storage with a short retention'],
+        deep: [
+          '**Token limits:** estimate a request’s input tokens, take them from the team’s bucket, and correct the count with the real usage when the stream ends ([[inf-rate|rate limiter]]).',
+          '**Aliases:** teams ask for `chat-default`; the gateway maps it to a provider and model, so switching models needs no code change.',
+          '**Fallback:** on a 429, a 5xx or a slow first token, retry on the next provider; a circuit breaker per provider stops traffic to one that is down ([[rel-cb|circuit breaker]]).',
+          '**Streaming:** pass tokens through as they arrive, count usage at the end, and cancel the upstream call when the client hangs up.',
+          '**Caching:** an exact-match cache keyed by a hash of the prompt and settings is safe; a semantic cache suits only public questions that aren’t about one user.',
+          '**Data rules:** remove personal data before a prompt leaves, keep EU traffic on EU endpoints, and hold provider keys only in the gateway.'],
+        see: ['inf-rate', 'rel-cb', 'ai-chat', 'blk-proxy'] } },
 
     { k: 'call', kind: 'trap', text: 'Permissions belong in retrieval, not in the prompt. If the search returns a chunk the user isn’t allowed to see, no instruction reliably stops the model from quoting it.' },
 
@@ -4998,8 +5425,10 @@ window.SDI_FINDER = [
   { g: 'Draw the high-level design', rows: [
     ['Draw the first diagram', 'a reference architecture and what each part is for', ['blk-ref', 'blk-parts', 'flow-board']],
     ['Balance load', 'layer 4 or 7, algorithms, gateways', ['blk-lb', 'blk-algos', 'blk-proxy']],
+    ['Explain what happens on the network', 'DNS, TCP, TLS, HTTP versions, round trips', ['blk-https', 'blk-net', 'num-latency']],
     ['Design the API', 'styles, resources, pagination, status codes', ['api-styles', 'api-rest', 'api-page', 'api-status']],
     ['Push updates to clients', 'WebSockets, SSE, mobile push', ['api-rt', 'rtm-live', 'rtm-chat', 'rtm-notify']],
+    ['Model the data', 'entities, queries, keys, graphs and trees', ['db-model', 'db-shapes', 'db-key']],
     ['Pick a database', 'by access pattern and consistency', ['db-choose', 'db-families', 'tech-map', 'style-data']],
     ['Know a technology’s limits', 'Kafka, Redis, DynamoDB, Cosmos DB, PostgreSQL', ['tech-map', 'tech-kafka', 'tech-redis', 'tech-nosql', 'tech-pg']],
     ['Upload big files', 'pre-signed URLs, SAS, multipart', ['pat-blob', 'pat-sas', 'media-video']]
@@ -5032,19 +5461,22 @@ window.SDI_FINDER = [
   ] },
   { g: 'Practice a prompt', rows: [
     ['Pick a case study', 'all of them in one index, by family', ['play-index', 'play-themes', 'play-more']],
-    ['Build a feed or a photo app', 'push, pull or hybrid fan-out', ['feed-news', 'feed-fanout', 'media-photo', 'data-counter']],
-    ['Build search or typeahead', 'inverted indexes, tries, ranking', ['feed-search', 'feed-type', 'idx-inverted']],
+    ['Build a feed, news or photo app', 'push, pull or hybrid fan-out', ['feed-news', 'feed-fanout', 'feed-agg', 'media-photo', 'data-counter']],
+    ['Build search or typeahead', 'inverted indexes, tries, ranking', ['feed-search', 'feed-posts', 'feed-type', 'idx-inverted']],
     ['Find things nearby', 'geohash, H3, Redis GEO, PostGIS', ['geo-places', 'geo-ride', 'idx-geo', 'idx-geo-redis']],
-    ['Match people or dispatch couriers', 'geo-shards, decks, order state', ['geo-match', 'geo-food', 'geo-friends', 'geo-maps']],
+    ['Match people or dispatch couriers', 'geo-shards, decks, warehouses, order state', ['geo-match', 'geo-food', 'geo-local', 'geo-friends']],
+    ['Track workouts or routes', 'offline capture, uploads, segments, maps', ['geo-fitness', 'geo-maps', 'pat-blob']],
     ['Build chat, calls or live updates', 'gateways, pub/sub, media servers', ['rtm-chat', 'rtm-live', 'rtm-call', 'rtm-notify']],
+    ['Build a multiplayer game', 'one server per game, clocks, ratings', ['rtm-chess', 'data-board', 'api-rt']],
     ['Build collaborative editing', 'one server per document, OT, CRDTs', ['rtm-docs', 'rtm-ot', 'api-rt']],
     ['Handle money or scarce stock', 'ledgers, holds, atomic updates', ['txn-pay', 'txn-wallet', 'txn-flash', 'txn-book']],
-    ['Take orders, bids or trades', 'sagas, conditional writes, one sequence', ['txn-shop', 'txn-auction', 'txn-exchange']],
+    ['Take orders, bids or trades', 'sagas, conditional writes, one sequence', ['txn-shop', 'txn-auction', 'txn-exchange', 'txn-broker']],
     ['Stream video or sync files', 'transcoding, segments, chunks, CDNs', ['media-video', 'media-live', 'media-sync']],
     ['Count, rank and aggregate events', 'streams, windows, heaps, sketches', ['data-topk', 'data-ads', 'data-board', 'data-metrics']],
     ['Design a piece of infrastructure', 'cache, queue, key-value and object stores', ['inf-cache', 'inf-queue', 'inf-kv', 'inf-object']],
     ['Schedule jobs or run untrusted code', 'leases, queues, sandboxes', ['inf-sched', 'inf-judge', 'data-crawl']],
-    ['Design an LLM feature', 'chat service, RAG, serving numbers', ['ai-chat', 'ai-rag', 'ai-numbers', 'ai-gpu']],
+    ['Track prices or crawl the web', 'crawl budgets, price history, alerts', ['data-price', 'data-crawl', 'inf-sched']],
+    ['Design an LLM feature', 'chat, RAG, agents, a gateway, serving numbers', ['ai-chat', 'ai-rag', 'ai-agent', 'ai-gateway', 'ai-numbers']],
     ['Store and search embeddings', 'vector indexes and their memory', ['idx-vector', 'ai-numbers', 'tech-pg']],
     ['See how real systems did it', 'twenty-six sourced write-ups, one row each', ['real-data', 'real-live', 'real-ops']]
   ] }
