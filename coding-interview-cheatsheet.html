@@ -709,6 +709,41 @@ a.lc:hover{border-color:var(--accent-fill);background:var(--accent-soft)}
   .trc-desc td:last-child{min-width:7.5rem;font-size:12px}
   .pi-bar .wdg-row{gap:6px 10px}
 }
+
+/* Problem pictures (85-pics.js): one worked example, drawn under its line in the Example row */
+.pic{display:block;max-width:100%;height:auto;margin:9px 0 6px}
+.px-ex + .pic{margin-top:8px}
+.pic + .px-ex{margin-top:6px}
+.pic text{font-family:var(--f-sans);font-size:11px;fill:var(--ink-2)}
+.pic .v{font-family:var(--f-mono);font-size:12.5px;fill:var(--ink)}
+.pic .vs{font-family:var(--f-mono);font-size:11px;fill:var(--ink-2)}
+.pic .v.b,.pic .vs.b{font-weight:600;fill:var(--ink)}
+.pic .v.dim,.pic .vs.dim{fill:var(--ink-3)}
+.pic .ix{font-family:var(--f-mono);font-size:10px;fill:var(--ink-3)}
+.pic .mk{font-size:10.5px;font-weight:600;fill:var(--k,var(--ink-2))}
+.pic .lb{font-size:11px;fill:var(--ink-3)}
+.pic .rt{font-size:12px;fill:var(--ink-2)}
+.pic .kt{fill:var(--k);font-weight:600}
+.pic .el{font-family:var(--f-mono);font-size:10.5px;fill:var(--k,var(--ink-2))}
+.pic .cap{font-size:11px;font-weight:600;fill:var(--ink-3);letter-spacing:.02em}
+.pic .c0{fill:var(--surface);stroke:var(--line-2);stroke-width:1}
+.pic .cz{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1}
+.pic .cell{fill:var(--kf);stroke:var(--k);stroke-width:1.3}
+.pic .dash{stroke-dasharray:4 3}
+.pic .ln{fill:none;stroke:var(--ink-3);stroke-width:1.2}
+.pic .lk{fill:none;stroke:var(--k);stroke-width:1.8}
+.pic .ah0{fill:var(--ink-3)}
+.pic .ahk{fill:var(--k)}
+.pic .wt{fill:var(--sky-soft);stroke:var(--sky);stroke-width:1}
+.pic .bx{fill:var(--kf);fill-opacity:.55;stroke:var(--k);stroke-width:1.4;stroke-dasharray:5 3}
+.pic .hl{stroke:var(--k);stroke-width:1.3;stroke-dasharray:5 3}
+.pic .lbg{fill:var(--bg)}
+.pic .pt{fill:var(--k);stroke:var(--bg);stroke-width:1.5}
+.pic .mk.k-m,.pic .el.k-m,.pic .kt.k-m{fill:var(--ink-3)}
+.pic .lk.k-m{stroke:var(--ink-3)}
+.pic .ahk.k-m{fill:var(--ink-3)}
+.pic-cap{margin:-2px 0 4px;font-size:12.6px;line-height:1.45;color:var(--ink-3);max-width:62ch}
+.pic-cap + .px-ex{margin-top:8px}
 </style>
 </head>
 <body>
@@ -3121,6 +3156,7 @@ window.NCS.push({
         slug: 'range-sum-query-immutable',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [1, 2, 3, 4], l: 'nums', i: true, ks: '.gg.', sp: [[1, 2, 'g', '2 + 3 = 5']] }, { t: 'cells', v: [0, 1, 3, 6, 10], l: 'pre', off: -0.5, i: true, ks: '.w.g.', r: '6 − 1 = 5', rk: 'g' }],
       code: `
 int[] BuildPrefix(int[] nums)
 {
@@ -3165,6 +3201,7 @@ int RangeSum(int[] pre, int l, int r) => pre[r + 1] - pre[l];   // nums[l..r], i
         slug: 'subarray-sum-equals-k',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [1, 2, 3], l: 'nums', i: true, ks: 'gga', sp: [[0, 1, 'g', '1 + 2 = 3'], [2, 2, 'a', '3']] }, { t: 'cells', v: [0, 1, 3, 6], l: 'running sum', off: -0.5, ks: 'g.wa', arc: [[0, 2, 'g', '+3'], [2, 3, 'a', '+3']] }] },
       code: `
 public int SubarraySum(int[] nums, int k)
 {
@@ -3198,6 +3235,7 @@ public int SubarraySum(int[] nums, int k)
         slug: 'range-sum-query-2d-immutable',
         diff: 'Medium'
       },
+      pic: [{ t: 'side', p: [[{ t: 'grid', v: [[1, 2], [3, 4]], hdr: true, ks: ['.g', '.g'], cap: { b: '2 + 4 = 6' } }], [{ t: 'grid', v: [[0, 0, 0], [0, 1, 3], [0, 4, 10]], ks: ['.wb', '...', '.bg'], cap: { b: '10 − 4 − 0 + 0 = 6' } }]], c: ['matrix', 'p: corner sums'], sep: '' }],
       code: `
 int[,] Build2D(int[][] m)
 {
@@ -3244,6 +3282,7 @@ int Region(int[,] p, int r1, int c1, int r2, int c2) =>       // inclusive corne
         diff: 'Medium',
         prem: true
       },
+      pic: [{ t: 'cells', v: [null, '+2', '+2', '+2', null], l: '[1, 3] +2', ks: 'ggggg' }, { t: 'cells', v: [null, null, '+3', '+3', '+3'], l: '[2, 4] +3', ks: 'aaaaa' }, { t: 'cells', v: ['−2', '−2', '−2', null, null], l: '[0, 2] −2', ks: 'wwwww' }, { t: 'cells', v: ['−2', '+2', '+3', '+2', '−2', '−3'], l: 'diff', i: true, ks: 'wgawga', g: 12 }, { t: 'cells', v: ['−2', 0, 3, 5, 3], l: 'running sum', ks: 'ggggg' }],
       code: `
 int[] ApplyRangeAdds(int n, int[][] updates)        // each update: [start, end, delta], inclusive
 {
@@ -3289,6 +3328,7 @@ int[] ApplyRangeAdds(int n, int[][] updates)        // each update: [start, end,
         slug: 'maximum-subarray',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['−2', 1, '−3', 4, '−1', 2, 1, '−5', 4], i: true, ks: '...gggg..', sp: [[3, 6, 'g', '4 − 1 + 2 + 1 = 6']] }],
       code: `
 public int MaxSubArray(int[] nums)
 {
@@ -3333,6 +3373,7 @@ public int MaxSubArray(int[] nums)
         slug: 'best-time-to-buy-and-sell-stock',
         diff: 'Easy'
       },
+      pic: [{ t: 'bars', v: [7, 1, 5, 3, 6, 4], i: true, ks: '.a..g.', bot: [[1, 'buy', 'a'], [4, 'sell', 'g']], arc: [[1, 4, 'g', '+5']] }],
       code: `
 public int MaxProfit(int[] prices)
 {
@@ -3376,6 +3417,7 @@ public int MaxProfit(int[] prices)
         slug: 'product-of-array-except-self',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [1, 2, 3, 4], l: 'nums', ks: '..w.' }, { t: 'cells', v: [1, 1, 2, 6], l: 'left', ks: '..w.' }, { t: 'cells', v: [24, 12, 4, 1], l: 'right', ks: '..w.' }, { t: 'cells', v: [24, 12, 8, 6], l: 'answer', ks: 'gggg', r: 'left × right: 2 × 4 = 8' }],
       code: `
 public int[] ProductExceptSelf(int[] nums)
 {
@@ -3423,6 +3465,7 @@ public int[] ProductExceptSelf(int[] nums)
         slug: 'rotate-array',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [1, 2, 3, 4, 5, 6, 7], l: 'start', ks: '....www' }, { t: 'cells', v: [7, 6, 5, 4, 3, 2, 1], l: 'reverse all', ks: 'www....' }, { t: 'cells', v: [5, 6, 7, 4, 3, 2, 1], l: 'reverse first 3', ks: 'www....' }, { t: 'cells', v: [5, 6, 7, 1, 2, 3, 4], l: 'reverse the rest', ks: 'wwwgggg' }],
       code: `
 public void Rotate(int[] nums, int k)              // rotate right by k
 {
@@ -3447,6 +3490,7 @@ public void Rotate(int[] nums, int k)              // rotate right by k
         slug: 'rotate-image',
         diff: 'Medium'
       },
+      pic: [{ t: 'side', p: [[{ t: 'grid', v: ['123', '456', '789'], cs: 24, ks: ['www'] }], [{ t: 'grid', v: ['147', '258', '369'], cs: 24, ks: ['w', 'w', 'w'] }], [{ t: 'grid', v: ['741', '852', '963'], cs: 24, ks: ['..w', '..w', '..w'] }]], sep: ['transpose', 'reverse rows'] }],
       code: `
 public void RotateMatrix(int[][] m)                // 90° clockwise, in place
 {
@@ -3477,6 +3521,7 @@ public void RotateMatrix(int[][] m)                // 90° clockwise, in place
         slug: 'spiral-matrix',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], p: [[0, 0], [0, 1], [0, 2], [0, 3], [1, 3], [2, 3], [2, 2], [2, 1], [2, 0], [1, 0], [1, 1], [1, 2]], pk: 'a', ks: ['g...', '..w.'], cap: { b: '1 2 3 4 8 12 11 10 9 5 6 7' } }],
       code: `
 public IList<int> SpiralOrder(int[][] m)
 {
@@ -3514,6 +3559,7 @@ public IList<int> SpiralOrder(int[][] m)
         slug: 'set-matrix-zeroes',
         diff: 'Medium'
       },
+      pic: [{ t: 'side', p: [[{ t: 'grid', v: ['111', '101', '111'], ks: ['', '.b.'] }], [{ t: 'grid', v: ['101', '000', '101'], ks: ['.w.', 'www', '.w.'] }]], c: ['before', 'after'], sep: 'clear' }],
       code: `
 public void SetZeroes(int[][] m)
 {
@@ -3614,6 +3660,7 @@ window.NCS.push({
         slug: 'two-sum',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [2, 7, 11, 15], i: true, ks: 'gg..', arc: [[1, 0, 'g', 'need 9 − 7 = 2']], r: 'target 9' }],
       code: `
 public int[] TwoSum(int[] nums, int target)
 {
@@ -3660,6 +3707,7 @@ public int[] TwoSum(int[] nums, int target)
         slug: 'longest-consecutive-sequence',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [100, 4, 200, 1, 3, 2], l: 'nums', ks: '.g.ggg' }, { t: 'list', v: [1, 2, 3, 4], l: 'run', ks: 'gggg', top: [[0, 'starts here: no 0', 'a']] }],
       code: `
 public int LongestConsecutive(int[] nums)
 {
@@ -3694,6 +3742,7 @@ public int LongestConsecutive(int[] nums)
         slug: 'contains-duplicate',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [1, 2, 3, 1], i: true, ks: 'g..g', arc: [[3, 0, 'g', 'already seen']] }],
       code: `
 public bool ContainsDuplicate(int[] nums)
 {
@@ -3725,6 +3774,7 @@ public bool ContainsDuplicate(int[] nums)
         slug: 'contains-duplicate-ii',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [1, 2, 3, 1], i: true, ks: 'g..g', arc: [[3, 0, 'g', 'in the window']], sp: [[0, 2, 'a', 'the last k = 3 values']] }],
       code: `
 public bool ContainsNearbyDuplicate(int[] nums, int k)
 {
@@ -3757,6 +3807,7 @@ public bool ContainsNearbyDuplicate(int[] nums, int k)
         slug: 'valid-anagram',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: 'anagram', l: 's', ks: 'w.w..w.' }, { t: 'cells', v: 'nagaram', l: 't', ks: '.w.w.w.' }, { t: 'cells', v: ['a 3', 'n 1', 'g 1', 'r 1', 'm 1'], l: 'counts', ks: 'w....', r: 'the same for both' }],
       code: `
 public bool IsAnagram(string s, string t)
 {
@@ -3789,6 +3840,7 @@ public bool IsAnagram(string s, string t)
         slug: 'group-anagrams',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['eat', 'tea', 'tan', 'ate', 'nat', 'bat'], l: 'words', ks: 'ggagaw' }, { t: 'arrow', v: 'sorted letters = the key' }, { t: 'cells', v: ['eat', 'tea', 'ate'], l: 'aet', ks: 'ggg' }, { t: 'cells', v: ['tan', 'nat'], l: 'ant', ks: 'aa' }, { t: 'cells', v: ['bat'], l: 'abt', ks: 'w' }],
       code: `
 public IList<IList<string>> GroupAnagrams(string[] strs)
 {
@@ -3823,6 +3875,7 @@ public IList<IList<string>> GroupAnagrams(string[] strs)
         slug: 'first-unique-character-in-a-string',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: 'leetcode', l: 's', i: true, ks: 'g.......', top: [[0, 'first with count 1', 'g']] }, { t: 'cells', v: [1, 3, 3, 1, 1, 1, 1, 3], l: 'count', ks: 'g.......' }],
       code: `
 public int FirstUniqChar(string s)
 {
@@ -3856,6 +3909,7 @@ public int FirstUniqChar(string s)
         slug: 'isomorphic-strings',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: 'egg', l: 's', ks: 'gaa' }, { t: 'cells', v: 'add', l: 't', ks: 'gaa', r: 'e ↔ a, g ↔ d, both ways' }],
       code: `
 public bool IsIsomorphic(string s, string t)
 {
@@ -3953,6 +4007,7 @@ window.NCS.push({
         slug: 'two-sum-ii-input-array-is-sorted',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [2, 7, 11, 15], i: 1, ks: 'gg..', top: [[0, 'L', 'g'], [1, 'R', 'g']], arc: [[3, 1, 'a', 'too big: R moves left']], r: '2 + 7 = 9' }],
       code: `
 public int[] TwoSumSorted(int[] nums, int target)       // sorted ascending; 1-based answer
 {
@@ -3990,6 +4045,7 @@ public int[] TwoSumSorted(int[] nums, int target)       // sorted ascending; 1-b
         slug: '3sum',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['−4', '−1', '−1', 0, 1, 2], l: 'sorted', i: true, ks: '.gg..g', top: [[1, 'i', 'g'], [2, 'L', 'g'], [5, 'R', 'g']], r: '−1 − 1 + 2 = 0', rk: 'g' }, { t: 'cells', v: ['−4', '−1', '−1', 0, 1, 2], l: 'sorted', ks: '.a.aa.', top: [[1, 'i', 'a'], [3, 'L', 'a'], [4, 'R', 'a']], r: '−1 + 0 + 1 = 0', rk: 'a' }],
       code: `
 public IList<IList<int>> ThreeSum(int[] nums)
 {
@@ -4053,6 +4109,7 @@ public IList<IList<int>> ThreeSum(int[] nums)
         slug: 'container-with-most-water',
         diff: 'Medium'
       },
+      pic: [{ t: 'bars', v: [1, 8, 6, 2, 5, 4, 8, 3, 7], i: true, ks: '.g......g', box: [[1.5, 7.5, 7, 's']], r: '7 × 7 = 49', rk: 'g' }],
       code: `
 public int MaxArea(int[] h)
 {
@@ -4096,6 +4153,7 @@ public int MaxArea(int[] h)
         slug: 'trapping-rain-water',
         diff: 'Hard'
       },
+      pic: [{ t: 'bars', v: [0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1], bw: 26, vals: false, i: true, water: [0, 1, 1, 2, 2, 2, 2, 3, 2, 2, 2, 1], r: '6 units', rk: 's' }],
       code: `
 public int Trap(int[] h)
 {
@@ -4135,6 +4193,7 @@ public int Trap(int[] h)
         slug: 'remove-duplicates-from-sorted-array',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [0, 0, 1, 1, 1, 2, 2, 3, 3, 4], l: 'before', i: true, ks: 'g.g..g.g.g' }, { t: 'cells', v: [0, 1, 2, 3, 4, 2, 2, 3, 3, 4], l: 'after', ks: 'gggggmmmmm', sp: [[0, 4, 'g', 'k = 5'], [5, 9, 'm', 'left over']] }] },
       code: `
 public int RemoveDuplicates(int[] nums)          // sorted input; keeps one of each
 {
@@ -4171,6 +4230,7 @@ public int RemoveDuplicates(int[] nums)          // sorted input; keeps one of e
         slug: 'move-zeroes',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [0, 1, 0, 3, 12], l: 'before', ks: 'wgwgg' }, { t: 'cells', v: [1, 3, 12, 0, 0], l: 'after', ks: 'gggww' }],
       code: `
 public void MoveZeroes(int[] nums)               // keeps the order of the non-zeros
 {
@@ -4216,6 +4276,7 @@ public void MoveZeroes(int[] nums)               // keeps the order of the non-z
         slug: 'sort-colors',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [2, 0, 2, 1, 1, 0], l: 'before', ks: 'sbsnnb' }, { t: 'cells', v: [0, 0, 1, 1, 2, 2], l: 'after', ks: 'bbnnss', sp: [[0, 1, 'b', '0s'], [2, 3, 'n', '1s'], [4, 5, 's', '2s']] }],
       code: `
 public void SortColors(int[] nums)
 {
@@ -4250,6 +4311,7 @@ static void Swap(int[] a, int i, int j) => (a[i], a[j]) = (a[j], a[i]);`,
         slug: 'is-subsequence',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: 'abc', l: 's', ks: 'ggg' }, { t: 'cells', v: 'ahbgdc', l: 't', i: true, ks: 'g.g..g', r: 'a, b, c in order' }],
       code: `
 public bool IsSubsequence(string s, string t)
 {
@@ -4289,6 +4351,7 @@ public bool IsSubsequence(string s, string t)
         slug: 'merge-sorted-array',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: [1, 2, 3, '', '', ''], l: 'a', i: true, ks: 'gggmmm' }, { t: 'cells', v: [2, 5, 6], l: 'b', ks: 'aaa' }, { t: 'cells', v: [1, 2, 2, 3, 5, 6], l: 'merged', ks: 'ggagaa', top: [[5, '1st', 'w'], [4, '2nd', 'w'], [3, '3rd', 'w']] }], c: 'a is filled from the back: 1st, 2nd, 3rd mark the first writes' },
       code: `
 public void Merge(int[] a, int m, int[] b, int n)      // a has room for m + n items
 {
@@ -4344,6 +4407,7 @@ window.NCS.push({
         slug: 'longest-substring-without-repeating-characters',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: 'abcabcbb', i: true, ks: 'ggg.....', sp: [[0, 2, 'g', 'abc: no repeats']] }],
       code: `
 public int LengthOfLongestSubstring(string s)
 {
@@ -4388,6 +4452,7 @@ public int LengthOfLongestSubstring(string s)
         slug: 'minimum-window-substring',
         diff: 'Hard'
       },
+      pic: [{ t: 'cells', v: 'ADOBECODEBANC', cw: 26, i: true, ks: 'w..w.w...gggg', sp: [[0, 5, 'w', 'ADOBEC, 6 long'], [9, 12, 'g', 'BANC, 4 long']] }],
       code: `
 public string MinWindow(string s, string t)
 {
@@ -4425,6 +4490,7 @@ public string MinWindow(string s, string t)
         slug: 'find-all-anagrams-in-a-string',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: 'cbaebabacd', cw: 28, i: true, ks: 'ggg...aaa.', sp: [[0, 2, 'g', 'cba'], [6, 8, 'a', 'bac']], r: '[0, 6]' }],
       code: `
 public IList<int> FindAnagrams(string s, string p)
 {
@@ -4475,6 +4541,7 @@ public IList<int> FindAnagrams(string s, string p)
         slug: 'longest-repeating-character-replacement',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: 'AABABBA', l: 's', i: true, ks: 'ggwg...', sp: [[0, 3, 'g', '4 long, 1 B to change ≤ k']] }, { t: 'cells', v: 'AAAA', l: 'after', ks: 'gggg' }] },
       code: `
 public int CharacterReplacement(string s, int k)
 {
@@ -4508,6 +4575,7 @@ public int CharacterReplacement(string s, int k)
         slug: 'subarrays-with-k-different-integers',
         diff: 'Hard'
       },
+      pic: { r: [{ t: 'cells', v: [1, 2, 1, 2, 3], i: true, sp: [[0, 1, 'g', '', 0], [2, 3, 'g', '', 0], [1, 2, 'g', '', 1], [3, 4, 'g', '', 1], [0, 2, 'g', '', 2], [1, 3, 'g', '', 3], [0, 3, 'g', '', 4]] }], c: '7 subarrays: at most 2 kinds (12) − at most 1 kind (5)' },
       code: `
 public int SubarraysWithKDistinct(int[] nums, int k) => AtMost(nums, k) - AtMost(nums, k - 1);
 
@@ -4610,6 +4678,7 @@ window.NCS.push({
         slug: 'valid-parentheses',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: '()[]{}', ks: 'ggaaww', arc: [[0, 1, 'g', '', 'n'], [2, 3, 'a', '', 'n'], [4, 5, 'w', '', 'n']] }], c: 'each closer must match the most recent opener' },
       code: `
 public bool IsValid(string s)
 {
@@ -4642,6 +4711,7 @@ public bool IsValid(string s)
         slug: 'min-stack',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['−2', 0, '−3'], l: 'values', top: [[2, 'top', 'a']] }, { t: 'cells', v: ['−2', '−2', '−3'], l: 'min so far', ks: '..g', r: 'GetMin() = −3', rk: 'g' }],
       code: `
 public class MinStack
 {
@@ -4676,6 +4746,7 @@ public class MinStack
         slug: 'implement-queue-using-stacks',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [1, 2], l: 'inbox', top: [[1, 'top', 'a']], r: 'after Push(1), Push(2)' }, { t: 'arrow', v: 'Peek(): the outbox is empty, so pour', x: 40 }, { t: 'cells', v: [2, 1], l: 'outbox', ks: '.g', top: [[1, 'top', 'g']], r: 'Peek() = 1, Pop() = 1', rk: 'g' }],
       code: `
 public class MyQueue
 {
@@ -4727,6 +4798,7 @@ public class MyQueue
         slug: 'evaluate-reverse-polish-notation',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['2', '1', '+', '3', '*'], l: 'tokens', ks: '..a.a' }, { t: 'tree', v: ['×', '+', '3', '2', '1'], l: 'as a tree', ks: { '×': 'a', '+': 'a' }, lab: { '+': '= 3', '×': ['= 9', 'g'] } }],
       code: `
 public int EvalRPN(string[] tokens)
 {
@@ -4767,6 +4839,7 @@ Eq(s.EvalRPN(new[] { "10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", 
         slug: 'daily-temperatures',
         diff: 'Medium'
       },
+      pic: [{ t: 'bars', v: [73, 74, 75, 71, 69, 72, 76, 73], min: 66, max: 77, bh: 70, ks: '..w...g.', arc: [[2, 6, 'g', '4 days']] }, { t: 'cells', v: [1, 1, 4, 2, 1, 1, 0, 0], l: 'wait', ks: '..w.....' }],
       code: `
 public int[] DailyTemperatures(int[] temps)
 {
@@ -4822,6 +4895,7 @@ public int[] DailyTemperatures(int[] temps)
         slug: 'largest-rectangle-in-histogram',
         diff: 'Hard'
       },
+      pic: [{ t: 'bars', v: [2, 1, 5, 6, 2, 3], i: true, ks: '..gg..', box: [[2, 3, 5, 'g', 'f']], r: '5 × 2 = 10', rk: 'g' }],
       code: `
 public int LargestRectangleArea(int[] heights)
 {
@@ -4875,6 +4949,7 @@ public int LargestRectangleArea(int[] heights)
         slug: 'sliding-window-maximum',
         diff: 'Hard'
       },
+      pic: [{ t: 'cells', v: [1, 3, '−1', '−3', 5, 3, 6, 7], l: 'nums', i: true, ks: '.g......', sp: [[0, 2, 'g', 'first window']] }, { t: 'cells', v: [3, 3, 5, 5, 6, 7], l: 'max', off: 2, ks: 'g.....', g: 10 }],
       code: `
 public int[] MaxSlidingWindow(int[] nums, int k)
 {
@@ -4993,6 +5068,7 @@ window.NCS.push({
         slug: 'implement-trie-prefix-tree',
         diff: 'Medium'
       },
+      pic: [{ t: 'list', v: ['·', 'a', 'p', 'p', 'l', 'e'], ks: '...w.g', top: [[0, 'root', 'm'], [3, 'no end mark', 'w'], [5, 'end of word', 'g']] }],
       code: `
 public class Trie
 {
@@ -5041,6 +5117,7 @@ public class Trie
         slug: 'word-search-ii',
         diff: 'Hard'
       },
+      pic: [{ t: 'grid', v: ['oaan', 'etae', 'ihkr', 'iflv'], p: [[0, 0], [0, 1], [1, 1], [2, 1]], pk: 'g', p2: [[1, 3], [1, 2], [1, 1]], pk2: 'a', ks: ['gg..', '.waa', '.g..', '....'], cap: { b: 'oath (teal) and eat (violet)' } }],
       code: `
 public IList<string> FindWords(char[][] board, string[] words)
 {
@@ -5103,6 +5180,7 @@ class TrieNode
         slug: 'valid-palindrome',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: 'amanaplanacanalpanama', cw: 17, ks: 'gaw...............wag', arc: [[0, 20, 'g', '', 'n', 44], [1, 19, 'a', '', 'n', 36], [2, 18, 'w', '', 'n', 28]] }], c: 'letters and digits only, lower case: it reads the same both ways' },
       code: `
 public bool IsPalindrome(string s)                     // letters and digits only, ignoring case
 {
@@ -5146,6 +5224,7 @@ public bool IsPalindrome(string s)                     // letters and digits onl
         slug: 'longest-palindromic-substring',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: 'babad', i: true, ks: 'gag..', top: [[1, 'center', 'a']], arc: [[0, 2, 'g', 'b = b', 'n']], sp: [[0, 2, 'g', 'bab']] }],
       code: `
 public string LongestPalindrome(string s)              // 2n − 1 centers: O(n²) time, O(1) space
 {
@@ -5198,6 +5277,7 @@ int Expand(string s, int l, int r)
         slug: 'find-the-index-of-the-first-occurrence-in-a-string',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: 'sadbutsad', l: 'text', i: true, ks: 'ggg...mmm' }, { t: 'cells', v: 'sad', l: 'pattern', ks: 'ggg', r: 'first match at 0', rk: 'g' }],
       code: `
 public int StrStr(string text, string pat)                 // index of the first match, or -1
 {
@@ -5238,6 +5318,7 @@ public int StrStr(string text, string pat)                 // index of the first
         slug: 'find-the-index-of-the-first-occurrence-in-a-string',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: 'sadbutsad', l: 'text', i: true, ks: '...ggg...', sp: [[0, 2, 'm', '', 0], [1, 3, 'm', '', 1], [2, 4, 'm', '', 2], [3, 5, 'g', '', 0]] }, { t: 'cells', v: 'but', l: 'pattern', off: 3, ks: 'ggg' }], c: 'each window’s hash is checked first: windows 0 to 2 differ, so their letters are never compared; at 3 the hashes match, so the letters are compared and agree' },
       code: `
 public int RabinKarp(string text, string pat)
 {
@@ -5284,6 +5365,7 @@ public int RabinKarp(string text, string pat)
         slug: 'string-to-integer-atoi',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['␣', '␣', '␣', '−', '4', '2'], i: true, ks: 'mmmagg', sp: [[0, 2, 'm', 'skip spaces'], [3, 3, 'a', 'sign'], [4, 5, 'g', 'digits']], r: '→ −42', rk: 'g' }],
       code: `
 public int MyAtoi(string s)
 {
@@ -5382,6 +5464,7 @@ window.NCS.push({
         slug: 'largest-number',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: ['9', '5', '34', '3', '30'], l: 'sorted', ks: 'ggggg', r: '= "9534330"', rk: 'g' }], c: '3 goes before 30 because "330" beats "303"' },
       code: `
 public string LargestNumber(int[] nums)
 {
@@ -5409,6 +5492,7 @@ public string LargestNumber(int[] nums)
         slug: 'top-k-frequent-elements',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [1, 1, 1, 2, 2, 3], l: 'nums' }, { t: 'cells', v: ['', '3', '2', '1', '', '', ''], l: 'by count', i: true, ks: '..gg...', top: [[3, '1st', 'g'], [2, '2nd', 'g']] }], c: 'read from the highest count down: 1 (3 times), then 2 (twice)' },
       code: `
 public int[] TopKFrequent(int[] nums, int k)
 {
@@ -5441,6 +5525,7 @@ public int[] TopKFrequent(int[] nums, int k)
         slug: 'kth-largest-element-in-an-array',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [3, 2, 1, 5, 6, 4], l: 'nums', ks: '...g..' }, { t: 'cells', v: [1, 2, 3, 4, 5, 6], l: 'in order', i: true, ks: '....g.', top: [[4, 'n − k = 4', 'g']], r: '2nd largest = 5', rk: 'g' }],
       code: `
 public int FindKthLargest(int[] nums, int k)
 {
@@ -5488,6 +5573,7 @@ int Partition(int[] a, int lo, int hi, int pivotIndex)             // Lomuto: sm
         slug: 'h-index',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'bars', v: [6, 5, 3, 1, 0], l: 'sorted', i: 1, ks: 'ggg..', hl: [3, 'g', 'h = 3'] }], c: '3 papers have at least 3 citations each' },
       code: `
 public int HIndex(int[] citations)                   // values above n are capped at n
 {
@@ -5519,6 +5605,7 @@ public int HIndex(int[] citations)                   // values above n are cappe
         watch: 'Take from the left on `<=`, so equal values don’t count as inversions. Count of Smaller Numbers After Self (LC 315) and Reverse Pairs (LC 493) use the same merge step.',
         name: 'Count inversions'
       },
+      pic: [{ t: 'cells', v: [2, 4, 1, 3, 5], i: true, ks: 'bbbb.', arc: [[0, 2, 'b', '', 'n'], [1, 2, 'b', '', 'n', 24], [1, 3, 'b', '', 'n', 34]], r: '3 pairs out of order' }],
       code: `
 public long CountInversions(int[] a)                  // pairs i < j with a[i] > a[j]
 {
@@ -5570,6 +5657,7 @@ public long CountInversions(int[] a)                  // pairs i < j with a[i] >
         slug: 'first-missing-positive',
         diff: 'Hard'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [3, 4, '−1', 1], l: 'start', i: true }, { t: 'arrow', v: 'swap each v into index v − 1', x: 40 }, { t: 'cells', v: [1, '−1', 3, 4], l: 'after', i: true, ks: 'gbgg', bot: [[1, 'not 2', 'b']], r: 'answer 2', rk: 'g' }] },
       code: `
 public int FirstMissingPositive(int[] nums)
 {
@@ -5640,6 +5728,7 @@ window.NCS.push({
         slug: 'binary-search',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: ['−1', 0, 3, 5, 9, 12], l: 'step 1', i: true, ks: '..a...', top: [[0, 'lo', 'm'], [2, 'mid', 'a'], [5, 'hi', 'm']], r: '3 < 9: go right' }, { t: 'cells', v: ['−1', 0, 3, 5, 9, 12], l: 'step 2', i: true, ks: 'mmm.g.', top: [[3, 'lo', 'm'], [4, 'mid', 'g'], [5, 'hi', 'm']], r: 'found at 4', rk: 'g' }],
       code: `
 public int Search(int[] nums, int target)            // exact match on a closed interval [lo, hi]
 {
@@ -5676,6 +5765,7 @@ public int Search(int[] nums, int target)            // exact match on a closed 
         slug: 'search-insert-position',
         diff: 'Easy'
       },
+      pic: [{ t: 'cells', v: [1, 3, 5, 6], i: true, ks: '..g.', top: [[2, 'first ≥ 5', 'g']], r: 'answer 2', rk: 'g' }],
       code: `
 public int LowerBound(int[] nums, int target)        // first i with nums[i] >= target, on [lo, hi)
 {
@@ -5765,6 +5855,7 @@ if (k < 0) list.Insert(~k, 6);`,
         slug: 'koko-eating-bananas',
         diff: 'Medium'
       },
+      pic: [{ t: 'bars', v: [3, 6, 7, 11], l: 'piles', bw: 40, bh: 60 }, { t: 'cells', v: [1, 2, 3, 4], l: 'speed 3', cw: 40, r: '10 hours > 8', rk: 'b' }, { t: 'cells', v: [1, 2, 2, 3], l: 'speed 4', cw: 40, ks: 'gggg', r: '8 hours: fits', rk: 'g' }],
       code: `
 public int MinEatingSpeed(int[] piles, int h)
 {
@@ -5816,6 +5907,7 @@ bool CanFinish(int[] piles, int h, int k)
         slug: 'search-in-rotated-sorted-array',
         diff: 'Medium'
       },
+      pic: [{ t: 'bars', v: [4, 5, 6, 7, 0, 1, 2], min: -1, bh: 70, i: true, ks: '...ag..', sp: [[0, 3, 'a', 'sorted: 4 to 7, no 0'], [4, 6, 'g', 'search here']] }],
       code: `
 public int SearchRotated(int[] nums, int target)
 {
@@ -5869,6 +5961,7 @@ public int SearchRotated(int[] nums, int target)
         slug: 'find-minimum-in-rotated-sorted-array',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'bars', v: [4, 5, 6, 7, 0, 1, 2], min: -1, bh: 70, i: true, ks: '...wg.w', bot: [[3, 'mid', 'w'], [4, 'min', 'g'], [6, 'hi', 'w']] }], c: '7 > 2, so the drop is to the right of mid' },
       code: `
 public int FindMin(int[] nums)
 {
@@ -5901,6 +5994,7 @@ public int FindMin(int[] nums)
         slug: 'search-a-2d-matrix',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], hdr: true, ks: ['.g'] }, { t: 'cells', v: [1, 3, 5, 7, 10, 11, 16, 20, 23, 30, 34, 60], l: 'as one list', cw: 26, i: true, ks: '.g..........' }],
       code: `
 public bool SearchMatrix(int[][] m, int target)       // each row starts after the previous row ends
 {
@@ -5936,6 +6030,7 @@ public bool SearchMatrix(int[][] m, int target)       // each row starts after t
         slug: 'search-a-2d-matrix-ii',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], p: [[0, 4], [0, 3], [0, 2], [0, 1], [1, 1]], pk: 'a', ks: ['.aaaa', '.g'], cap: { t: 'start at the top-right corner', b: 'too big: left. too small: down' } }],
       code: `
 public bool SearchMatrixII(int[][] m, int target)     // rows and columns sorted
 {
@@ -5964,6 +6059,7 @@ public bool SearchMatrixII(int[][] m, int target)     // rows and columns sorted
         slug: 'find-peak-element',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'bars', v: [1, 2, 1, 3, 5, 6, 4], i: true, bh: 70, ks: '.g...g.', bot: [[1, 'peak', 'g'], [5, 'peak', 'g']], r: 'either one' }] },
       code: `
 public int FindPeakElement(int[] nums)
 {
@@ -6007,6 +6103,7 @@ public int FindPeakElement(int[] nums)
         slug: 'median-of-two-sorted-arrays',
         diff: 'Hard'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [1, 2], l: 'a' }, { t: 'cells', v: [3, 4], l: 'b' }, { t: 'cells', v: [1, 2, 3, 4], l: 'together', ks: '.ga.', sp: [[0, 1, 'g', 'left half'], [2, 3, 'a', 'right half']], r: '(2 + 3) / 2 = 2.5' }] },
       code: `
 public double FindMedianSortedArrays(int[] a, int[] b)
 {
@@ -6123,6 +6220,7 @@ window.NCS.push({
         slug: 'kth-largest-element-in-an-array',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [3, 2, 1, 5, 6, 4], l: 'nums', ks: '...gg.' }, { t: 'cells', v: [1, 2, 3, 4], l: 'popped', ks: 'xxxx' }, { t: 'cells', v: [5, 6], l: 'heap', ks: 'g.', top: [[0, 'top', 'g']], r: 'keeps the 2 largest; top = 5', rk: 'g' }],
       code: `
 public int FindKthLargest(int[] nums, int k)
 {
@@ -6157,6 +6255,7 @@ public int FindKthLargest(int[] nums, int k)
         slug: 'k-closest-points-to-origin',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [['o', 126, 106, 'n', '0'], ['p', 166, 16, 'm', '(1, 3)', 52], ['q', 46, 46, 'g', '(−2, 2)', 56]], e: [['o', 'p', 'm', '10', '-'], ['o', 'q', 'g', '8']] }], c: 'squared distance to 0: 8 beats 10' },
       code: `
 public int[][] KClosest(int[][] points, int k)
 {
@@ -6191,6 +6290,7 @@ public int[][] KClosest(int[][] points, int k)
         slug: 'merge-k-sorted-lists',
         diff: 'Hard'
       },
+      pic: [{ t: 'list', v: [1, 4, 5], l: 'list 1', ks: 'ggg', nw: 26, gap: 14 }, { t: 'list', v: [1, 3, 4], l: 'list 2', ks: 'aaa', nw: 26, gap: 14 }, { t: 'list', v: [2, 6], l: 'list 3', ks: 'ww', nw: 26, gap: 14 }, { t: 'arrow', v: 'take the smallest head each time', x: 40 }, { t: 'list', v: [1, 1, 2, 3, 4, 4, 5, 6], l: 'merged', ks: 'gawagagw', nw: 26, gap: 14 }],
       code: `
 public ListNode MergeKLists(ListNode[] lists)
 {
@@ -6236,6 +6336,7 @@ public ListNode MergeKLists(ListNode[] lists)
         slug: 'find-median-from-data-stream',
         diff: 'Hard'
       },
+      pic: { r: [{ t: 'cells', v: [1], l: 'low half', ks: 'a', r: 'max-heap: top 1' }, { t: 'cells', v: [2], l: 'high half', ks: 'g', r: 'min-heap: top 2' }], c: 'median = (1 + 2) / 2 = 1.5' },
       code: `
 public class MedianFinder
 {
@@ -6290,6 +6391,7 @@ public class MedianFinder
         diff: 'Medium',
         prem: true
       },
+      pic: [{ t: 'iv', a: [0, 30], u: 9, v: [[0, 30, 'g', '0–30']], l: 'room 1' }, { t: 'iv', a: [0, 30], u: 9, v: [[5, 10, 'a', '5–10'], [15, 20, 'a', '15–20']], l: 'room 2' }, { t: 'axis', a: [0, 30], u: 9, st: 5, g: 6 }],
       code: `
 public int MinMeetingRooms(int[][] intervals)
 {
@@ -6406,6 +6508,7 @@ window.NCS.push({
         slug: 'merge-intervals',
         diff: 'Medium'
       },
+      pic: [{ t: 'iv', a: [0, 18], u: 16, v: [[1, 3, 'n', '1–3'], [8, 10, 'n', '8–10'], [15, 18, 'n', '15–18']], l: 'input' }, { t: 'iv', a: [0, 18], u: 16, v: [[2, 6, 'n', '2–6']], g: 4 }, { t: 'iv', a: [0, 18], u: 16, v: [[1, 6, 'g', '1–6'], [8, 10, 'g', '8–10'], [15, 18, 'g', '15–18']], l: 'merged', g: 10 }, { t: 'axis', a: [0, 18], u: 16, st: 2, g: 6 }],
       code: `
 public int[][] Merge(int[][] intervals)
 {
@@ -6448,6 +6551,7 @@ public int[][] Merge(int[][] intervals)
         slug: 'insert-interval',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'iv', a: [0, 16], u: 18, v: [[1, 2, 'n', ''], [3, 5, 'w', '3–5'], [6, 7, 'w', ''], [8, 10, 'w', '8–10'], [12, 16, 'n', '12–16']], l: 'intervals' }, { t: 'iv', a: [0, 16], u: 18, v: [[4, 8, 'a', '4–8']], l: 'new' }, { t: 'iv', a: [0, 16], u: 18, v: [[1, 2, 'n', ''], [3, 10, 'g', '3–10'], [12, 16, 'n', '12–16']], l: 'result', g: 10 }, { t: 'axis', a: [0, 16], u: 18, st: 2, g: 6 }] },
       code: `
 public int[][] Insert(int[][] intervals, int[] add)
 {
@@ -6496,6 +6600,7 @@ public int[][] Insert(int[][] intervals, int[] add)
         slug: 'non-overlapping-intervals',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'iv', a: [0, 4], u: 60, v: [[1, 2, 'g', '1–2'], [2, 3, 'g', '2–3'], [3, 4, 'g', '3–4']], l: 'keep' }, { t: 'iv', a: [0, 4], u: 60, v: [[1, 3, 'x', '1–3']], l: 'remove' }, { t: 'axis', a: [0, 4], u: 60, st: 1, g: 6 }], c: 'sorted by end, keep each one that still fits' },
       code: `
 public int EraseOverlapIntervals(int[][] intervals)
 {
@@ -6542,6 +6647,7 @@ public int EraseOverlapIntervals(int[][] intervals)
         diff: 'Medium',
         prem: true
       },
+      pic: [{ t: 'cells', v: [0, 5, 10, 15, 20, 30], l: 'time', cw: 36 }, { t: 'cells', v: ['+1', '+1', '−1', '+1', '−1', '−1'], l: 'change', cw: 36, ks: 'aabaab' }, { t: 'cells', v: [1, 2, 1, 2, 1, 0], l: 'in use', cw: 36, ks: '.g.g..', r: 'peak 2', rk: 'g' }],
       code: `
 public int MaxOverlap(int[][] intervals)          // half-open [start, end): touching ends don't overlap
 {
@@ -6581,6 +6687,7 @@ public int MaxOverlap(int[][] intervals)          // half-open [start, end): tou
         slug: 'interval-list-intersections',
         diff: 'Medium'
       },
+      pic: [{ t: 'iv', a: [0, 26], u: 12, v: [[0, 2, 'n', ''], [5, 10, 'n', ''], [13, 23, 'n', ''], [24, 25, 'n', '']], l: 'a' }, { t: 'iv', a: [0, 26], u: 12, v: [[1, 5, 'a', ''], [8, 12, 'a', ''], [15, 24, 'a', ''], [25, 26, 'a', '']], l: 'b' }, { t: 'iv', a: [0, 26], u: 12, v: [[1, 2, 'g', ''], [5, 5, 'g', ''], [8, 10, 'g', ''], [15, 23, 'g', ''], [24, 24, 'g', ''], [25, 25, 'g', '']], l: 'both', g: 10 }, { t: 'axis', a: [0, 26], u: 12, st: 2, g: 6 }],
       code: `
 public int[][] IntervalIntersection(int[][] a, int[][] b)
 {
@@ -6719,6 +6826,7 @@ window.NCS.push({
         slug: 'lru-cache',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [2, 1], l: 'after get(1)', cw: 48, top: [[0, 'oldest', 'w'], [1, 'newest', 'g']] }, { t: 'cells', v: [2, 1, 3], l: 'put(3, 3)', cw: 48, ks: 'x.g', bot: [[0, 'evicted', 'b'], [2, 'new', 'g']] }], c: 'get(2) = −1: 2 is gone' },
       code: `
 public class LRUCache
 {
@@ -6780,6 +6888,7 @@ Eq(c.Get(1), -1); Eq(c.Get(3), 3); Eq(c.Get(4), 4); c.Put(3, 30); Eq(c.Get(3), 3
         slug: 'insert-delete-getrandom-o1',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [1, 2], l: 'list', i: true }, { t: 'cells', v: ['1 → 0', '2 → 1'], l: 'index of', cw: 58 }], c: 'GetRandom picks a random index: 1 or 2' },
       code: `
 public class RandomizedSet
 {
@@ -6831,6 +6940,7 @@ True(r.Remove(1)); True(!r.Insert(2)); Eq(r.GetRandom(), 2); True(r.Remove(2)); 
         slug: 'time-based-key-value-store',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'iv', a: [0, 6], u: 44, v: [[1, 4, 'g', 'bar'], [4, 6, 'a', 'bar2']], l: 'foo' }, { t: 'iv', a: [0, 6], u: 44, v: [], pts: [[1, 'g'], [3, 'g'], [4, 'a'], [5, 'a']], l: 'get(t)' }, { t: 'axis', a: [0, 6], u: 44, st: 1, g: 6 }], c: 'get(t) reads the last value set at or before t' },
       code: `
 public class TimeMap
 {
@@ -6873,6 +6983,7 @@ t.Set("foo", "bar2", 4); Eq(t.Get("foo", 4), "bar2"); Eq(t.Get("foo", 5), "bar2"
         diff: 'Medium',
         prem: true
       },
+      pic: { r: [{ t: 'cells', v: [1, 2, 3, 300], l: 'hit times', cw: 44, ks: 'xggg', top: [[0, 'too old', 'b']], r: 'getHits(301) = 3', rk: 'g' }], c: 'the window is the last 300 seconds: times > 301 − 300' },
       code: `
 public class HitCounter
 {
@@ -6912,6 +7023,7 @@ public class HitCounter
         diff: 'Medium',
         prem: true
       },
+      pic: [{ t: 'cells', v: [1, 2, null, 3, null, 4], top: [[0, '1st', 'a'], [1, '2nd', 'a'], [3, '3rd', 'a'], [5, '4th', 'a']], sp: [[0, 1, 'm', 'row 0'], [3, 3, 'm', 'row 1'], [5, 5, 'm', 'row 2']] }],
       code: `
 public class Vector2D           // no copy of the input
 {
@@ -7071,6 +7183,7 @@ window.NCS.push({
         slug: 'reverse-linked-list',
         diff: 'Easy'
       },
+      pic: [{ t: 'list', v: [1, 2, 3], l: 'before', nul: true, top: [[0, 'head', 'a']] }, { t: 'list', v: [1, 2, 3], l: 'after', nul: true, rev: true, ks: '..g', top: [[2, 'head', 'g']] }],
       code: `
 public ListNode ReverseList(ListNode head)
 {
@@ -7118,6 +7231,7 @@ public ListNode ReverseRecursive(ListNode head)
         slug: 'merge-two-sorted-lists',
         diff: 'Easy'
       },
+      pic: [{ t: 'list', v: [1, 2, 4], l: 'a', ks: 'ggg', gap: 18 }, { t: 'list', v: [1, 3, 4], l: 'b', ks: 'aaa', gap: 18 }, { t: 'list', v: ['·', 1, 1, 2, 3, 4, 4], l: 'result', ks: 'mgagaga', top: [[0, 'dummy', 'm']], gap: 18 }],
       code: `
 public ListNode MergeTwoLists(ListNode a, ListNode b)
 {
@@ -7160,6 +7274,7 @@ public ListNode MergeTwoLists(ListNode a, ListNode b)
         slug: 'middle-of-the-linked-list',
         diff: 'Easy'
       },
+      pic: [{ t: 'list', v: [1, 2, 3, 4, 5], nul: true, ks: '..g.a', bot: [[2, 'slow', 'g'], [4, 'fast', 'a']] }],
       code: `
 public ListNode MiddleNode(ListNode head)          // the second middle for even lengths
 {
@@ -7191,6 +7306,7 @@ public ListNode MiddleNode(ListNode head)          // the second middle for even
         slug: 'linked-list-cycle-ii',
         diff: 'Medium'
       },
+      pic: [{ t: 'list', v: [3, 2, 0, '−4'], ks: '.g..', top: [[1, 'cycle starts', 'g']], cyc: [3, 1, 'b'] }],
       code: `
 public ListNode DetectCycle(ListNode head)
 {
@@ -7240,6 +7356,7 @@ public ListNode DetectCycle(ListNode head)
         slug: 'remove-nth-node-from-end-of-list',
         diff: 'Medium'
       },
+      pic: [{ t: 'list', v: [1, 2, 3, 4, 5], nul: true, cut: 3, cl: 'skip it', ks: '..ax.', bot: [[2, 'slow', 'a'], [3, 'remove', 'b']] }],
       code: `
 public ListNode RemoveNthFromEnd(ListNode head, int n)
 {
@@ -7270,6 +7387,7 @@ public ListNode RemoveNthFromEnd(ListNode head, int n)
         slug: 'reorder-list',
         diff: 'Medium'
       },
+      pic: [{ t: 'list', v: [1, 2, 3, 4], l: 'before', nul: true, ks: 'ggaa' }, { t: 'list', v: [1, 4, 2, 3], l: 'after', nul: true, ks: 'gaga' }],
       code: `
 public void ReorderList(ListNode head)
 {
@@ -7357,6 +7475,7 @@ window.NCS.push({
         slug: 'binary-tree-preorder-traversal',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'tree', v: [3, 9, 20, null, null, 15, 7], lab: { '3': '1st', '9': '2nd', '20': '3rd', '15': '4th', '7': '5th' } }], c: 'pre-order: the node, then its left, then its right' },
       code: `
 void Dfs(TreeNode node, List<int> order)
 {
@@ -7388,6 +7507,7 @@ void Dfs(TreeNode node, List<int> order)
         slug: 'binary-tree-level-order-traversal',
         diff: 'Medium'
       },
+      pic: [{ t: 'tree', v: [3, 9, 20, null, null, 15, 7], lv: true, dep: ['[3]', '[9, 20]', '[15, 7]'], dk: 'gaw' }],
       code: `
 public IList<IList<int>> LevelOrder(TreeNode root)
 {
@@ -7433,6 +7553,7 @@ public IList<IList<int>> LevelOrder(TreeNode root)
         slug: 'binary-tree-inorder-traversal',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'tree', v: [1, null, 2, 3], lab: { '1': '1st', '3': '2nd', '2': '3rd' } }], c: 'in-order: left, then the node, then right' },
       code: `
 public IList<int> InorderTraversal(TreeNode root)
 {
@@ -7465,6 +7586,7 @@ public IList<int> InorderTraversal(TreeNode root)
         slug: 'maximum-depth-of-binary-tree',
         diff: 'Easy'
       },
+      pic: [{ t: 'tree', v: [3, 9, 20, null, null, 15, 7], ks: { '3': 'g', '20': 'g', '15': 'g' }, hle: [[3, 20], [20, 15]], dep: true }],
       code: `
 public int MaxDepth(TreeNode root) =>
     root == null ? 0 : 1 + Math.Max(MaxDepth(root.left), MaxDepth(root.right));`,
@@ -7492,6 +7614,7 @@ public int MaxDepth(TreeNode root) =>
         slug: 'balanced-binary-tree',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'tree', v: [1, 2, 2, 3, 3, null, null, 4, 4], ks: { '#0': 'b' }, lab: { '#0': ['left 3, right 1', 'b'], '#1': 'h3', '#2': 'h1', '#3': 'h2', '#4': 'h1', '#7': 'h1', '#8': 'h1' }, lk: 'm' }] },
       code: `
 public bool IsBalanced(TreeNode root) => Height(root) != -1;
 
@@ -7523,6 +7646,7 @@ int Height(TreeNode n)                             // -1 means "unbalanced somew
         slug: 'diameter-of-binary-tree',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'tree', v: [1, 2, 3, 4, 5], ks: { '4': 'g', '2': 'g', '1': 'g', '3': 'g' }, hle: [[2, 4], [1, 2], [1, 3]] }], c: '4 → 2 → 1 → 3: 3 edges' },
       code: `
 int _diameter;
 
@@ -7573,6 +7697,7 @@ int Depth(TreeNode n)                              // returns a height, records 
         slug: 'binary-tree-maximum-path-sum',
         diff: 'Hard'
       },
+      pic: { at: 1, r: [{ t: 'tree', v: ['−10', 9, 20, null, null, 15, 7], ks: { '−10': 'm', '15': 'g', '20': 'g', '7': 'g' }, hle: [[20, 15], [20, 7]] }], c: '15 + 20 + 7 = 42; going up to −10 would only lower it' },
       code: `
 int _best;
 
@@ -7615,6 +7740,7 @@ int Gain(TreeNode n)                               // the best downward path tha
         slug: 'lowest-common-ancestor-of-a-binary-tree',
         diff: 'Medium'
       },
+      pic: [{ t: 'tree', v: [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], ks: { '5': 'w', '1': 'w', '3': 'g' }, lab: { '5': ['p', 'w'], '1': ['q', 'w'], '3': ['answer', 'g'] } }],
       code: `
 public TreeNode LowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)
 {
@@ -7640,6 +7766,7 @@ public TreeNode LowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q)
         slug: 'invert-binary-tree',
         diff: 'Easy'
       },
+      pic: [{ t: 'side', p: [[{ t: 'tree', v: [4, 2, 7, 1, 3, 6, 9], ks: { '2': 'g', '1': 'g', '3': 'g', '7': 'a', '6': 'a', '9': 'a' }, gap: 24, rad: 12, lh: 40 }], [{ t: 'tree', v: [4, 7, 2, 9, 6, 3, 1], ks: { '2': 'g', '1': 'g', '3': 'g', '7': 'a', '6': 'a', '9': 'a' }, gap: 24, rad: 12, lh: 40 }]], sep: 'mirror' }],
       code: `
 public TreeNode InvertTree(TreeNode root)
 {
@@ -7667,6 +7794,7 @@ public TreeNode InvertTree(TreeNode root)
         slug: 'same-tree',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'side', p: [[{ t: 'tree', v: [1, 2], ks: { '2': 'g' } }], [{ t: 'tree', v: [1, null, 2], ks: { '2': 'b' } }]], c: ['2 on the left', '2 on the right'], sep: '≠' }] },
       code: `
 public bool IsSameTree(TreeNode p, TreeNode q)
 {
@@ -7696,6 +7824,7 @@ public bool IsSameTree(TreeNode p, TreeNode q)
         slug: 'subtree-of-another-tree',
         diff: 'Easy'
       },
+      pic: [{ t: 'side', p: [[{ t: 'tree', v: [3, 4, 5, 1, 2], ks: { '4': 'g', '1': 'g', '2': 'g' }, hle: [[4, 1], [4, 2]] }], [{ t: 'tree', v: [4, 1, 2], ks: { '4': 'g', '1': 'g', '2': 'g' }, hle: [[4, 1], [4, 2]] }]], c: ['root', 'sub'], sep: 'contains' }],
       code: `
 public bool IsSubtree(TreeNode root, TreeNode sub)
 {
@@ -7735,6 +7864,7 @@ window.NCS.push({
         slug: 'validate-binary-search-tree',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'tree', v: [5, 1, 4, null, null, 3, 6], ks: { '4': 'b', '1': 'g' }, lab: { '1': ['< 5', 'g'], '4': ['must be > 5', 'b'] } }] },
       code: `
 public bool IsValidBST(TreeNode root) => Valid(root, long.MinValue, long.MaxValue);
 
@@ -7765,6 +7895,7 @@ bool Valid(TreeNode n, long lo, long hi) =>        // long bounds: values can be
         slug: 'kth-smallest-element-in-a-bst',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'tree', v: [5, 3, 6, 2, 4, null, null, 1], ks: { '3': 'g' }, lab: { '1': '1st', '2': '2nd', '3': ['3rd', 'g'] } }], c: 'in-order visits 1, 2, 3: stop at the 3rd' },
       code: `
 public int KthSmallest(TreeNode root, int k)       // in-order visits a BST in sorted order
 {
@@ -7793,6 +7924,7 @@ public int KthSmallest(TreeNode root, int k)       // in-order visits a BST in s
         slug: 'lowest-common-ancestor-of-a-binary-search-tree',
         diff: 'Medium'
       },
+      pic: [{ t: 'tree', v: [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], ks: { '2': 'w', '8': 'w', '6': 'g' }, lab: { '2': ['p', 'w'], '8': ['q', 'w'], '6': ['2 < 6 < 8', 'g'] } }],
       code: `
 public TreeNode LcaBst(TreeNode root, TreeNode p, TreeNode q)        // O(h), no recursion
 {
@@ -7824,6 +7956,7 @@ public TreeNode LcaBst(TreeNode root, TreeNode p, TreeNode q)        // O(h), no
         slug: 'construct-binary-tree-from-preorder-and-inorder-traversal',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [3, 9, 20, 15, 7], l: 'preorder', ks: 'g....', top: [[0, 'root', 'g']] }, { t: 'cells', v: [9, 3, 15, 20, 7], l: 'inorder', ks: 'agwww', sp: [[0, 0, 'a', 'left'], [2, 4, 'w', 'right']] }, { t: 'tree', v: [3, 9, 20, null, null, 15, 7], l: 'tree', ks: { '3': 'g', '9': 'a', '20': 'w', '15': 'w', '7': 'w' } }],
       code: `
 public TreeNode BuildTree(int[] preorder, int[] inorder)
 {
@@ -7860,6 +7993,7 @@ public TreeNode BuildTree(int[] preorder, int[] inorder)
         slug: 'serialize-and-deserialize-binary-tree',
         diff: 'Hard'
       },
+      pic: [{ t: 'tree', v: [1, 2, 3, null, null, 4, 5] }, { t: 'cells', v: ['1', '2', '#', '#', '3', '4', '#', '#', '5', '#', '#'], l: 'string', cw: 24, ks: '..mm..mm.mm', g: 12 }],
       code: `
 public string Serialize(TreeNode root)
 {
@@ -7971,6 +8105,7 @@ List<int>[] BuildGraph(int n, int[][] edges, bool directed = false)
         watch: 'With weighted edges, the fewest edges is not the cheapest path: use Dijkstra (SP).',
         name: 'Shortest path in an unweighted graph'
       },
+      pic: [{ t: 'graph', n: [[0, 22, 62, 'a'], [1, 92, 20, '.'], [2, 172, 20, '.'], [3, 242, 62, 'g'], [4, 132, 104, 'g']], e: [[0, 1, '.'], [1, 2, '.'], [2, 3, '.'], [0, 4, 'g'], [4, 3, 'g']], nl: [[1, 'dist 1', 0, 28, 's'], [2, 'dist 2', 0, 28, 's'], [4, 'dist 1', 46, 4, 's'], [3, 'dist 2', 0, 32, 's'], [0, 'start', 0, 32, 'a']] }],
       code: `
 public int ShortestPath(List<int>[] adj, int src, int dst)
 {
@@ -8022,6 +8157,7 @@ public int ShortestPath(List<int>[] adj, int src, int dst)
         slug: 'is-graph-bipartite',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 22, 20, 'g'], [1, 112, 20, 'a'], [2, 112, 92, 'g'], [3, 22, 92, 'a']], e: [[0, 1, '.'], [1, 2, '.'], [2, 3, '.'], [3, 0, '.']] }], c: '{0, 2} and {1, 3}: every edge joins the two colours' },
       code: `
 public bool IsBipartite(int[][] graph)                 // graph[u] = the neighbours of u
 {
@@ -8062,6 +8198,7 @@ public bool IsBipartite(int[][] graph)                 // graph[u] = the neighbo
         slug: 'clone-graph',
         diff: 'Medium'
       },
+      pic: [{ t: 'side', p: [[{ t: 'graph', n: [[1, 22, 20, '.', '1'], [2, 100, 20, '.', '2'], [3, 100, 90, '.', '3'], [4, 22, 90, '.', '4']], e: [[1, 2, '.'], [2, 3, '.'], [3, 4, '.'], [4, 1, '.']] }], [{ t: 'graph', n: [[1, 22, 20, 'a', '1'], [2, 100, 20, 'a', '2'], [3, 100, 90, 'a', '3'], [4, 22, 90, 'a', '4']], e: [[1, 2, 'a'], [2, 3, 'a'], [3, 4, 'a'], [4, 1, 'a']] }]], c: ['original', 'new nodes, same shape'], sep: 'clone' }],
       code: `
 public class Node
 {
@@ -8116,6 +8253,7 @@ var c = s.CloneGraph(a); True(c != a); Eq(c.val, 1); Eq(c.neighbors[0].val, 2); 
         slug: 'word-ladder',
         diff: 'Hard'
       },
+      pic: { r: [{ t: 'graph', n: [['hit', 22, 55, 'a', 'hit', 34], ['hot', 84, 55, 'g', 'hot', 34], ['dot', 150, 18, 'g', 'dot', 34], ['lot', 150, 92, '.', 'lot', 34], ['dog', 216, 18, 'g', 'dog', 34], ['log', 216, 92, '.', 'log', 34], ['cog', 278, 55, 'g', 'cog', 34]], e: [['hit', 'hot', 'g'], ['hot', 'dot', 'g'], ['hot', 'lot', '.'], ['dot', 'lot', '.'], ['dot', 'dog', 'g'], ['lot', 'log', '.'], ['dog', 'log', '.'], ['dog', 'cog', 'g'], ['log', 'cog', '.']] }], c: '5 words: hit → hot → dot → dog → cog' },
       code: `
 public int LadderLength(string beginWord, string endWord, IList<string> wordList)
 {
@@ -8166,6 +8304,7 @@ public int LadderLength(string beginWord, string endWord, IList<string> wordList
         slug: 'number-of-islands',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: ['11000', '11000', '00100', '00011'], ks: ['gg...', 'gg...', '..a..', '...ww'], cap: { b: '3 islands' } }],
       code: `
 public int NumIslands(char[][] grid)
 {
@@ -8208,6 +8347,7 @@ public int NumIslands(char[][] grid)
         slug: 'pacific-atlantic-water-flow',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 2, 2, 3, 5], [3, 2, 3, 4, 4], [2, 4, 5, 3, 1], [6, 7, 1, 4, 5], [5, 1, 1, 2, 4]], ks: ['....g', '...gg', '..g..', 'gg...', 'g....'], cap: { t: 'Pacific: top and left edges', b: 'Atlantic: bottom and right edges' } }],
       code: `
 public IList<IList<int>> PacificAtlantic(int[][] heights)
 {
@@ -8262,6 +8402,7 @@ public IList<IList<int>> PacificAtlantic(int[][] heights)
         slug: 'rotting-oranges',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[0, 1, 2], [1, 2, ''], ['', 3, 4]], ks: ['bww', 'wwm', 'mwg'], cap: { b: 'the minute each orange rots: the last at 4' } }],
       code: `
 public int OrangesRotting(int[][] grid)
 {
@@ -8385,6 +8526,7 @@ public int OrangesRotting(int[][] grid)
         slug: 'course-schedule-ii',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'graph', n: [[0, 22, 58, 'g'], [1, 104, 20, '.'], [2, 104, 96, '.'], [3, 186, 58, '.']], e: [[0, 1, '.', '', 'd'], [0, 2, '.', '', 'd'], [1, 3, '.', '', 'd'], [2, 3, '.', '', 'd']], nl: [[0, '1st', 0, -20, 'g'], [1, '2nd', 30, 4], [2, '3rd', 30, 4], [3, '4th', 0, -20]] }], c: 'an arrow points from a prerequisite to its course' },
       code: `
 public int[] FindOrder(int numCourses, int[][] prerequisites)
 {
@@ -8430,6 +8572,7 @@ var o = s.FindOrder(4, J("[[1,0],[2,0],[3,1],[3,2]]")); Eq(o, new[] { 0, 1, 2, 3
         slug: 'course-schedule',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'side', p: [[{ t: 'graph', n: [[0, 22, 30, 'g'], [1, 102, 30, 'g']], e: [[0, 1, 'g', '', 'd']] }], [{ t: 'graph', n: [[0, 22, 30, 'b'], [1, 102, 30, 'b']], e: [[0, 1, 'b', '', 'dc'], [1, 0, 'b', '', 'dc']] }]], c: ['[[1, 0]]: true', '[[1, 0], [0, 1]]: false'], sep: false }] },
       code: `
 public bool CanFinish(int numCourses, int[][] prerequisites)
 {
@@ -8553,6 +8696,7 @@ window.NCS.push({
         slug: 'network-delay-time',
         diff: 'Medium'
       },
+      pic: [{ t: 'graph', n: [[2, 22, 58, 'a'], [1, 106, 20, '.'], [3, 106, 96, '.'], [4, 190, 96, 'g']], e: [[2, 1, '.', '1', 'd'], [2, 3, '.', '1', 'd'], [3, 4, '.', '1', 'd']], nl: [[2, 'time 0', 0, 32, 'a'], [1, 'time 1', 42, 4, 's'], [3, 'time 1', 0, 32, 's'], [4, 'time 2', 0, 32, 'g']] }],
       code: `
 public int NetworkDelayTime(int[][] times, int n, int k)      // nodes 1..n; edge = [u, v, w]
 {
@@ -8616,6 +8760,7 @@ public int NetworkDelayTime(int[][] times, int n, int k)      // nodes 1..n; edg
         slug: 'cheapest-flights-within-k-stops',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 22, 60, 'a'], [1, 112, 20, 'g'], [2, 112, 102, '.'], [3, 204, 60, 'g']], e: [[0, 1, 'g', '100', 'd'], [1, 2, 'b', '100', 'd-'], [2, 0, '.', '100', 'd'], [1, 3, 'g', '600', 'd'], [2, 3, 'b', '200', 'd-']] }], c: 'k = 1: 0 → 1 → 3 costs 700; the 400 route needs 2 stops' },
       code: `
 public int FindCheapestPrice(int n, int[][] flights, int src, int dst, int k)
 {
@@ -8659,6 +8804,7 @@ Eq(s.FindCheapestPrice(3, J("[[0,1,100],[1,2,100],[0,2,500]]"), 0, 2, 1), 200); 
         watch: 'A node may enter the deque twice; the distance check makes the later copy harmless. On a grid, stepping into an empty cell costs 0 and into a wall costs 1.',
         name: 'Shortest path with 0/1 weights'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 22, 60, 'a'], [1, 110, 20, '.'], [2, 110, 102, 'g'], [3, 198, 60, 'g']], e: [[0, 1, '.', '1', 'd'], [0, 2, 'g', '0', 'd'], [2, 1, '.', '0', 'd'], [1, 3, '.', '1', 'd'], [2, 3, 'g', '1', 'd']] }], c: '0 → 2 → 3 costs 0 + 1 = 1' },
       code: `
 public int MinCost01(List<(int to, int w)>[] adj, int src, int dst)    // every w is 0 or 1
 {
@@ -8701,6 +8847,7 @@ Eq(s.MinCost01(g, 0, 3), 1); Eq(s.MinCost01(g, 0, 1), 0);`
         watch: 'k must be the outermost loop. Use `int.MaxValue / 2` as ∞ so that ∞ + ∞ doesn’t overflow.',
         name: 'All-pairs shortest paths (Floyd–Warshall)'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 22, 72, 'a'], [1, 112, 20, 'g'], [2, 202, 72, 'g']], e: [[0, 1, 'g', '4', 'd'], [1, 2, 'g', '1', 'd'], [0, 2, 'b', '10', 'd-']] }], c: 'through 1: 4 + 1 = 5 beats the direct 10' },
       code: `
 public int[,] AllPairs(int n, int[][] edges)          // edge = [u, v, w], directed
 {
@@ -8736,6 +8883,7 @@ public int[,] AllPairs(int n, int[][] edges)          // edge = [u, v, w], direc
         slug: 'min-cost-to-connect-all-points',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 34, 146, 'g', '(0, 0)', 48], [1, 106, 120, 'g', '(2, 2)', 48], [2, 142, 16, 'g', '(3, 10)', 48], [3, 214, 120, 'g', '(5, 2)', 48], [4, 286, 146, 'g', '(7, 0)', 48]], e: [[0, 1, 'g', '4'], [1, 3, 'g', '3'], [3, 4, 'g', '4'], [1, 2, 'g', '9']] }], c: '4 + 3 + 4 + 9 = 20 (edge cost: |dx| + |dy|)' },
       code: `
 public int MinCostConnectPoints(int[][] points)       // complete graph, Manhattan distances
 {
@@ -8897,6 +9045,7 @@ public class DSU
         slug: 'redundant-connection',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [[1, 22, 80, 'g'], [2, 106, 20, 'g'], [3, 190, 80, 'g']], e: [[1, 2, 'g'], [1, 3, 'g'], [2, 3, 'b', 'extra', '-']] }], c: '[2, 3] joins two nodes that are already connected' },
       code: `
 public int[] FindRedundantConnection(int[][] edges)
 {
@@ -8926,6 +9075,7 @@ public int[] FindRedundantConnection(int[][] edges)
         slug: 'number-of-provinces',
         diff: 'Medium'
       },
+      pic: [{ t: 'side', p: [[{ t: 'grid', v: [[1, 1, 0], [1, 1, 0], [0, 0, 1]], hdr: true, ks: ['gg.', 'gg.', '..a'] }], [{ t: 'graph', n: [[0, 22, 22, 'g'], [1, 92, 22, 'g'], [2, 57, 84, 'a']], e: [[0, 1, 'g']] }]], c: ['isConnected', '2 provinces'], sep: '' }],
       code: `
 public int FindCircleNum(int[][] isConnected)   // an adjacency matrix
 {
@@ -8961,6 +9111,7 @@ public int FindCircleNum(int[][] isConnected)   // an adjacency matrix
         diff: 'Medium',
         prem: true
       },
+      pic: { at: 1, r: [{ t: 'side', p: [[{ t: 'graph', n: [[0, 74, 18, 'g'], [1, 22, 72, 'g'], [2, 74, 72, 'g'], [3, 126, 72, 'g'], [4, 22, 126, 'g']], e: [[0, 1, 'g'], [0, 2, 'g'], [0, 3, 'g'], [1, 4, 'g']] }], [{ t: 'graph', n: [[0, 22, 20, '.'], [1, 74, 72, '.'], [2, 126, 20, 'b'], [3, 126, 124, 'b'], [4, 22, 124, '.']], e: [[0, 1, '.'], [1, 2, 'b'], [2, 3, 'b'], [1, 3, 'b'], [1, 4, '.']] }]], c: ['example 1: a tree', 'example 2: 1, 2, 3 loop'], sep: false }] },
       code: `
 public bool ValidTree(int n, int[][] edges)
 {
@@ -8996,6 +9147,7 @@ public bool ValidTree(int n, int[][] edges)
         slug: 'accounts-merge',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [['a', 30, 50, 'g', 'a@x', 44], ['b', 116, 18, 'g', 'b@x', 44], ['c', 116, 82, 'g', 'c@x', 44], ['m', 206, 50, 'a', 'm@x', 44]], e: [['a', 'b', 'g', 'acct 1'], ['a', 'c', 'g', 'acct 2']] }], c: 'John: a@x, b@x, c@x (the shared a@x links them); Mary: m@x' },
       code: `
 public IList<IList<string>> AccountsMerge(IList<IList<string>> accounts)
 {
@@ -9144,6 +9296,7 @@ window.NCS.push({
         slug: 'subsets',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['[ ]', 'g', [['[1]', 'g', [['[1,2]', 'g', [['[1,2,3]', 'g', [], '+3']], '+2'], ['[1,3]', 'g', [], '+3']], '+1'], ['[2]', 'g', [['[2,3]', 'g', [], '+3']], '+2'], ['[3]', 'g', [], '+3']]], sw: 56 }], c: 'every node is a subset: 8 in all' },
       code: `
 public IList<IList<int>> Subsets(int[] nums)
 {
@@ -9189,6 +9342,7 @@ public IList<IList<int>> Subsets(int[] nums)
         slug: 'permutations',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['[ ]', '.', [['1', '.', [['12', '.', [['123', 'g', []]]], ['13', '.', [['132', 'g', []]]]]], ['2', '.', [['21', '.', [['213', 'g', []]]], ['23', '.', [['231', 'g', []]]]]], ['3', '.', [['31', '.', [['312', 'g', []]]], ['32', '.', [['321', 'g', []]]]]]]], lh: 36 }], c: '3 × 2 × 1 = 6 leaves, one per order' },
       code: `
 public IList<IList<int>> Permute(int[] nums)
 {
@@ -9229,6 +9383,7 @@ public IList<IList<int>> Permute(int[] nums)
         slug: 'combination-sum',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['7', '.', [['5', '.', [['3', '.', [['1 ✗', 'x', [], '+2'], ['0 ✓', 'g', [], '+3', 'g']], '+2'], ['2 ✗', 'x', [], '+3']], '+2'], ['4', '.', [['1 ✗', 'x', [], '+3']], '+3'], ['1 ✗', 'x', [], '+6'], ['0 ✓', 'g', [], '+7', 'g']]], lh: 44, sw: 48 }], c: 'the amount left after each pick: [2, 2, 3] and [7]' },
       code: `
 public IList<IList<int>> CombinationSum(int[] candidates, int target)
 {
@@ -9269,6 +9424,7 @@ public IList<IList<int>> CombinationSum(int[] candidates, int target)
         slug: 'subsets-ii',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['[ ]', 'g', [['[1]', 'g', [['[1,2]', 'g', [['[1,2,2]', 'g', [], '+2']], '+2'], ['[1,2]', 'x', [], 'skip']], '+1'], ['[2]', 'g', [['[2,2]', 'g', [], '+2']], '+2'], ['[2]', 'x', [], 'skip']]], sw: 56, lh: 44 }], c: 'the same value twice at one level: skip the second' },
       code: `
 public IList<IList<int>> SubsetsWithDup(int[] nums)
 {
@@ -9310,6 +9466,7 @@ public IList<IList<int>> SubsetsWithDup(int[] nums)
         slug: 'letter-combinations-of-a-phone-number',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['·', '.', [['a', '.', [['ad', 'g', []], ['ae', 'g', []], ['af', 'g', []]]], ['b', '.', [['bd', 'g', []], ['be', 'g', []], ['bf', 'g', []]]], ['c', '.', [['cd', 'g', []], ['ce', 'g', []], ['cf', 'g', []]]]]], lh: 36 }], c: '2 → a b c, then 3 → d e f: 9 strings' },
       code: `
 public IList<string> LetterCombinations(string digits)
 {
@@ -9366,6 +9523,7 @@ public IList<string> LetterCombinations(string digits)
         slug: 'generate-parentheses',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['·', '.', [['(', '.', [['((', '.', [['(((', '.', [['((()', '.', [['((())', '.', [['((()))', 'g', []]]]]]]], ['(()', '.', [['(()(', '.', [['(()()', '.', [['(()())', 'g', []]]]]], ['(())', '.', [['(())(', '.', [['(())()', 'g', []]]]]]]]]], ['()', '.', [['()(', '.', [['()((', '.', [['()(()', '.', [['()(())', 'g', []]]]]], ['()()', '.', [['()()(', '.', [['()()()', 'g', []]]]]]]]]]]]]], lh: 30 }], c: 'add ( while some are left; add ) only to close one' },
       code: `
 public IList<string> GenerateParenthesis(int n)
 {
@@ -9401,6 +9559,7 @@ public IList<string> GenerateParenthesis(int n)
         slug: 'palindrome-partitioning',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'ntree', tr: ['aab', '.', [['a', '.', [['a', '.', [['b', 'g', []]]], ['ab', 'x', []]]], ['aa', '.', [['b', 'g', []]]], ['aab', 'x', []]]], lh: 40, sw: 52 }], c: 'each node is the next piece cut off: a | a | b and aa | b; ab and aab are not palindromes' },
       code: `
 public IList<IList<string>> Partition(string s)
 {
@@ -9450,6 +9609,7 @@ public IList<IList<string>> Partition(string s)
         slug: 'word-search',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: ['ABCE', 'SFCS', 'ADEE'], p: [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2], [2, 1]], pk: 'g', ks: ['ggg.', '..g.', '.gg.'], cap: { b: 'A B C C E D' } }],
       code: `
 public bool Exist(char[][] board, string word)
 {
@@ -9492,6 +9652,7 @@ var b = G("ABCE", "SFCS", "ADEE"); True(s.Exist(b, "ABCCED")); True(s.Exist(b, "
         slug: 'n-queens-ii',
         diff: 'Hard'
       },
+      pic: [{ t: 'side', p: [[{ t: 'grid', v: [['', 'Q', '', ''], ['', '', '', 'Q'], ['Q', '', '', ''], ['', '', 'Q', '']], chess: true, cs: 26, ks: ['.g.z', 'z.zg', 'gz.z', 'z.g.'] }], [{ t: 'grid', v: [['', '', 'Q', ''], ['Q', '', '', ''], ['', '', '', 'Q'], ['', 'Q', '', '']], chess: true, cs: 26, ks: ['.zgz', 'g.z.', '.z.g', 'zgz.'] }]], c: ['solution 1', 'solution 2'], sep: false }],
       code: `
 public int TotalNQueens(int n)
 {
@@ -9675,6 +9836,7 @@ window.NCS.push({
         slug: 'climbing-stairs',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [1, 1, 2, 3], l: 'ways', i: true, ks: '.wag', arc: [[1, 3, 'w', '+2', '', 40], [2, 3, 'a', '+1']], r: '1 + 2 = 3', rk: 'g' }] },
       code: `
 public int ClimbStairsMemo(int n)                  // top-down: the recursion plus a cache
 {
@@ -9728,6 +9890,7 @@ public int ClimbStairs(int n)                      // bottom-up, keeping only wh
         slug: 'house-robber',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [2, 7, 9, 3, 1], l: 'houses', ks: 'g.g.g', top: [[0, 'rob', 'g'], [2, 'rob', 'g'], [4, 'rob', 'g']], r: '2 + 9 + 1 = 12', rk: 'g' }, { t: 'cells', v: [2, 7, 11, 11, 12], l: 'best so far', ks: '....g' }] },
       code: `
 public int Rob(int[] nums)                          // no two adjacent houses
 {
@@ -9756,6 +9919,7 @@ public int Rob(int[] nums)                          // no two adjacent houses
         slug: 'house-robber-ii',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'graph', n: [[0, 22, 76, 'm', '2'], [1, 98, 20, 'g', '3'], [2, 174, 76, 'm', '2']], e: [[0, 1, '.'], [1, 2, '.'], [2, 0, 'b', 'neighbours', '-']] }], c: 'houses in a circle: the two 2s touch, so rob the 3' },
       code: `
 public int Rob(int[] nums)                          // the first and last houses are neighbours
 {
@@ -9803,6 +9967,7 @@ int RobRange(int[] nums, int lo, int hi)            // House Robber on nums[lo..
         slug: 'decode-ways',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: '226', l: 'B B F', sp: [[0, 0, 'g', 'B'], [1, 1, 'g', 'B'], [2, 2, 'g', 'F']] }, { t: 'cells', v: '226', l: 'V F', sp: [[0, 1, 'a', 'V = 22'], [2, 2, 'g', 'F']] }, { t: 'cells', v: '226', l: 'B Z', sp: [[0, 0, 'g', 'B'], [1, 2, 'a', 'Z = 26']] }] },
       code: `
 public int NumDecodings(string s)
 {
@@ -9849,6 +10014,7 @@ public int NumDecodings(string s)
         slug: 'maximum-product-subarray',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [2, 3, '−2', 4], l: 'nums', ks: 'gg..', sp: [[0, 1, 'g', '2 × 3 = 6']] }, { t: 'cells', v: [2, 6, '−2', 4], l: 'max ending here', ks: '.g..' }, { t: 'cells', v: [2, 3, '−12', '−48'], l: 'min ending here', ks: '..w.' }], c: 'keep the smallest too: a later negative number turns it into the largest' },
       code: `
 public int MaxProduct(int[] nums)
 {
@@ -9898,6 +10064,7 @@ public int MaxProduct(int[] nums)
         slug: 'longest-increasing-subsequence',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [10, 9, 2, 5, 3, 7, 101, 18], i: true, ks: '..g.ggg.', arc: [[2, 4, 'g'], [4, 5, 'g'], [5, 6, 'g']], r: 'length 4', rk: 'g' }],
       code: `
 public int LengthOfLIS(int[] nums)
 {
@@ -9950,6 +10117,7 @@ public int LengthOfLIS(int[] nums)
         slug: 'word-break',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: 'leetcode', l: 's', i: true, ks: 'ggggaaaa', sp: [[0, 3, 'g', 'leet'], [4, 7, 'a', 'code']] }, { t: 'cells', v: ['T', 'F', 'F', 'F', 'T', 'F', 'F', 'F', 'T'], l: 'ok', off: -0.5, i: true, ks: 'gmmmgmmmg', r: 'ok[8] = T', rk: 'g' }],
       code: `
 public bool WordBreak(string s, IList<string> wordDict)
 {
@@ -9995,6 +10163,7 @@ public bool WordBreak(string s, IList<string> wordDict)
         slug: 'best-time-to-buy-and-sell-stock-with-cooldown',
         diff: 'Medium'
       },
+      pic: [{ t: 'bars', v: [1, 2, 3, 0, 2], i: true, bh: 64, ks: 'ag.ag', bot: [[0, 'buy', 'a'], [1, 'sell', 'g'], [2, 'rest', 's'], [3, 'buy', 'a'], [4, 'sell', 'g']], arc: [[0, 1, 'g', '+1'], [3, 4, 'g', '+2']], r: '1 + 2 = 3', rk: 'g' }],
       code: `
 public int MaxProfit(int[] prices)                 // many trades; rest one day after each sale
 {
@@ -10070,6 +10239,7 @@ window.NCS.push({
         slug: 'coin-change',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [0, 1, 1, 2, 2, 1, 2, 2, 3, 3, 2, 3], l: 'dp', i: true, cw: 28, ks: 'gg....g....g', arc: [[0, 1, 'g', '+1'], [1, 6, 'g', '+5'], [6, 11, 'g', '+5']] }], c: 'dp[11] = 3: 1 + 5 + 5' },
       code: `
 public int CoinChange(int[] coins, int amount)      // unlimited supply of each coin
 {
@@ -10117,6 +10287,7 @@ public int CoinChange(int[] coins, int amount)      // unlimited supply of each 
         slug: 'coin-change-ii',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [1, 1, 1, 1, 1, 1], l: 'coin 1', i: true }, { t: 'cells', v: [1, 1, 2, 2, 3, 3], l: '+ coin 2' }, { t: 'cells', v: [1, 1, 2, 2, 3, 4], l: '+ coin 5', ks: '.....g', r: '4 ways', rk: 'g' }],
       code: `
 public int Change(int amount, int[] coins)          // {1, 2} and {2, 1} count once
 {
@@ -10159,6 +10330,7 @@ public int Change(int amount, int[] coins)          // {1, 2} and {2, 1} count o
         slug: 'combination-sum-iv',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [1, 1, 2, 4, 7], l: 'dp', i: true, ks: '.wwwg', arc: [[3, 4, 'w'], [2, 4, 'w'], [1, 4, 'w']], r: '4 + 2 + 1 = 7', rk: 'g' }],
       code: `
 public int CombinationSum4(int[] nums, int target)  // 1 + 3 and 3 + 1 both count
 {
@@ -10199,6 +10371,7 @@ public int CombinationSum4(int[] nums, int target)  // 1 + 3 and 3 + 1 both coun
         slug: 'partition-equal-subset-sum',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [1, 5, 11, 5], l: 'nums', ks: 'ggag', r: '1 + 5 + 5 = 11', rk: 'g' }], c: 'the total is 22, so each half must reach 11' },
       code: `
 public bool CanPartition(int[] nums)                // split into two groups with equal sums
 {
@@ -10232,6 +10405,7 @@ public bool CanPartition(int[] nums)                // split into two groups wit
         slug: 'longest-common-subsequence',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[0, 0, 0, 0, 0, 0], [0, 1, 1, 1, 1, 1], [0, 1, 1, 2, 2, 2], [0, 1, 1, 2, 2, 3]], cs: 26, hdr: { r: ['', 'a', 'c', 'e'], c: ['', 'a', 'b', 'c', 'd', 'e'] }, ks: ['......', '.g....', '...g..', '.....g'], cap: { b: 'a match adds 1 to the diagonal: "ace"' } }],
       code: `
 public int LongestCommonSubsequence(string a, string b)
 {
@@ -10266,6 +10440,7 @@ public int LongestCommonSubsequence(string a, string b)
         slug: 'edit-distance',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[0, 1, 2, 3], [1, 1, 2, 3], [2, 2, 1, 2], [3, 2, 2, 2], [4, 3, 3, 2], [5, 4, 4, 3]], cs: 26, hdr: { r: ['', 'h', 'o', 'r', 's', 'e'], c: ['', 'r', 'o', 's'] }, ks: ['w...', '.w..', '..w.', '..w.', '...w', '...g'], p: [[0, 0], [1, 1], [2, 2], [3, 2], [4, 3], [5, 3]], pk: 'w', cap: { b: 'replace h, keep o, delete r, keep s, delete e' } }],
       code: `
 public int MinDistance(string a, string b)             // turn a into b, one character per edit
 {
@@ -10311,6 +10486,7 @@ public int MinDistance(string a, string b)             // turn a into b, one cha
         slug: 'minimum-path-sum',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 3, 1], [1, 5, 1], [4, 2, 1]], p: [[0, 0], [0, 1], [0, 2], [1, 2], [2, 2]], pk: 'g', ks: ['ggg', '..g', '..g'], cap: { b: '1 + 3 + 1 + 1 + 1 = 7' } }],
       code: `
 public int MinPathSum(int[][] grid)                  // moves go right or down only
 {
@@ -10391,6 +10567,7 @@ window.NCS.push({
         slug: 'jump-game',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [2, 3, 1, 1, 4], l: 'nums', i: true, ks: 'gg..g', arc: [[0, 1, 'g'], [1, 4, 'g']] }, { t: 'cells', v: [2, 4, 4, 4, 8], l: 'farthest', ks: '.g...' }], c: 'from index 1 the reach is already 4, the last index' },
       code: `
 public bool CanJump(int[] nums)
 {
@@ -10434,6 +10611,7 @@ public bool CanJump(int[] nums)
         slug: 'jump-game-ii',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [2, 3, 1, 1, 4], i: true, ks: 'mwwgg', arc: [[0, 1, 'w', '1st'], [1, 4, 'g', '2nd']], sp: [[0, 0, 'm', 'start'], [1, 2, 'w', '1 jump'], [3, 4, 'g', '2 jumps']] }],
       code: `
 public int Jump(int[] nums)                         // the last index is always reachable
 {
@@ -10478,6 +10656,7 @@ public int Jump(int[] nums)                         // the last index is always 
         slug: 'gas-station',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [1, 2, 3, 4, 5], l: 'gas', i: true }, { t: 'cells', v: [3, 4, 5, 1, 2], l: 'cost' }, { t: 'cells', v: ['−2', '−2', '−2', 3, 3], l: 'gas − cost', ks: 'bbbgg', top: [[3, 'start', 'g']] }], c: 'from 3 the tank holds 3, 6, 4, 2, 0: never below 0' },
       code: `
 public int CanCompleteCircuit(int[] gas, int[] cost)
 {
@@ -10516,6 +10695,7 @@ public int CanCompleteCircuit(int[] gas, int[] cost)
         slug: 'partition-labels',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: 'ababcbacadefegdehijhklij', cw: 16, ks: 'gggggggggaaaaaaawwwwwwww', sp: [[0, 8, 'g', '9'], [9, 15, 'a', '7'], [16, 23, 'w', '8']] }],
       code: `
 public IList<int> PartitionLabels(string s)
 {
@@ -10549,6 +10729,7 @@ public IList<int> PartitionLabels(string s)
         slug: 'task-scheduler',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: ['A', 'B', 'idle', 'A', 'B', 'idle', 'A', 'B'], cw: 40, i: true, ks: 'gamgamga', sp: [[0, 2, 'm', 'n + 1 = 3 slots'], [3, 5, 'm', '3 slots']], r: '8', rk: 'g' }],
       code: `
 public int LeastInterval(char[] tasks, int n)
 {
@@ -10579,6 +10760,7 @@ Eq(s.LeastInterval("AAABBB".ToCharArray(), 2), 8); Eq(s.LeastInterval("AAABBB".T
         slug: 'candy',
         diff: 'Hard'
       },
+      pic: [{ t: 'cells', v: [1, 0, 2], l: 'ratings' }, { t: 'cells', v: [1, 1, 2], l: 'left pass' }, { t: 'cells', v: [2, 1, 1], l: 'right pass' }, { t: 'cells', v: [2, 1, 2], l: 'candies', ks: 'ggg', r: 'the larger of the two: 5', rk: 'g' }],
       code: `
 public int Candy(int[] ratings)
 {
@@ -10679,6 +10861,7 @@ window.NCS.push({
         slug: 'single-number',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: '100', l: '4', cw: 28, ks: 'ggg' }, { t: 'cells', v: '001', l: '1', cw: 28, ks: 'aaa' }, { t: 'cells', v: '010', l: '2', cw: 28, ks: 'www' }, { t: 'cells', v: '001', l: '1', cw: 28, ks: 'aaa' }, { t: 'cells', v: '010', l: '2', cw: 28, ks: 'www' }, { t: 'cells', v: '100', l: 'xor', cw: 28, ks: 'ggg', r: 'the pairs cancel: 4', rk: 'g', g: 12 }] },
       code: `
 public int SingleNumber(int[] nums)          // every value appears twice except one
 {
@@ -10706,6 +10889,7 @@ public int SingleNumber(int[] nums)          // every value appears twice except
         slug: 'missing-number',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: [0, 1, 2, 3], l: '0 to n', ks: 'mmgm', r: '2 has no partner', rk: 'g' }, { t: 'cells', v: [3, 0, 1], l: 'nums', ks: 'mmm' }], c: 'XOR everything: each present number appears twice and cancels' },
       code: `
 public int MissingNumber(int[] nums)         // 0..n with exactly one value missing
 {
@@ -10729,6 +10913,7 @@ public int MissingNumber(int[] nums)         // 0..n with exactly one value miss
         slug: 'subsets',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [['', '1', '', '1', '', '1', '', '1'], ['', '', '1', '1', '', '', '1', '1'], ['', '', '', '', '1', '1', '1', '1']], cs: 26, hdr: { r: ['1', '2', '3'], c: [0, 1, 2, 3, 4, 5, 6, 7] }, ks: ['.g.g.g.g', '..gg..gg', '....gggg'], cap: { t: 'mask 0 to 7: bit i picks item i', b: 'mask 5 = 101: [1, 3]' } }],
       code: `
 public IList<IList<int>> SubsetsByMask(int[] nums)
 {
@@ -10772,6 +10957,7 @@ public IList<IList<int>> SubsetsByMask(int[] nums)
         slug: 'counting-bits',
         diff: 'Easy'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: [0, 1, 2, 3, 4, 5], l: 'i', cw: 38 }, { t: 'cells', v: ['0', '1', '10', '11', '100', '101'], l: 'binary', cw: 38 }, { t: 'cells', v: [0, 1, 1, 2, 1, 2], l: 'ones', cw: 38, ks: '..w..g', arc: [[2, 5, 'g', '5 >> 1 = 2, +1']] }] },
       code: `
 public int[] CountBits(int n)                         // set bits of every number 0..n, in O(n)
 {
@@ -10793,6 +10979,7 @@ public int[] CountBits(int n)                         // set bits of every numbe
         slug: 'reverse-bits',
         diff: 'Easy'
       },
+      pic: { r: [{ t: 'cells', v: ['0000', '0010', '1001', '0100', '0001', '1110', '1001', '1100'], l: 'n', cw: 40, ks: 'w......a' }, { t: 'cells', v: ['0011', '1001', '0111', '1000', '0010', '1001', '0100', '0000'], l: 'reversed', cw: 40, ks: 'a......w' }], c: 'the same 32 digits, read from the other end' },
       code: `
 public int ReverseBits(int n)                   // LC 190 now passes an int: 0 ≤ n < 2³¹, n even
 {
@@ -10831,6 +11018,7 @@ public int ReverseBits(int n)                   // LC 190 now passes an int: 0 �
         slug: 'sum-of-two-integers',
         diff: 'Medium'
       },
+      pic: { at: 1, r: [{ t: 'cells', v: '010', l: 'a = 2', cw: 28 }, { t: 'cells', v: '011', l: 'b = 3', cw: 28 }, { t: 'cells', v: '001', l: 'a ^ b', cw: 28, ks: '..g' }, { t: 'cells', v: '100', l: '(a & b) << 1', cw: 28, ks: 'w..' }], c: 'a ^ b adds each column without carrying, and (a & b) << 1 is the carries. Repeat: 001 ^ 100 = 101 with no carry left, so 5' },
       code: `
 public int GetSum(int a, int b)                 // addition with bit operations only
 {
@@ -10906,6 +11094,7 @@ window.NCS.push({
         watch: 'Write the loop test as `(long)d * d <= n` or `d <= n / d`: `d * d` overflows an int near `int.MaxValue`.',
         name: 'GCD, LCM and primality'
       },
+      pic: { r: [{ t: 'list', v: ['12, 18', '18, 12', '12, 6', '6, 0'], ks: '...g', top: [[3, 'b = 0: answer 6', 'g']] }], c: '(a, b) → (b, a mod b) until b is 0' },
       code: `
 static int Gcd(int a, int b) => b == 0 ? a : Gcd(b, a % b);        // Euclid: O(log min(a, b))
 static long Lcm(int a, int b) => (long)a / Gcd(a, b) * b;           // divide first to stay small
@@ -10937,6 +11126,7 @@ static bool IsPrime(int n)                                          // trial div
         slug: 'count-primes',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [2, 3, 4, 5, 6, 7, 8, 9], ks: 'ggxgxgxx', bot: [[2, 'by 2', 'b'], [4, 'by 2', 'b'], [6, 'by 2', 'b'], [7, 'by 3', 'b']], r: '4 primes', rk: 'g' }],
       code: `
 public int CountPrimes(int n)                       // primes below n
 {
@@ -10969,6 +11159,7 @@ public int CountPrimes(int n)                       // primes below n
         watch: 'Reduce after **every** multiplication: two values below 10⁹ + 7 multiply to under 9.2 × 10¹⁸, which still fits in a `long`. For subtraction use `(a − b + Mod) % Mod`.',
         name: 'Modular fast power'
       },
+      pic: { r: [{ t: 'cells', v: [0, 1, 0, 1], l: 'bits of 10', ks: '.g.g' }, { t: 'cells', v: [2, 4, 16, 256], l: 'b, b², b⁴, b⁸', ks: '.g.g' }], c: '10 = 2 + 8, so 2¹⁰ = 4 × 256 = 1024' },
       code: `
 const long Mod = 1_000_000_007;
 
@@ -11006,6 +11197,7 @@ static long ModInverse(long a) => ModPow(a, Mod - 2); // Fermat's little theorem
         slug: 'powx-n',
         diff: 'Medium'
       },
+      pic: [{ t: 'cells', v: [10, 5, 2, 1], l: 'n', cw: 46 }, { t: 'cells', v: [2, 4, 16, 256], l: 'x', cw: 46, ks: '.g.g' }, { t: 'cells', v: [1, 4, 4, 1024], l: 'result', cw: 46, ks: '.g.g', r: 'n odd: result ×= x' }],
       code: `
 public double MyPow(double x, int n)                  // safe for n = int.MinValue
 {
@@ -11033,6 +11225,7 @@ public double MyPow(double x, int n)                  // safe for n = int.MinVal
         slug: 'unique-paths',
         diff: 'Medium'
       },
+      pic: [{ t: 'grid', v: [[1, 1, 1, 1, 1, 1, 1], [1, 2, 3, 4, 5, 6, 7], [1, 3, 6, 10, 15, 21, 28]], ks: ['', '......w', '.....wg'], cap: { b: '28 = 7 from above + 21 from the left' } }],
       code: `
 public int UniquePaths(int m, int n)                  // C(m + n − 2, m − 1)
 {
@@ -11059,6 +11252,7 @@ public int UniquePaths(int m, int n)                  // C(m + n − 2, m − 1)
         watch: 'Pascal’s Triangle (LC 118) asks for the rows themselves as lists; it is the same recurrence.',
         name: 'Pascal’s triangle for C(n, k)'
       },
+      pic: [{ t: 'cells', v: [1], l: 'n = 0', off: 2.5, cw: 32, ks: '', g: 4 }, { t: 'cells', v: [1, 1], l: 'n = 1', off: 2, cw: 32, ks: '', g: 4 }, { t: 'cells', v: [1, 2, 1], l: 'n = 2', off: 1.5, cw: 32, ks: '', g: 4 }, { t: 'cells', v: [1, 3, 3, 1], l: 'n = 3', off: 1, cw: 32, ks: '', g: 4 }, { t: 'cells', v: [1, 4, 6, 4, 1], l: 'n = 4', off: 0.5, cw: 32, ks: '.ww..', g: 4 }, { t: 'cells', v: [1, 5, 10, 10, 5, 1], l: 'n = 5', off: 0, cw: 32, ks: '..g...', g: 4 }],
       code: `
 static long[,] Pascal(int n)                          // C(i, j) for i, j ≤ n; add % Mod for large n
 {
@@ -11084,6 +11278,7 @@ static long[,] Pascal(int n)                          // C(i, j) for i, j ≤ n;
         slug: 'shuffle-an-array',
         diff: 'Medium'
       },
+      pic: { r: [{ t: 'cells', v: [1, 2, 3], l: 'start', arc: [[0, 2, 'a', 'i = 2, j = 0', 'n']] }, { t: 'cells', v: [3, 2, 1], l: 'then', top: [[1, 'j = 1: stays', 'm']] }], c: 'one run gives [3, 2, 1]; each of the 6 orders is equally likely' },
       code: `
 public void Shuffle(int[] a)                          // every order equally likely
 {
@@ -11156,9 +11351,16 @@ public string Factorial(int n)                        // 30! has 33 digits: beyo
   function dl(rows) {
     return '<dl>' + rows.map(function (r) { return '<div class="px-r' + (r[2] ? ' ' + r[2] : '') + '"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
   }
-  function pxHTML(p) {
+  function exHTML(p, pic) {                /* each example line, with the picture (85-pics.js) under the one it draws */
+    var at = !pic || !window.NCS_PIC ? -1 : Array.isArray(pic) ? 0 : pic.at || 0;
+    return p.ex.map(function (e, i) {
+      return exLine(e) + (i !== at ? '' : window.NCS_PIC(pic, 'Example ' + (i + 1) + ', drawn: ' + e[0] + ' gives ' + e[1]) +
+        (pic.c ? '<p class="pic-cap">' + inl(pic.c) + '</p>' : ''));
+    }).join('');
+  }
+  function pxHTML(p, pic) {
     var a = [['Problem', inl(p.ask)]];
-    if (p.ex && p.ex.length) a.push(['Example', p.ex.map(exLine).join('')]);
+    if (p.ex && p.ex.length) a.push(['Example', exHTML(p, pic)]);
     a.push(['Idea', inl(p.idea), 'px-idea']);
     var c = [];
     if (p.steps && p.steps.length) c.push(['Steps', '<ol>' + p.steps.map(function (s) { return '<li>' + inl(s) + '</li>'; }).join('') + '</ol>']);
@@ -11181,7 +11383,7 @@ public string Factorial(int n)                        // 30! has 33 digits: beyo
       tools.insertAdjacentHTML('afterbegin', lcTag(b.px));
       tools.insertAdjacentHTML('beforeend', kit.copy(b.id + ':code', b.code, 'Copy code: ' + plain(b.t)));
     }
-    el.innerHTML = pxHTML(b.px) + kit.code(b.code, b.lang || kit.lang) + (b.note ? '<p class="note">' + inl(b.note) + '</p>' : '');
+    el.innerHTML = pxHTML(b.px, b.pic) + kit.code(b.code, b.lang || kit.lang) + (b.note ? '<p class="note">' + inl(b.note) + '</p>' : '');
   }
   function guideWidget(el, b) { el.innerHTML = guideHTML(b); }
 
@@ -11784,6 +11986,475 @@ public string Factorial(int n)                        // 30! has 33 digits: beyo
   window.NCS_WIDGETS.dp.text = 'dp table lcs longest common subsequence edit distance levenshtein';
   window.NCS_WIDGETS.tree.text = 'tree traversal pre-order in-order post-order level order bfs dfs';
   window.NCS_WIDGETS.probs.text = 'problem list index leetcode difficulty easy medium hard premium practice';
+})();
+/*@@FILE sheet/85-pics.js@@*/
+/* Problem pictures. window.NCS_PIC(spec, alt) draws one worked example as an <svg class="dg pic">;
+   the problem card puts it under the example line it shows (80-widgets.js, exHTML).
+
+   A spec is a list of rows, drawn top to bottom, or { at: n, r: rows, c: caption } to sit under example n (0 by default);
+   the caption is page text under the drawing (80-widgets.js renders it), so long sentences wrap and stay readable on a phone.
+   Any row may have l (a label on its left) and g (the space above it, 8 by default).
+   Row types: cells, bars, grid, list, tree, graph, ntree, iv, axis, arrow, text, side (see each function).
+   Colour keys, as in the kit's diagrams: g good, a accent, w warning, b bad, s sky, m muted (dim text),
+   x removed (rose, dashed, struck), n neutral, z shaded, '.' plain.
+   Marks are [index, text, key]; arcs are [from, to, key, label, flags, height]; spans are [from, to, key, label, level].
+
+   Everything is drawn at absolute coordinates: shot.py compares text boxes across the whole drawing, and
+   getBBox() ignores a parent <g>'s transform. Text widths are estimated at 0.62 em, a little wide on purpose. */
+(function () {
+  'use strict';
+  var SZ = { v: 12.5, vs: 11, ix: 10, mk: 10.5, lb: 11, rt: 12, el: 10.5, cap: 11 };
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function size(cls) { return SZ[String(cls).split(' ')[0]] || 11; }
+  function tw(s, cls) { return String(s).length * size(cls) * 0.62; }
+  function f(n) { return String(Math.round(n * 10) / 10); }
+  function kc(k) { return !k || k === '.' ? '' : 'k-' + (k === 'x' ? 'b' : k); }
+  function fill(k) { return !k || k === '.' ? 'c0' : k === 'z' ? 'cz' : 'cell ' + kc(k) + (k === 'x' ? ' dash' : ''); }
+  function strong(k) { return k && '.nzmx'.indexOf(k) < 0; }
+  function vcls(k, base) { return (base || 'v') + (k === 'm' || k === 'x' ? ' dim' : strong(k) ? ' b' : ''); }
+  function maxLen(list) { var m = 1; list.forEach(function (x) { if (x != null) m = Math.max(m, String(x).length); }); return m; }
+
+  /* A drawing surface for one row: tracks its extent and shifts every coordinate by (dx, dy). */
+  function Box(dx, dy) { this.dx = dx; this.dy = dy; this.x0 = Infinity; this.x1 = -Infinity; this.y0 = Infinity; this.y1 = -Infinity; this.h = 0; this.ly = 0; this.o = []; }
+  Box.prototype = {
+    sx: function (a, b) { if (a < this.x0) this.x0 = a; if (b > this.x1) this.x1 = b; },
+    sy: function (a, b) { if (a < this.y0) this.y0 = a; if (b > this.y1) this.y1 = b; },
+    X: function (x) { return f(x + this.dx); },
+    Y: function (y) { return f(y + this.dy); },
+    rect: function (x, y, w, h, cls, rx) {
+      this.sx(x, x + w); this.sy(y, y + h);
+      this.o.push('<rect class="' + cls + '" x="' + this.X(x) + '" y="' + this.Y(y) + '" width="' + f(w) + '" height="' + f(h) + '"' + (rx ? ' rx="' + rx + '"' : '') + '/>');
+    },
+    circ: function (x, y, r, cls) {
+      this.sx(x - r, x + r); this.sy(y - r, y + r);
+      this.o.push('<circle class="' + cls + '" cx="' + this.X(x) + '" cy="' + this.Y(y) + '" r="' + f(r) + '"/>');
+    },
+    line: function (x1, y1, x2, y2, cls) {
+      this.sx(Math.min(x1, x2), Math.max(x1, x2)); this.sy(Math.min(y1, y2), Math.max(y1, y2));
+      this.o.push('<line class="' + cls + '" x1="' + this.X(x1) + '" y1="' + this.Y(y1) + '" x2="' + this.X(x2) + '" y2="' + this.Y(y2) + '"/>');
+    },
+    path: function (cls, segs) {          // segs: [['M', x, y], ['C', x1, y1, x2, y2, x, y], ['Q', cx, cy, x, y], ['L', x, y], ['Z']]
+      var me = this;
+      this.o.push('<path class="' + cls + '" d="' + segs.map(function (s) {
+        var out = s[0];
+        for (var i = 1; i < s.length; i += 2) { me.sx(s[i], s[i]); me.sy(s[i + 1], s[i + 1]); out += (i > 1 ? ' ' : '') + me.X(s[i]) + ',' + me.Y(s[i + 1]); }
+        return out;
+      }).join('') + '"/>');
+    },
+    head: function (x, y, ang, cls) {      // an arrowhead with its tip at (x, y), pointing along ang
+      var c = Math.cos(ang), s = Math.sin(ang), bx = x - c * 7, by = y - s * 7;
+      this.path(cls, [['M', x, y], ['L', bx - s * 3.6, by + c * 3.6], ['L', bx + s * 3.6, by - c * 3.6], ['Z']]);
+    },
+    t: function (x, y, s, cls, anchor) {
+      var w = tw(s, cls), a = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+      this.sx(a, a + w); this.sy(y - size(cls) * 0.8, y + 3);
+      this.o.push('<text class="' + cls + '" x="' + this.X(x) + '" y="' + this.Y(y) + '"' + (anchor && anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(s) + '</text>');
+    },
+    tb: function (x, y, s, cls, anchor) {   // text on a patch of card colour, for labels that sit on lines
+      var w = tw(s, cls), a = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+      this.rect(a - 2.5, y - size(cls) * 0.85, w + 5, size(cls) * 1.15, 'lbg', 3);
+      this.t(x, y, s, cls, anchor);
+    },
+    raw: function (s) { this.o.push(s); },
+    s: function () { return this.o.join(''); }
+  };
+  function marks(b, m, X, y) { (m || []).forEach(function (q) { b.t(X(q[0]), y, q[1], 'mk ' + kc(q[2] || 'a'), 'middle'); }); }
+  function arcH(a) { return a[5] || Math.min(16 + Math.abs(a[1] - a[0]) * 6, 46); }
+  function arcZone(arcs) {
+    var h = 0, lab = false;
+    arcs.forEach(function (a) { h = Math.max(h, arcH(a)); if (a[3]) lab = true; });
+    return arcs.length ? Math.round(h * 0.75) + (lab ? 14 : 3) : 0;
+  }
+  function drawArcs(b, arcs, X, yb) {      // curves above a row, from the middle of one item to another
+    arcs.forEach(function (a) {
+      var x1 = X(a[0]), x2 = X(a[1]), h = arcH(a), k = a[2] || 'a', fl = a[4] || '';
+      b.path('lk ' + kc(k) + (fl.indexOf('-') >= 0 ? ' dash' : ''), [['M', x1, yb], ['C', x1, yb - h, x2, yb - h, x2, yb]]);
+      if (fl.indexOf('n') < 0) b.head(x2, yb, Math.PI / 2, 'ahk ' + kc(k));
+      if (a[3]) b.tb((x1 + x2) / 2, yb - 0.75 * h + 3.5, a[3], 'mk ' + kc(k), 'middle');
+    });
+  }
+  function spans(b, sp, L, R, y) {         // brackets under a row; returns the y below them
+    if (!sp || !sp.length) return y;
+    var lab = sp.some(function (s) { return s[3]; }), lv = lab ? 24 : 9, deep = 0, y0 = y + 5;
+    sp.forEach(function (s) {
+      var x1 = L(s[0]) + 3, x2 = R(s[1]) - 3, yy = y0 + (s[4] || 0) * lv, k = s[2] || 'g';
+      deep = Math.max(deep, s[4] || 0);
+      b.path('lk ' + kc(k), [['M', x1, yy], ['L', x1, yy + 5], ['L', x2, yy + 5], ['L', x2, yy]]);
+      if (s[3]) b.t((x1 + x2) / 2, yy + 18, s[3], 'mk ' + kc(k), 'middle');
+    });
+    return y0 + deep * lv + (lab ? 21 : 7);
+  }
+
+  /* cells: v (a list, or a string of one-character cells; null leaves a gap), ks (a key per cell), cw, ch,
+     off (shift right by that many cells, may be fractional or negative), i (true or the first index to show),
+     top/bot (marks), arc (curves above), sp (brackets below), r (text after the last cell, rk its key). */
+  function cells(r, b) {
+    var v = typeof r.v === 'string' ? r.v.split('') : r.v, n = v.length;
+    var cw = r.cw || Math.max(32, Math.ceil(maxLen(v) * 7.8 + 13)), ch = r.ch || 28, off = r.off || 0, ks = r.ks || '';
+    var L = function (i) { return (off + i) * cw; }, X = function (i) { return (off + i + 0.5) * cw; };
+    var arcs = r.arc || [], y = arcZone(arcs), yb = y - 1;
+    if (r.top) y += 14;
+    var top = y;
+    drawArcs(b, arcs, X, yb);
+    if (r.top) marks(b, r.top, X, top - 4);
+    v.forEach(function (x, i) {
+      if (x == null) return;
+      var k = ks.charAt(i) || '.';
+      b.rect(L(i) + 2, top, cw - 4, ch, fill(k), 5);
+      if (k === 'x') b.line(L(i) + 7, top + ch - 6, L(i + 1) - 7, top + 6, 'lk k-b');
+      if (String(x) !== '') b.t(X(i), top + ch / 2 + 4.4, x, vcls(k), 'middle');
+    });
+    y = top + ch;
+    if (r.i != null && r.i !== false) {
+      var i0 = r.i === true ? 0 : r.i;
+      y += 12;
+      v.forEach(function (x, i) { if (x != null) b.t(X(i), y, i0 + i, 'ix', 'middle'); });
+    }
+    if (r.bot) { y += 13; marks(b, r.bot, X, y); }
+    y = spans(b, r.sp, L, function (i) { return L(i + 1); }, y);
+    if (r.r) b.t(L(n) + 8, top + ch / 2 + 4, r.r, 'rt' + (r.rk ? ' kt ' + kc(r.rk) : ''), 'start');
+    b.sx(L(0), L(n));
+    b.h = y + 2; b.ly = top + ch / 2;
+  }
+
+  /* bars: v (heights), ks, bw, bh (pixels for the tallest), min/max (the scale), vals (false hides the numbers),
+     water (a water level per bar), box ([from, to, height, key, 'f' to draw in front]), hl ([height, key, label]),
+     i, bot, arc, sp, r. */
+  function bars(r, b) {
+    var v = r.v, n = v.length, bw = r.bw || 32, bh = r.bh || 84, ks = r.ks || '', water = r.water || [];
+    var lo = r.min != null ? r.min : Math.min(0, Math.min.apply(null, v));
+    var hi = r.max != null ? r.max : Math.max.apply(null, v.concat(water.filter(function (w) { return w != null; })).concat((r.box || []).map(function (q) { return q[2]; })));
+    var px = function (h) { return Math.max(0, (h - lo) / (hi - lo) * bh); };
+    var L = function (i) { return i * bw; }, X = function (i) { return (i + 0.5) * bw; };
+    var arcs = r.arc || [], y = arcZone(arcs), yb = y - 1;
+    y += r.vals === false ? 4 : 15;
+    var base = y + bh;
+    drawArcs(b, arcs, X, yb);
+    function box(q) { b.rect(L(q[0]) + 2, base - px(q[2]), (q[1] - q[0] + 1) * bw - 4, px(q[2]), 'bx ' + kc(q[3] || 'g'), 2); }
+    (r.box || []).forEach(function (q) { if (q[4] !== 'f') box(q); });
+    v.forEach(function (h, i) { var w = water[i]; if (w != null && w > h) b.rect(L(i) + 2, base - px(w), bw - 4, px(w) - px(h), 'wt'); });
+    v.forEach(function (h, i) {
+      var k = ks.charAt(i) || '.', hh = px(h);
+      if (hh > 0.5) b.rect(L(i) + 5, base - hh, bw - 10, hh, fill(k), 2);
+      if (r.vals !== false) b.t(X(i), base - hh - 4, h, vcls(k, 'vs'), 'middle');
+    });
+    (r.box || []).forEach(function (q) { if (q[4] === 'f') box(q); });
+    if (r.hl) {
+      var q = r.hl, yy = base - px(q[0]);
+      b.line(0, yy, n * bw, yy, 'hl ' + kc(q[1] || 'g'));
+      if (q[2]) b.t(n * bw + 6, yy + 4, q[2], 'mk ' + kc(q[1] || 'g'), 'start');
+    }
+    b.line(0, base, n * bw, base, 'ln');
+    y = base;
+    if (r.i != null && r.i !== false) {
+      var i0 = r.i === true ? 0 : r.i;
+      y += 13;
+      v.forEach(function (h, i) { b.t(X(i), y, i0 + i, 'ix', 'middle'); });
+    }
+    if (r.bot) { y += 13; marks(b, r.bot, X, y); }
+    y = spans(b, r.sp, L, function (i) { return L(i + 1); }, y);
+    if (r.r) b.t(n * bw + 8, base - bh / 2 + 4, r.r, 'rt' + (r.rk ? ' kt ' + kc(r.rk) : ''), 'start');
+    b.sx(0, n * bw);
+    b.h = y + 2; b.ly = base - bh / 2;
+  }
+
+  /* grid: v (rows, as strings of one-character cells or as lists), ks (a key string per row), cs (cell size),
+     hdr (true for 0-based indexes, or { r: [...], c: [...] } labels), p/pk and p2/pk2 (paths of [row, col]),
+     chess (shade alternate cells), cap ({ t, b } captions above and below). */
+  function grid(r, b) {
+    var rows = r.v.map(function (x) { return typeof x === 'string' ? x.split('') : x; });
+    var R = rows.length, C = rows[0].length, all = [];
+    rows.forEach(function (row) { all = all.concat(row); });
+    var cs = r.cs || Math.max(28, Math.ceil(maxLen(all) * 7.8 + 10)), ks = r.ks || [];
+    var hd = r.hdr, idx = function (n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; };
+    var rl = hd ? (hd === true ? idx(R) : hd.r) : null, cl = hd ? (hd === true ? idx(C) : hd.c) : null;
+    var y = r.cap && r.cap.t ? 16 : 0;
+    if (cl) y += 14;
+    var top = y, left = rl ? Math.max.apply(null, rl.map(function (s) { return tw(s, 'ix'); })) + 8 : 0;
+    var X = function (c) { return left + (c + 0.5) * cs; }, Y = function (i) { return top + (i + 0.5) * cs; };
+    var key = function (i, j) { return (ks[i] || '').charAt(j) || (r.chess && (i + j) % 2 ? 'z' : '.'); };
+    rows.forEach(function (row, i) { row.forEach(function (x, j) { b.rect(left + j * cs + 1.5, top + i * cs + 1.5, cs - 3, cs - 3, fill(key(i, j)), 4); }); });
+    [[r.p, r.pk || 'a'], [r.p2, r.pk2 || 'g']].forEach(function (pp) {
+      var p = pp[0];
+      if (!p) return;
+      for (var i = 1; i < p.length; i++) {
+        var x1 = X(p[i - 1][1]), y1 = Y(p[i - 1][0]), x2 = X(p[i][1]), y2 = Y(p[i][0]);
+        var dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len, sh = Math.min(8, len / 3);
+        b.line(x1 + ux * sh, y1 + uy * sh, x2 - ux * (sh + 5), y2 - uy * (sh + 5), 'lk ' + kc(pp[1]));
+        b.head(x2 - ux * sh, y2 - uy * sh, Math.atan2(uy, ux), 'ahk ' + kc(pp[1]));
+      }
+    });
+    rows.forEach(function (row, i) {
+      row.forEach(function (x, j) { if (x != null && String(x).trim() !== '') b.t(X(j), Y(i) + 4.4, x, vcls(key(i, j)), 'middle'); });
+    });
+    if (cl) cl.forEach(function (s, j) { if (s !== '') b.t(X(j), top - 5, s, 'ix', 'middle'); });
+    if (rl) rl.forEach(function (s, i) { if (s !== '') b.t(left - 6, Y(i) + 3.5, s, 'ix', 'end'); });
+    if (r.cap && r.cap.t) b.t(left + C * cs / 2, 11, r.cap.t, 'cap', 'middle');
+    y = top + R * cs;
+    if (r.cap && r.cap.b) { y += 15; b.t(left + C * cs / 2, y, r.cap.b, 'cap', 'middle'); }
+    b.sx(0, left + C * cs);
+    b.h = y + 3; b.ly = top + R * cs / 2;
+  }
+
+  /* list: v (node values), ks, nw (node width), gap, nul (a trailing null), rev (arrows point left: null ← 1 ← 2),
+     cyc ([from, to, key]: a link back), cut (a removed node, with a bypass arc labelled cl), top, bot. */
+  function list(r, b) {
+    var v = r.v, n = v.length, ks = r.ks || '';
+    var nw = r.nw || Math.max(30, Math.ceil(maxLen(v) * 7.8 + 14)), nh = 28, gp = r.gap || 24;
+    var nullW = r.nul ? tw('null', 'ix') : 0, x0 = r.rev && r.nul ? nullW + gp : 0;
+    var L = function (i) { return x0 + i * (nw + gp); }, X = function (i) { return L(i) + nw / 2; };
+    var y = r.cut != null ? (r.cl ? 34 : 24) : 0;
+    if (r.top) y += 14;
+    var top = y, mid = top + nh / 2;
+    if (r.top) marks(b, r.top, X, top - 4);
+    function arrow(xa, xb, cls, hcls) {       // from xa to xb along the middle line, head at xb
+      b.line(xa, mid, xb + (xb > xa ? -6 : 6), mid, cls);
+      b.head(xb, mid, xb > xa ? 0 : Math.PI, hcls);
+    }
+    for (var i = 0; i + 1 < n; i++) {
+      var cut = r.cut != null && (i === r.cut - 1 || i === r.cut), cls = cut ? 'ln dash' : 'ln';
+      if (r.rev) arrow(L(i + 1) - 2, L(i) + nw + 2, cls, 'ah0'); else arrow(L(i) + nw + 2, L(i + 1) - 2, cls, 'ah0');
+    }
+    if (r.nul) {
+      if (r.rev) { arrow(L(0) - 2, nullW + 3, 'ln', 'ah0'); b.t(0, mid + 3.5, 'null', 'ix', 'start'); }
+      else { arrow(L(n - 1) + nw + 2, L(n - 1) + nw + gp - 3, 'ln', 'ah0'); b.t(L(n - 1) + nw + gp, mid + 3.5, 'null', 'ix', 'start'); }
+    }
+    v.forEach(function (x, i) {
+      var k = ks.charAt(i) || '.';
+      b.rect(L(i), top, nw, nh, fill(k), 6);
+      if (k === 'x') b.line(L(i) + 6, top + nh - 6, L(i) + nw - 6, top + 6, 'lk k-b');
+      b.t(X(i), mid + 4.4, x, vcls(k), 'middle');
+    });
+    if (r.cut != null) {
+      var a = X(r.cut - 1), c = X(r.cut + 1), yb = top - (r.top ? 15 : 1);
+      b.path('lk k-g', [['M', a, yb], ['C', a, yb - 28, c, yb - 28, c, yb]]);
+      b.head(c, yb, Math.PI / 2, 'ahk k-g');
+      if (r.cl) b.tb((a + c) / 2, yb - 21 + 3.5, r.cl, 'mk k-g', 'middle');
+    }
+    y = top + nh;
+    if (r.bot) { y += 13; marks(b, r.bot, X, y); }
+    if (r.cyc) {
+      var q = r.cyc, k = kc(q[2] || 'b'), yy = y + 10, from = X(q[0]) + 6, to = X(q[1]) - 6;
+      b.path('lk ' + k, [['M', from, top + nh + 1], ['L', from, yy], ['L', to, yy], ['L', to, top + nh + 8]]);
+      b.head(to, top + nh + 1, -Math.PI / 2, 'ahk ' + k);
+      y = yy + 2;
+    }
+    b.sx(0, L(n - 1) + nw);
+    b.h = y + 2; b.ly = mid;
+  }
+
+  /* tree: v (level order, LeetCode style, null for a missing child), ks/lab (by value, or '#i' for the i-th
+     entry of v), lab values may be [text, key], lk (label key), lp ('b' puts labels below), hle ([[parent, child]]
+     edges to highlight, ek their key), lv (colour by level), dep (depth labels), gap, lh, rad. */
+  function tree(r, b) {
+    var a = r.v, R = r.rad || 14, gap = r.gap || 38, lh = r.lh || 46;
+    var root = { v: a[0], ai: 0, d: 0 }, nodes = [root], q = [root], i = 1;
+    while (q.length && i < a.length) {
+      var nd = q.shift();
+      if (i < a.length && a[i] != null) { nd.l = { v: a[i], ai: i, d: nd.d + 1 }; nodes.push(nd.l); q.push(nd.l); }
+      i++;
+      if (i < a.length && a[i] != null) { nd.r = { v: a[i], ai: i, d: nd.d + 1 }; nodes.push(nd.r); q.push(nd.r); }
+      i++;
+    }
+    var k = 0, maxD = 0;
+    (function io(nd) { if (!nd) return; io(nd.l); nd.xi = k++; maxD = Math.max(maxD, nd.d); io(nd.r); })(root);
+    function pick(m, nd) {
+      if (!m) return undefined;
+      var x = m['#' + nd.ai];
+      return x !== undefined ? x : m[String(nd.v)];
+    }
+    function is(ref, nd) { return ref === '#' + nd.ai || String(ref) === String(nd.v); }
+    var pad = r.lab && r.lp !== 'b' ? 8 : 0;
+    var X = function (nd) { return nd.xi * gap + R; }, Y = function (nd) { return pad + nd.d * lh + R; };
+    nodes.forEach(function (p) {
+      [p.l, p.r].forEach(function (c) {
+        if (!c) return;
+        var x1 = X(p), y1 = Y(p), x2 = X(c), y2 = Y(c), dx = x2 - x1, dy = y2 - y1, len = Math.sqrt(dx * dx + dy * dy);
+        var on = (r.hle || []).some(function (e) { return is(e[0], p) && is(e[1], c); });
+        b.line(x1 + dx / len * R, y1 + dy / len * R, x2 - dx / len * R, y2 - dy / len * R, on ? 'lk ' + kc(r.ek || 'g') : 'ln');
+      });
+    });
+    nodes.forEach(function (nd) {
+      var key = pick(r.ks, nd) || (r.lv ? 'gaws'.charAt(nd.d % 4) : '.');
+      b.circ(X(nd), Y(nd), R, fill(key));
+      var long = String(nd.v).length > 2;
+      b.t(X(nd), Y(nd) + (long ? 3.9 : 4.4), nd.v, vcls(key, long ? 'vs' : 'v'), 'middle');
+      var t = pick(r.lab, nd);
+      if (t != null) {
+        var lk = Array.isArray(t) ? t[1] : r.lk || 'a', s = Array.isArray(t) ? t[0] : t;
+        if (r.lp === 'b') b.tb(X(nd), Y(nd) + R + 12, s, 'mk ' + kc(lk), 'middle');
+        else b.tb(X(nd) + R + 3, Y(nd) - R + 4, s, 'mk ' + kc(lk), 'start');
+      }
+    });
+    /* dep: true writes "depth 1", "depth 2", ... beside each level; a list writes its own text per level, in dk (one key, or one per level) */
+    if (r.dep) for (var d = 0; d <= maxD; d++) b.t((k - 1) * gap + 2 * R + 14, pad + d * lh + R + 3.5, Array.isArray(r.dep) ? r.dep[d] : 'depth ' + (d + 1), Array.isArray(r.dep) ? 'mk ' + kc((r.dk || 'a').charAt(Math.min(d, (r.dk || 'a').length - 1))) : 'ix', 'start');
+    b.sx(0, (k - 1) * gap + 2 * R);
+    b.h = pad + maxD * lh + 2 * R + (r.lab && r.lp === 'b' ? 15 : 0) + 2; b.ly = b.h / 2;
+  }
+
+  /* graph: n ([[id, x, y, key, label, width]]; a width makes a rounded box instead of a circle),
+     e ([[from, to, key, label, flags]]; flags: d directed, - dashed, c or C curved one way or the other),
+     nl ([[id, text, dx, dy, key]]: extra labels near nodes), rad. */
+  function graph(r, b) {
+    var R = r.rad || 14, N = {};
+    r.n.forEach(function (q) { N[q[0]] = { x: q[1], y: q[2], k: q[3], l: q[4] != null ? q[4] : q[0], w: q[5] }; });
+    function clip(nd, tx, ty) {
+      var dx = tx - nd.x, dy = ty - nd.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+      if (!nd.w) return [nd.x + dx / len * (R + 1), nd.y + dy / len * (R + 1)];
+      var t = Math.min((nd.w / 2 + 1) / (Math.abs(dx) || 1e-9), 14 / (Math.abs(dy) || 1e-9));
+      return [nd.x + dx * t, nd.y + dy * t];
+    }
+    (r.e || []).forEach(function (e) {
+      var u = N[e[0]], w = N[e[1]], k = e[2], fl = e[4] || '';
+      var bend = fl.indexOf('c') >= 0 ? 20 : fl.indexOf('C') >= 0 ? -20 : 0;
+      var dx = w.x - u.x, dy = w.y - u.y, len = Math.sqrt(dx * dx + dy * dy);
+      var cx = (u.x + w.x) / 2 - dy / len * bend, cy = (u.y + w.y) / 2 + dx / len * bend;
+      var p1 = clip(u, bend ? cx : w.x, bend ? cy : w.y), p2 = clip(w, bend ? cx : u.x, bend ? cy : u.y);
+      var cls = (strong(k) || k === 'm' ? 'lk ' + kc(k) : 'ln') + (fl.indexOf('-') >= 0 ? ' dash' : '');
+      if (bend) b.path(cls, [['M', p1[0], p1[1]], ['Q', cx, cy, p2[0], p2[1]]]);
+      else b.line(p1[0], p1[1], p2[0], p2[1], cls);
+      if (fl.indexOf('d') >= 0) {
+        var ang = bend ? Math.atan2(p2[1] - cy, p2[0] - cx) : Math.atan2(p2[1] - p1[1], p2[0] - p1[0]);
+        b.head(p2[0], p2[1], ang, strong(k) || k === 'm' ? 'ahk ' + kc(k) : 'ah0');
+      }
+      if (e[3] != null && e[3] !== '') {
+        var lx = bend ? 0.25 * p1[0] + 0.5 * cx + 0.25 * p2[0] : (p1[0] + p2[0]) / 2;
+        var ly = bend ? 0.25 * p1[1] + 0.5 * cy + 0.25 * p2[1] : (p1[1] + p2[1]) / 2;
+        b.tb(lx, ly + 3.6, e[3], 'el ' + kc(k), 'middle');
+      }
+    });
+    r.n.forEach(function (q) {
+      var nd = N[q[0]], long = String(nd.l).length > 2;
+      if (nd.w) b.rect(nd.x - nd.w / 2, nd.y - 13, nd.w, 26, fill(nd.k), 7);
+      else b.circ(nd.x, nd.y, R, fill(nd.k));
+      b.t(nd.x, nd.y + (long ? 3.9 : 4.4), nd.l, vcls(nd.k, long ? 'vs' : 'v'), 'middle');
+    });
+    (r.nl || []).forEach(function (q) { b.t(N[q[0]].x + q[2], N[q[0]].y + q[3], q[1], 'mk ' + kc(q[4] || 'a'), 'middle'); });
+    b.h = b.y1 + 2; b.ly = b.h / 2;
+  }
+
+  /* ntree: tr, a node [label, key, children, edge label, edge key]; sw (a minimum width per leaf), lh. */
+  function ntree(r, b) {
+    var lh = r.lh || 40, sw = r.sw || 0, H = 22, x = 0, maxD = 0;
+    function W(nd) { return Math.max(24, tw(nd[0], 'vs') + 14); }
+    function lay(nd, d) {
+      var o = { nd: nd, d: d, kids: (nd[2] || []).map(function (c) { return lay(c, d + 1); }) };
+      maxD = Math.max(maxD, d);
+      if (!o.kids.length) { var w = Math.max(sw, W(nd) + 10); o.x = x + w / 2; x += w; }
+      else o.x = (o.kids[0].x + o.kids[o.kids.length - 1].x) / 2;
+      return o;
+    }
+    var root = lay(r.tr, 0), Y = function (d) { return d * lh + H / 2; };
+    (function ed(o) {
+      o.kids.forEach(function (c) {
+        var ek = c.nd[4] || (c.nd[1] === 'x' || c.nd[1] === 'm' ? 'm' : '.');
+        b.line(o.x, Y(o.d) + H / 2, c.x, Y(c.d) - H / 2, strong(ek) ? 'lk ' + kc(ek) : 'ln' + (ek === 'm' ? ' dash' : ''));
+        var y1 = Y(o.d) + H / 2, y2 = Y(c.d) - H / 2;     /* label 60% of the way down: siblings' labels spread apart */
+        if (c.nd[3]) b.tb(o.x + (c.x - o.x) * 0.6, y1 + (y2 - y1) * 0.6 + 3.6, c.nd[3], 'el ' + kc(c.nd[4] || r.ek || 'a'), 'middle');
+        ed(c);
+      });
+    })(root);
+    (function nd(o) {
+      var w = W(o.nd);
+      b.rect(o.x - w / 2, Y(o.d) - H / 2, w, H, fill(o.nd[1]), 11);
+      b.t(o.x, Y(o.d) + 3.9, o.nd[0], vcls(o.nd[1], 'vs'), 'middle');
+      o.kids.forEach(nd);
+    })(root);
+    b.sx(0, x);
+    b.h = maxD * lh + H + 2; b.ly = b.h / 2;
+  }
+
+  /* iv: one lane of intervals on a shared scale: a ([min, max]), u (pixels per unit),
+     v ([[start, end, key, label]]), pts ([[x, key, label]]: points with a label on their right). */
+  function iv(r, b) {
+    var a = r.a, u = r.u, h = 18, X = function (t) { return (t - a[0]) * u; };
+    (r.v || []).forEach(function (s) {
+      var x1 = X(s[0]), x2 = X(s[1]);
+      if (x2 - x1 < 6) { var m = (x1 + x2) / 2; x1 = m - 3; x2 = m + 3; }
+      b.rect(x1, 0, x2 - x1, h, fill(s[2] || 'n'), 4);
+      if (s[3]) b.t((x1 + x2) / 2, h / 2 + 3.8, s[3], vcls(s[2] || 'n', 'vs'), 'middle');
+    });
+    (r.pts || []).forEach(function (p) {
+      b.circ(X(p[0]), h / 2, 4.5, 'pt ' + kc(p[1] || 'a'));
+      if (p[2]) b.t(X(p[0]) + 8, h / 2 + 4, p[2], 'mk ' + kc(p[1] || 'a'), 'start');
+    });
+    b.sx(0, X(a[1]));
+    b.h = h + 1; b.ly = h / 2;
+  }
+  /* axis: the number line under iv lanes: a, u, st (step between ticks). */
+  function axis(r, b) {
+    var a = r.a, u = r.u, st = r.st || 1, X = function (t) { return (t - a[0]) * u; };
+    b.line(0, 3, X(a[1]), 3, 'ln');
+    for (var t = a[0]; t <= a[1] + 1e-9; t += st) { b.line(X(t), 0, X(t), 6, 'ln'); b.t(X(t), 17, t, 'ix', 'middle'); }
+    b.h = 20; b.ly = 8;
+  }
+  /* arrow: a short arrow down, with v as its caption; x moves it right. */
+  function arrow(r, b) {
+    var x = r.x != null ? r.x : 14;
+    b.line(x, 1, x, 13, 'ln');
+    b.head(x, 19, Math.PI / 2, 'ah0');
+    if (r.v) b.t(x + 11, 14, r.v, 'lb', 'start');
+    b.h = 21; b.ly = 10;
+  }
+  /* text: one line, v, in key k. */
+  function txt(r, b) { b.t(r.x || 0, 12, r.v, 'rt' + (r.k ? ' kt ' + kc(r.k) : ''), 'start'); b.h = 16; b.ly = 8; }
+  /* side: p (a list of row lists, drawn left to right), c (captions above them), sep (a label, or one per gap, over the arrows;
+     false for no arrow, when the parts are separate examples). */
+  function side(r, b) {
+    var capH = r.c ? 17 : 0, sz = r.p.map(function (p) { return scene(p, 0, 0); });
+    var H = Math.max.apply(null, sz.map(function (s) { return s.h; })), x = 0;
+    r.p.forEach(function (p, i) {
+      if (i && r.sep === false) x += 30;            /* two separate examples: a gap, no arrow */
+      else if (i) {
+        var lab = r.sep ? (typeof r.sep === 'string' ? r.sep : r.sep[i - 1]) : '', gw = Math.max(36, lab ? tw(lab, 'lb') + 14 : 0), sy = capH + H / 2;
+        b.line(x + 7, sy, x + gw - 12, sy, 'ln');
+        b.head(x + gw - 6, sy, 0, 'ah0');
+        if (lab) b.t(x + gw / 2 - 1, sy - 8, lab, 'lb', 'middle');
+        x += gw;
+      }
+      var s = sz[i];
+      b.raw(scene(p, b.dx + x, b.dy + capH + (H - s.h) / 2).s);
+      if (r.c && r.c[i]) b.t(x + s.w / 2, 11, r.c[i], 'cap', 'middle');
+      x += s.w;
+    });
+    b.sx(0, x);
+    b.h = capH + H; b.ly = capH + H / 2;
+  }
+
+  var TYPES = { cells: cells, bars: bars, grid: grid, list: list, tree: tree, graph: graph, ntree: ntree, iv: iv, axis: axis, arrow: arrow, text: txt, side: side };
+  function draw(r, dx, dy) {
+    var b = new Box(dx, dy);
+    if (!TYPES[r.t]) throw new Error('unknown picture row type: ' + r.t);
+    TYPES[r.t](r, b);
+    if (b.x0 === Infinity) { b.x0 = 0; b.x1 = 0; }
+    if (b.y0 === Infinity) { b.y0 = 0; b.y1 = 0; }
+    b.h = Math.max(b.h, b.y1 + 2);
+    return b;
+  }
+  function scene(rows, DX, DY) {
+    var ms = rows.map(function (r) { return draw(r, 0, 0); }), ox = 0;
+    ms.forEach(function (m, i) {
+      var need = Math.max(0, -m.x0) + (rows[i].l ? tw(rows[i].l, 'lb') + 9 : 0);
+      if (need > ox) ox = need;
+    });
+    var y = 0, w = 0, out = [];
+    rows.forEach(function (r, i) {
+      var m = ms[i], up = Math.min(0, m.y0);
+      if (i) y += r.g != null ? r.g : 8;
+      out.push(draw(r, DX + ox, DY + y - up).s());
+      if (r.l) out.push('<text class="lb" x="' + f(DX + ox + Math.min(0, m.x0) - 9) + '" y="' + f(DY + y - up + m.ly + 4) + '" text-anchor="end">' + esc(r.l) + '</text>');
+      w = Math.max(w, ox + m.x1);
+      y += m.h - up;
+    });
+    return { s: out.join(''), w: w, h: y };
+  }
+
+  window.NCS_PIC = function (spec, alt) {
+    var rows = Array.isArray(spec) ? spec : spec.r, M = 5, sc = scene(rows, M, M);
+    var W = Math.ceil(sc.w + 2 * M), H = Math.ceil(sc.h + 2 * M);
+    return '<svg class="dg pic" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' +
+      esc(alt || 'The example, drawn') + '">' + sc.s + '</svg>';
+  };
 })();
 </script>
 <script>
