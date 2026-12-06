@@ -12,7 +12,8 @@
     {"file": "system-design-cheatsheet.html", "title": "System Design Interview Cheatsheet", "url": "https://claude.ai/artifact/LZfo3L3LRtYQY9Gp6oe1G4", "ids": ["LZfo3L3LRtYQY9Gp6oe1G4", "9e6d57bb-907f-4adf-8720-928555d7a571", "NaX3T6fY3N5gxzofpRGtv5", "aebdf86f-f65f-430d-a17e-ea7c5ca2afea", "5acEW9RBwcsnzRRfn3Sz3U", "2515cfe1-8f30-404e-8100-a30c7c38223b"], "version": "1796196729-eebd"},
     {"file": "coding-interview-cheatsheet.html", "title": "Coding Interview Cheatsheet", "url": "https://claude.ai/artifact/96uuxd576TbW1Zduiu5Lwq", "ids": ["96uuxd576TbW1Zduiu5Lwq", "419c6fdd-c85e-4aa9-af01-64e62ba9af98"], "version": "1796273976-af2e"},
     {"file": "english-fluency-cheatsheet.html", "title": "English Fluency Cheatsheet", "url": "https://claude.ai/artifact/UsWhfVedF5MC3p5mwtXSr4", "ids": ["UsWhfVedF5MC3p5mwtXSr4", "e1b43c7c-4e12-4b81-b490-8a8e616fda41"], "version": "1792811412-7344"},
-    {"file": "failure-modes-and-fixes.html", "title": "Failure Modes & Fixes", "url": "https://claude.ai/artifact/4m4WnzXYpPA5bEoT18TA5J", "ids": ["4m4WnzXYpPA5bEoT18TA5J", "1e724ea7-17a0-488a-90bb-3bd58f69f93d"], "version": "1790005006-eda1"}
+    {"file": "failure-modes-and-fixes.html", "title": "Failure Modes & Fixes", "url": "https://claude.ai/artifact/4m4WnzXYpPA5bEoT18TA5J", "ids": ["4m4WnzXYpPA5bEoT18TA5J", "1e724ea7-17a0-488a-90bb-3bd58f69f93d"], "version": "1790005006-eda1"},
+    {"file": "dune-uprising-cheatsheet.html", "title": "Dune Uprising Cheatsheet", "url": "https://claude.ai/artifact/LBx38c7X1R45jdDadBqCHJ", "ids": ["LBx38c7X1R45jdDadBqCHJ", "9b64fd66-0836-4706-9075-40b750a8651d"], "version": "1796545080-d319"}
   ],
   "excluded": [
     {"title": "Eighteen Shapes", "ids": ["F6rnzPni8CgMDpR2YiyJdK", "72315897-f921-4e5d-8267-85a80ccff78e"], "reason": "removed by the owner as a duplicate"},
