@@ -535,6 +535,18 @@ body.searching .short,body.searching .jump{display:none}
 .src-tag{display:inline-block;font:600 11px/1.5 var(--f-mono);padding:1px 7px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap}
 .src-tag.kv{background:var(--rose-soft);color:var(--rose)}
 
+/* Step-through diagram (walk), as on the Auth Workflows sheet */
+.seg.ncs-wrap{flex-wrap:wrap;flex:1 1 auto;min-width:0;max-width:100%;row-gap:2px}
+.walk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.walk-bar .wdg-row{flex:1 1 320px;min-width:0}
+.walk-nav{display:flex;gap:8px;flex:none}
+.walk-btn{font:600 13px/1 var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.walk-btn:hover:not(:disabled){border-color:var(--accent)}
+.walk-btn:disabled{opacity:.45;cursor:default}
+.walk-x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--violet-soft);border-radius:10px;padding:12px 14px;min-height:4.4em}
+.walk-x p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.walk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font:700 13px/1 var(--f-sans)}
+
 @media (max-width:760px){
   .di-grid{grid-template-columns:minmax(0,1fr)}
   .cfg-res td:nth-child(2){min-width:0}
@@ -972,7 +984,7 @@ window.NCS_META = {
     { match: 'C# 14|\\.NET 10|EF 10', tone: 'new', eg: 'C# 14', d: 'the current LTS, .NET 10' },
     { eg: 'C# 12', d: 'older, on every supported version' }
   ],
-  tryIt: 'Some diagrams flip between two states, and the DI, configuration, collection and pipeline widgets react to your choices.',
+  tryIt: 'Some diagrams flip between two states, one steps through a request on the thread pool, and the DI, configuration, collection and pipeline widgets react to your choices.',
   search: {
     placeholder: 'Search APIs, errors, versions — “ExecuteUpdate”, “captive”, “C# 14”',
     hint: 'an API, a concept or an error: “WhenEach”, “captive”, “2100”.',
@@ -1128,10 +1140,11 @@ window.NCS_TASKS = [
   ['Pick a collection or LINQ operator', 'by the operation you do most', ['col-pick', 'col-bigo', 'col-new', 'col-multi']],
   ['Handle money, dates and text correctly', 'rounding, culture, time zones', ['bcl-money', 'bcl-str', 'bcl-time', 'bcl-defaults']],
   // Concurrency and performance
-  ['Understand processes, threads and tasks', 'what each one is and when to use it', ['thr-what', 'thr-pool', 'thr-choose', 'thr-rules']],
-  ['Share data between threads safely', 'races, locks, Interlocked, AsyncLocal', ['thr-race', 'thr-sync', 'thr-local', 'asy-locks']],
+  ['Understand processes, threads and tasks', 'one picture, then one request step by step', ['thr-map', 'thr-walk', 'thr-what', 'thr-pool']],
+  ['Choose await, Parallel, a thread or a process', 'by the kind of work', ['thr-choose', 'thr-rules', 'thr-batch', 'thr-thread']],
+  ['Share data between requests safely', 'singletons, statics, locks, Interlocked', ['thr-race', 'thr-sync', 'thr-local', 'asy-locks']],
   ['Find out why the app is slow while CPU is low', 'thread-pool starvation', ['thr-starve', 'thr-pool', 'asy-threads', 'thr-inspect']],
-  ['Run another program from .NET', 'Process, output streams, timeouts', ['thr-proc', 'thr-thread', 'thr-nets']],
+  ['Run another program from .NET', 'git, ffmpeg: output, exit code, timeout', ['thr-proc', 'thr-nets']],
   ['Fan out calls without melting the pool', 'parallelism with limits', ['asy-fanout', 'asy-wheneach', 'asy-threads', 'asy-rules']],
   ['Stream a large result', 'no buffering, constant memory', ['asy-iae', 'http-stream', 'api-sse', 'asy-channel']],
   ['Find a memory or CPU problem', 'counters, traces, dumps', ['mem-diag', 'mem-gc', 'mem-bench', 'mem-span']],
@@ -1764,28 +1777,55 @@ window.NCS = window.NCS || [];
 
 window.NCS.push({
   id: 'thr', code: 'THR', name: 'Processes and threads',
-  blurb: 'A **process** is a running program with its own memory. A **thread** runs code inside it. A **task** is a piece of work that borrows a thread only while it is actually running. In .NET you mostly write tasks and let the thread pool handle threads.',
+  blurb: 'Your API is a **process**: a running program with its own memory, like a restaurant with its own kitchen. **Threads** are the cooks: each runs one piece of code at a time. A **task** is an order ticket: any free cook from the **thread pool** picks it up, and while the dish is in the oven (a database call) that cook takes other tickets.',
   short: [
-    'Default to `async`/`await` on the thread pool.',
-    'Use a dedicated thread only for a long, blocking loop, and a separate process only for isolation or to run another program.',
-    'Never block a pool thread with `.Result`, `.Wait()` or `Thread.Sleep`.'
+    'Every request already runs as a task on the thread pool: `await` its database and HTTP calls, and never block with `.Result`, `.Wait()` or `Thread.Sleep`.',
+    'Singletons and statics are shared by every request at the same moment: guard what they change with `ConcurrentDictionary`, `Interlocked` or `lock`.',
+    'Start a thread only for a library that blocks forever, and a process only to run another program such as `git` or `ffmpeg`.'
   ],
   blocks: [
-    { k: 'sub', t: 'Concepts' },
+    { k: 'sub', t: 'The picture' },
 
-    { k: 'table', id: 'thr-what', t: 'Process, thread, task: the difference', cols: ['', 'Process', 'Thread', 'Task'], rows: [
-      ['What it is', 'a running program', 'one line of execution inside a process', 'a unit of work, run on a thread when needed'],
-      ['Think of it as', 'a restaurant with its own kitchen', 'a cook working in that kitchen', 'an order ticket: any free cook can pick it up'],
-      ['Memory', 'its own, isolated from other processes', 'shares the process memory; has its own stack', 'none of its own'],
-      ['Cost to create', 'high: milliseconds and megabytes', 'medium: a stack and an OS object', 'tiny: a small object on the heap'],
-      ['When it fails', 'other processes keep running', 'an unhandled exception ends the whole process', 'the exception is stored in the task until awaited'],
-      ['In .NET', '`Process`, `Environment.ProcessId`', '`Thread`, `ThreadPool`', '`Task`, `async` / `await`'],
-      ['Use it for', 'isolation, or running another program', 'rarely directly: long blocking loops', 'almost everything']
+    { k: 'dg', id: 'thr-map', t: 'One process, many threads',
+      cap: '**Threads share their process\'s memory; processes don\'t.** Every thread in Shop.Api reads and writes the same singletons and statics, so those need care. `git` and SQL Server run in their own memory: they can\'t touch yours, and a crash there doesn\'t end your API.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 82, minw: 560,
+        alt: 'Inside the Shop.Api process, three threads share one memory; git and SQL Server are separate processes',
+        nodes: [
+          { id: 't1', x: 0, y: 0, l: 'Thread 1', sub: 'runs request A', k: 'a' },
+          { id: 't2', x: 0, y: 1, l: 'Thread 2', sub: 'runs request B', k: 'a' },
+          { id: 't3', x: 0, y: 2, l: 'Thread 3', sub: 'runs request C', k: 'a' },
+          { id: 'mem', x: 1.5, y: 1, l: 'Shared memory', sub: 'singletons, statics', k: 'w' },
+          { id: 'git', x: 3, y: 0, l: 'git', sub: 'own process, own memory', s: 'ext', k: 's' },
+          { id: 'sql', x: 3, y: 2, l: 'SQL Server', sub: 'own process, own memory', s: 'db', k: 's' }
+        ],
+        edges: [{ f: 't1', t: 'mem', k: 'w' }, { f: 't2', t: 'mem', k: 'w' }, { f: 't3', t: 'mem', k: 'w' },
+          { f: 't1', t: 'git', l: 'Process.Start', d: true }, { f: 't3', t: 'sql', l: 'query', d: true }],
+        groups: [{ n: ['t1', 't2', 't3', 'mem'], l: 'Shop.Api process', k: 'a' }] } },
+
+    { k: 'widget', id: 'thr-walk', w: 'walk', t: 'One request on the thread pool, step by step', minw: 560,
+      actors: [{ l: 'Request', k: 'a' }, 'Pool queue', 'Thread 3', 'Thread 1', { l: 'Database', s: 'db' }],
+      steps: [
+        { f: 0, t: 1, l: 'queued as a task', x: '`GET /api/orders/42` arrives. ASP.NET Core wraps your endpoint code in a **task** and puts it in the thread pool\'s queue.' },
+        { f: 1, t: 2, l: 'Thread 3 takes it', x: '**Thread 3** is free, so it takes the task and starts running your endpoint code.' },
+        { f: 2, t: 4, l: 'await FindAsync(42)', x: 'Your code sends the query and reaches `await`. Now the database is doing the work.' },
+        { self: 2, l: 'free: serves others', k: 'g', x: '**Thread 3 goes back to the pool** and runs other requests. No thread sits waiting for the database.' },
+        { f: 4, t: 1, l: 'rows ready', d: true, x: 'The rows arrive. The rest of your method, everything after the `await`, goes back in the queue.' },
+        { f: 1, t: 3, l: 'Thread 1 takes it', x: 'Any free thread continues it, here **Thread 1**. Same request, different thread: that is why per-thread data is gone after an `await`.' },
+        { f: 3, t: 0, l: '200 OK', d: true, k: 'g', x: 'Thread 1 sends the response and goes back to the pool. The request held a thread only while your code was running.' }
+      ] },
+
+    { k: 'table', id: 'thr-what', t: 'Process, thread, task: side by side', cols: ['', 'Process', 'Thread', 'Task'], rows: [
+      ['What it is', 'a running program', 'a worker inside a process that runs code', 'a job that needs a thread only while its code runs'],
+      ['In your app', 'Shop.Api itself; `git`, `ffmpeg`, SQL Server', 'the thread pool\'s workers; one you start for a blocking loop', 'each request, each `async` call, each queued job'],
+      ['Memory', 'its own: other processes can\'t see it', 'shared with every other thread in the process', 'a small object; holds no thread while it waits'],
+      ['Cost to start', 'high: milliseconds and megabytes', 'medium, so the pool keeps and reuses them', 'tiny: thousands at once are fine'],
+      ['If it crashes', 'other processes keep running', 'an unhandled exception ends the whole process', 'the exception waits inside the task until you `await` it'],
+      ['You write', '`Process.Start(…)`', '`new Thread(…)`, rarely', '`async` / `await`, `Task.WhenAll`']
     ] },
 
-    { k: 'dg', id: 'thr-pool', t: 'How the thread pool runs your work', seg: ['Starved', 'Healthy'],
-      capB: '**Starved:** workers sit blocked on `.Result` or `.Wait()`, like cooks staring at the oven, so nothing new can start. The queue grows while the CPUs idle, and the pool adds threads only slowly: every request gets slower.',
-      capF: '**Healthy:** a few reusable workers (about one per CPU core to start) take items from the queue, run them, and come back for more. Awaited I/O holds no thread, like a cook who puts a dish in the oven and takes the next order.',
+    { k: 'dg', id: 'thr-pool', t: 'Why blocking makes the whole API slow', seg: ['Starved', 'Healthy'],
+      capB: '**Starved:** threads sit blocked on `.Result`, `.Wait()` or `Thread.Sleep`, so new requests wait in the queue while the CPU idles. The pool adds threads only slowly, so every request gets slower.',
+      capF: '**Healthy:** threads run code and come straight back for more. An awaited query holds no thread, so a few threads serve many requests.',
       b: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 82, minw: 560,
         alt: 'Work items queue up; worker threads are blocked on .Result and .Wait(); CPU cores sit idle',
         nodes: [
@@ -1813,139 +1853,212 @@ window.NCS.push({
           { f: 'w1', t: 'cpu' }, { f: 'w2', t: 'cpu' }, { f: 'w3', t: 'cpu' }],
         groups: [{ n: ['q', 'w1', 'w2', 'w3'], l: 'thread pool', k: 's' }] } },
 
-    { k: 'sub', t: 'Choose the right tool' },
+    { k: 'sub', t: 'Pick the right tool' },
 
-    { k: 'table', id: 'thr-choose', t: 'Which tool for which work?', cols: ['Work', 'Example', 'Use', 'Avoid'], rows: [
-      ['Waiting on I/O', 'HTTP call, database query, file read', '`await` the async API', '`.Result`, or wrapping sync calls in `Task.Run`'],
-      ['CPU work, one item', 'hash a file, resize an image', 'just run it; `Task.Run` only to free a UI thread', '`Task.Run` inside ASP.NET Core request code'],
-      ['CPU work, many items', 'parse 10,000 files', '`Parallel.ForEach` or PLINQ with a max degree', 'one unbounded `Task.Run` per item'],
-      ['A loop that never stops', 'a queue consumer, a poller', '`BackgroundService`; a dedicated thread if it blocks', 'a pool thread blocked forever'],
-      ['Another program', 'git, ffmpeg, a CLI tool', '`Process` with async output reading and a timeout', '`WaitForExit()` without reading the output']
-    ] },
+    { k: 'widget', id: 'thr-choose', w: 'picker', t: 'What should run this work?', prompt: 'I want to',
+      kw: 'Task.Run Parallel.ForEach Parallel.ForEachAsync BackgroundService PeriodicTimer LongRunning Process',
+      items: [
+        { need: 'Load data from the database or an API', use: 'await the async call', hint: 'most endpoint code', code: `
+orders.MapGet("/{id:guid}", async (Guid id, OrderService svc,
+    CancellationToken ct) =>
+    await svc.FindAsync(id, ct) is { } dto       // ✓ no thread waits
+        ? Results.Ok(dto) : Results.NotFound());`,
+          why: 'While the query runs, the thread serves other requests. With `.Result` it would sit blocked for the whole query, and under load the pool runs dry.' },
+        { need: 'Call a partner API for 5,000 customers', use: 'Parallel.ForEachAsync with a limit', hint: 'I/O, many items', code: `
+await Parallel.ForEachAsync(customerIds,
+    new ParallelOptions { MaxDegreeOfParallelism = 8, CancellationToken = ct },
+    async (id, token) => await crm.SyncCustomer(id, token));   // 8 at a time`,
+          why: 'Eight calls in flight, and no thread waits on any of them. Without a limit you open 5,000 connections and the partner starts refusing you (**ASY**).' },
+        { need: 'Make a PDF or resize an image in a request', use: 'just call it', hint: 'CPU work, one item', code: `
+byte[] pdf = invoicePdf.Render(order);   // ✓ runs on this request's thread
+
+// ✗ Task.Run only hops to another pool thread:
+// byte[] pdf = await Task.Run(() => invoicePdf.Render(order));`,
+          why: 'The request already runs on a pool thread, so `Task.Run` frees nothing on a server. It helps in desktop apps, to keep the UI thread responsive.' },
+        { need: 'Process 10,000 images in a nightly job', use: 'Parallel.ForEach', hint: 'CPU work, many items', code: `
+Parallel.ForEach(files,
+    new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount },
+    file => Thumbnails.Create(file, "thumbs"));   // one image per core`,
+          why: 'Spreads the work over every core and returns when all of it is done. The full recipe is below.' },
+        { need: 'Send the receipt email after responding', use: 'a queue and a BackgroundService', hint: 'after-response work', code: `
+orders.MapPost("/", async (NewOrder req, OrderService svc,
+    EmailQueue emails, CancellationToken ct) =>
+{
+    OrderDto order = await svc.PlaceAsync(req, ct);
+    await emails.Add(Receipt.For(order), ct);   // a BackgroundService sends it
+    return Results.Created($"/api/orders/{order.Id}", order);
+});`,
+          why: 'The customer gets the response at once, and `EmailQueue` (**HOST**) holds the job. Not `_ = Task.Run(…)`: nobody sees its errors, and the request\'s `DbContext` may be gone before it runs.' },
+        { need: 'Run something every 5 minutes', use: 'PeriodicTimer in a BackgroundService', hint: 'scheduled work', code: `
+using var timer = new PeriodicTimer(TimeSpan.FromMinutes(5));
+while (await timer.WaitForNextTickAsync(stoppingToken))
+    await RefreshPrices(stoppingToken);   // no thread sleeps in between`,
+          why: 'Not `Thread.Sleep(300_000)` in a loop: that keeps a thread asleep the whole time. The timer holds no thread between ticks.' },
+        { need: 'Read from a library that blocks forever', use: 'a dedicated thread', hint: 'Kafka Consume(), a serial port', code: `
+Task.Factory.StartNew(() => ConsumeLoop(stop), stop,
+    TaskCreationOptions.LongRunning, TaskScheduler.Default);   // its own thread`,
+          why: 'A loop that blocks for hours would take a pool thread away from your requests for good. The full recipe is below.' },
+        { need: 'Run git, ffmpeg or pg_dump', use: 'a process, with a timeout', hint: 'another program', code: `
+string head = await RunAsync("git", ["rev-parse", "HEAD"],
+    TimeSpan.FromSeconds(10), ct);   // the helper below: output, exit code, timeout`,
+          why: 'Another program runs as its own process, with its own memory. Read its output while it runs and kill it when it hangs: the helper below does both.' }
+      ] },
 
     { k: 'table', id: 'thr-rules', t: 'Best practices at a glance', cols: ['Do', 'Instead of', 'Because'], rows: [
-      ['`await` I/O all the way up', '`.Result`, `.Wait()` in server code', 'blocked threads starve the pool'],
-      ['let the thread pool run your work', 'a `new Thread()` per job', 'threads are expensive; the pool reuses them'],
-      ['`await Task.Delay(…)`, `PeriodicTimer`', '`Thread.Sleep` in async code', 'sleeping holds the thread; delay releases it'],
-      ['protect shared state, or avoid sharing it', 'hoping races are rare', 'races show up under load, in production'],
-      ['pass a `CancellationToken` and check it', 'killing threads', '`Thread.Abort` throws on .NET Core and later; cancellation is cooperative'],
-      ['name dedicated threads and make them background', 'anonymous foreground threads', 'dumps stay readable and shutdown isn\'t blocked'],
-      ['read child-process output while it runs, with a timeout', 'calling `WaitForExit()` alone', 'a full output pipe blocks both processes'],
-      ['log in `UnhandledException`', 'unhandled exceptions on background threads', 'an unhandled exception on any thread ends the process']
+      ['`await` database and HTTP calls', '`.Result`, `.Wait()`', 'a blocked thread serves nobody; enough of them and the whole API stalls'],
+      ['`await Task.Delay(…)`, `PeriodicTimer`', '`Thread.Sleep(…)`', 'sleeping holds the thread; a delay gives it back'],
+      ['queue after-response work for a `BackgroundService` (**HOST**)', '`_ = Task.Run(…)` in an endpoint', 'its errors vanish, and the request\'s services may be disposed while it runs'],
+      ['`ConcurrentDictionary`, `Interlocked`, `lock` in singletons', 'a plain `Dictionary` or `count++`', 'every request uses a singleton at the same time'],
+      ['a scoped service for per-request data', 'a `static` field', 'a static is shared by all requests, so one user\'s data leaks into another\'s'],
+      ['a `CancellationToken` that your loop checks', 'killing a thread', 'there is no safe way to stop a thread from outside; `Thread.Abort` throws on .NET Core and later'],
+      ['a timeout on every child process', 'waiting for `git` or `ffmpeg` forever', 'a hung program holds its request, and its memory, forever'],
+      ['log in `AppDomain.UnhandledException`', 'finding out from a restart loop', 'an unhandled exception on any thread ends the process']
     ] },
 
     { k: 'sub', t: 'Share data safely' },
 
-    { k: 'gb', id: 'thr-race', t: 'Shared state: the classic race', bad: `
-int processed = 0;
-Parallel.ForEach(files, f =>
-{
-    Import(f);
-    processed++;           // ✗ read, add, write
-});
-Console.WriteLine(processed);   // often too low`, badNote: '`processed++` is three steps. Two threads both read 41 and both write 42, so increments vanish, and only under load.', good: `
-int processed = 0;
-Parallel.ForEach(files, f =>
-{
-    Import(f);
-    Interlocked.Increment(ref processed);   // ✓
-});
-Console.WriteLine(processed);   // always right`, goodNote: 'One number: `Interlocked`. Several values that change together: `lock`. Better still, give each thread its own data and combine the results at the end.' },
+    { k: 'gb', id: 'thr-race', t: 'A singleton serves every request at once', bad: `
+// AddSingleton: one object, every request
+readonly Dictionary<string, decimal> _rates = new();
 
-    { k: 'table', id: 'thr-sync', t: 'Which synchronization tool?', cols: ['Tool', 'Use when', 'Works with await', 'Notes'], rows: [
-      ['`Interlocked`', 'one number or reference changes', 'yes (never blocks)', 'fastest: `Increment`, `Add`, `Exchange`, `CompareExchange`'],
-      ['`lock` (a `Lock` object on .NET 9+)', 'several fields change together', 'no: `await` inside won\'t compile', 'keep it short; never call unknown code inside'],
-      ['`SemaphoreSlim`', 'one-at-a-time or at-most-N around async code', 'yes: `await WaitAsync()`', 'always `Release()` in `finally`'],
-      ['`ReaderWriterLockSlim`', 'many readers, rare writers, synchronous code', 'no', 'measure first: often slower than a plain `lock`'],
-      ['Concurrent collections', 'shared dictionaries and queues', 'yes', '`ConcurrentDictionary`, `ConcurrentQueue`, `Channel<T>`'],
-      ['Immutable snapshots', 'readers must never see a half-made update', 'yes', 'build a new copy, then swap the reference in one step']
+public decimal Rate(string ccy)
+{
+    if (!_rates.TryGetValue(ccy, out var r))
+        _rates[ccy] = r = LoadRate(ccy);   // ✗
+    return r;
+}`, badNote: 'Two requests writing at the same moment can corrupt a `Dictionary`: lost entries, strange exceptions, even a thread stuck at 100% CPU. It passes every test and fails under load.', good: `
+// safe from any number of threads
+readonly ConcurrentDictionary<string, decimal>
+    _rates = new();
+
+public decimal Rate(string ccy) =>
+    _rates.GetOrAdd(ccy, LoadRate);   // ✓`, goodNote: 'Under a race `GetOrAdd` may call `LoadRate` twice for one key, which is fine for a cache. Need expiry or async loading? Use `HybridCache` (**CACHE**).' },
+
+    { k: 'table', id: 'thr-sync', t: 'Which tool protects shared data?', cols: ['Tool', 'Real example', 'Works with await', 'Remember'], rows: [
+      ['`Interlocked`', 'count requests served; the next sequence number', 'yes: it never blocks', 'one variable only: `Increment`, `Add`, `Exchange`'],
+      ['`ConcurrentDictionary`', 'a cache or lookup table in a singleton', 'yes', '`GetOrAdd` may run its factory twice for one key'],
+      ['`lock` on a `Lock` (.NET 9+)', 'update a total and a count together', 'no: `await` inside won\'t compile', 'keep it short; never call slow code inside'],
+      ['`SemaphoreSlim`', 'one token refresh at a time; at most 4 calls to a slow partner', 'yes: `await WaitAsync(ct)`', '`Release()` in `finally`'],
+      ['`Channel<T>`', 'endpoints hand jobs to a background worker', 'yes', 'make it bounded, so a flood waits instead of eating memory'],
+      ['a new immutable copy', 'a price list reloaded every 5 minutes', 'yes', 'build the copy fully, then swap the reference: readers see old or new, never half']
     ] },
 
-    { k: 'gb', id: 'thr-local', t: 'Per-thread versus per-flow data', bad: `
-[ThreadStatic] static string? Tenant;   // ✗
-Tenant = "acme";
-await SaveAsync();   // may resume on another thread
-Log(Tenant);         // null, or another request's`, badNote: 'After an `await`, the code can continue on a different thread, so per-thread data is gone or belongs to someone else.', good: `
-// ✓ AsyncLocal flows with the call, not the thread
-static readonly AsyncLocal<string?> Tenant = new();
-Tenant.Value = "acme";
-await SaveAsync();
-Log(Tenant.Value);   // "acme" on any thread`, goodNote: 'Passing values explicitly, or a scoped DI service, is clearer still. Keep `AsyncLocal` for ambient context such as trace ids.' },
+    { k: 'gb', id: 'thr-local', t: 'Per-request data: never in a static', bad: `
+public static class Current
+{
+    public static string? TenantId;   // ✗ shared
+}
 
-    { k: 'sub', t: 'Diagnose' },
+// middleware, for every request
+Current.TenantId = ctx.User.FindFirst("tid")?.Value;`, badNote: 'A `static` is one value for the whole process. Request B overwrites the tenant while request A is still running, so A reads B\'s data. `[ThreadStatic]` fails too: after an `await` the code can continue on another thread (see the walkthrough above).', good: `
+public sealed class TenantContext
+{
+    public string? Id { get; set; }   // ✓ per request
+}
+builder.Services.AddScoped<TenantContext>();
 
-    { k: 'snip', id: 'thr-starve', t: 'Spot thread-pool starvation', lang: 'bash', code: `
-dotnet tool install -g dotnet-counters
-dotnet tool install -g dotnet-stack
-
-dotnet-counters monitor -n Shop.Api   # System.Runtime counters by default
-# starvation on .NET 9+ looks like this:
-#   dotnet.thread_pool.thread.count   jumps to 2-3x the cores, then grows 1-2 per second
-#   dotnet.thread_pool.queue.length   above 0 and growing   → work is waiting for a thread
-#   CPU use (top, Task Manager)       well below 100%       → threads are blocked, not busy
-# .NET 8 and older name them "ThreadPool Thread Count" and "ThreadPool Queue Length"
-
-dotnet-stack report -n Shop.Api       # every thread's stack: look for .Result, .Wait(), Sleep`,
-      note: 'The fix is replacing the blocking calls with `await`. Since .NET 6 the pool grows faster when threads block on tasks, but it still lags behind real load. `ThreadPool.SetMinThreads(200, 200)` is a stopgap that hides the problem rather than solving it.' },
-
-    { k: 'snip', id: 'thr-inspect', t: 'Look inside your own process', code: `
-Console.WriteLine($"PID {Environment.ProcessId} on {Environment.ProcessorCount} cores");
-Console.WriteLine($"thread {Environment.CurrentManagedThreadId}, " +
-                  $"pool thread: {Thread.CurrentThread.IsThreadPoolThread}");
-
-ThreadPool.GetMinThreads(out int minWorkers, out _);      // threads available before ramp-up
-Console.WriteLine($"pool: min {minWorkers}, now {ThreadPool.ThreadCount}, " +
-                  $"queued {ThreadPool.PendingWorkItemCount}");
-
-using var me = Process.GetCurrentProcess();
-Console.WriteLine($"memory {me.WorkingSet64 / 1_048_576} MB, OS threads {me.Threads.Count}");` },
+app.Use(async (ctx, next) => // after auth
+{
+    var tenant = ctx.RequestServices
+        .GetRequiredService<TenantContext>();
+    tenant.Id = ctx.User.FindFirst("tid")?.Value;
+    await next();
+});`, goodNote: 'A scoped service lives exactly as long as one request, whichever threads run it. Inject `TenantContext` wherever you need it. Outside DI, `AsyncLocal<T>` flows with the request the same way.' },
 
     { k: 'sub', t: 'Recipes' },
 
-    { k: 'snip', id: 'thr-thread', t: 'When you really need a dedicated thread', code: `
-// a blocking loop that never awaits (a legacy SDK, a device poller): give it its own thread
-var poller = new Thread(() => PollDevice(stop.Token))
+    { k: 'snip', id: 'thr-batch', t: 'A batch job on every core', code: `
+// a nightly job: a thumbnail for every product image, using every core
+string[] files = Directory.GetFiles("images", "*.jpg");
+int done = 0, failed = 0;
+
+Parallel.ForEach(files, new ParallelOptions
 {
-    Name = "device-poller",          // shows up in dumps and in the debugger
-    IsBackground = true,             // won't keep the process alive at shutdown
-};
-poller.Start();
-
-// the same through the Task API: LongRunning asks for a dedicated thread
-Task polling = Task.Factory.StartNew(() => PollDevice(stop.Token), stop.Token,
-    TaskCreationOptions.LongRunning, TaskScheduler.Default);
-// synchronous code only: an async lambda would give the thread back at its first await`,
-      note: '`new Thread` creates a foreground thread by default, which keeps the process alive until it finishes. Thread-pool threads are always background threads.' },
-
-    { k: 'snip', id: 'thr-proc', t: 'Run another program safely', code: `
-var psi = new ProcessStartInfo("git")
+    MaxDegreeOfParallelism = Environment.ProcessorCount,   // one image per core at a time
+    CancellationToken = ct,                                // Ctrl+C: no new images start
+}, file =>
 {
-    ArgumentList = { "log", "-1", "--format=%H" },   // each argument is quoted for you
-    RedirectStandardOutput = true,
-    RedirectStandardError = true,
-    WorkingDirectory = repoPath,
-};
-using var proc = Process.Start(psi)!;
+    try
+    {
+        Thumbnails.Create(file, "thumbs");                 // CPU work, synchronous
+        int n = Interlocked.Increment(ref done);           // ✓ done++ would lose counts
+        if (n % 500 == 0) Console.WriteLine($"{n} / {files.Length}");
+    }
+    catch (Exception ex)                                   // one bad image mustn't stop the rest
+    {
+        Interlocked.Increment(ref failed);
+        Console.Error.WriteLine($"{file}: {ex.Message}");
+    }
+});
+Console.WriteLine($"{done} done, {failed} failed");`,
+      note: 'For I/O per item (uploads, API calls), use `Parallel.ForEachAsync` instead (**ASY**): it holds no thread while each call waits.',
+      call: { kind: 'trap', text: 'Keep it out of request code: one request would take every core while the others wait.' } },
 
-// start reading both streams now: a full output pipe would block the child forever
-Task<string> stdout = proc.StandardOutput.ReadToEndAsync(ct);
-Task<string> stderr = proc.StandardError.ReadToEndAsync(ct);
-
-using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
-timeout.CancelAfter(TimeSpan.FromSeconds(30));
-try
+    { k: 'snip', id: 'thr-thread', t: 'A blocking library gets a thread of its own', code: `
+// Kafka's Consume() blocks until a message arrives, so the loop gets its own thread
+public sealed class OrderEventsConsumer(IConsumer<string, string> consumer) : BackgroundService
 {
-    await proc.WaitForExitAsync(timeout.Token);
+    protected override Task ExecuteAsync(CancellationToken stop) =>
+        Task.Factory.StartNew(() => Loop(stop), stop,
+            TaskCreationOptions.LongRunning, TaskScheduler.Default);   // ✓ a dedicated thread
+
+    private void Loop(CancellationToken stop)
+    {
+        consumer.Subscribe("orders");
+        try
+        {
+            while (true)
+            {
+                var result = consumer.Consume(stop);   // blocks; throws once stop is cancelled
+                Handle(result.Message.Value);          // your synchronous handler
+                consumer.Commit(result);               // after it succeeds (MSG)
+            }
+        }
+        catch (OperationCanceledException) { }         // the app is shutting down
+        finally { consumer.Close(); }                  // leave the consumer group cleanly
+    }
+}`,
+      note: 'Since .NET 10 the host runs `ExecuteAsync` on the thread pool, so a blocking loop there would hold a pool thread for the life of the app. Code that awaits, such as `await reader.ReadAsync(ct)`, needs no thread of its own: do this only when a library blocks.',
+      call: { kind: 'tip', text: 'With `new Thread(…)` instead, set `Name` (it shows in dumps) and `IsBackground = true`, or the thread keeps the process alive at shutdown.' } },
+
+    { k: 'snip', id: 'thr-proc', t: 'Run another program: one helper for every tool', code: `
+// git, ffmpeg, pg_dump, a Python script: each runs as its own process
+static async Task<string> RunAsync(string exe, string[] args,
+    TimeSpan timeout, CancellationToken ct)
+{
+    var psi = new ProcessStartInfo(exe)
+    {
+        RedirectStandardOutput = true,
+        RedirectStandardError = true,
+    };
+    foreach (var arg in args) psi.ArgumentList.Add(arg);    // each one quoted for you
+    using var proc = Process.Start(psi)!;
+
+    // read both streams now: a child whose output pipe is full waits forever
+    Task<string> stdout = proc.StandardOutput.ReadToEndAsync(ct);
+    Task<string> stderr = proc.StandardError.ReadToEndAsync(ct);
+
+    using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
+    limit.CancelAfter(timeout);
+    try
+    {
+        await proc.WaitForExitAsync(limit.Token);
+    }
+    catch (OperationCanceledException)
+    {
+        proc.Kill(entireProcessTree: true);                 // cancelling the wait doesn't stop it
+        if (ct.IsCancellationRequested) throw;              // the caller gave up
+        throw new TimeoutException($"{exe} ran longer than {timeout}");
+    }
+    if (proc.ExitCode != 0)
+        throw new InvalidOperationException($"{exe} exited with {proc.ExitCode}: {await stderr}");
+    return (await stdout).Trim();
 }
-catch (OperationCanceledException)
-{
-    proc.Kill(entireProcessTree: true);              // cancelling the wait doesn't stop the process
-    throw;
-}
-if (proc.ExitCode != 0)
-    throw new InvalidOperationException($"git exited with {proc.ExitCode}: {await stderr}");
-string commit = (await stdout).Trim();`,
-      note: 'Use `ArgumentList` rather than one `Arguments` string: file names with spaces and user input can\'t smuggle in extra arguments.' },
+
+string head = await RunAsync("git", ["rev-parse", "HEAD"], TimeSpan.FromSeconds(10), ct);
+await RunAsync("ffmpeg", ["-y", "-ss", "1", "-i", video, "-frames:v", "1", thumb],
+    TimeSpan.FromMinutes(2), ct);                           // a thumbnail from second 1`,
+      note: 'Use `ArgumentList`, never one `Arguments` string built from input: a file name with spaces stays one argument, and user input can\'t smuggle in extra ones. On a busy server, cap how many run at once with a `SemaphoreSlim`: each one is a whole program.' },
 
     { k: 'snip', id: 'thr-nets', t: 'Process-level safety nets', code: `
 AppDomain.CurrentDomain.UnhandledException += (_, e) =>     // last chance to log; the process ends
@@ -1959,6 +2072,36 @@ TaskScheduler.UnobservedTaskException += (_, e) =>          // a faulted task th
 
 app.Lifetime.ApplicationStopping.Register(() =>             // SIGTERM or Ctrl+C: stop taking work
     logger.LogInformation("Shutting down, finishing in-flight work"));` },
+
+    { k: 'sub', t: 'When it gets slow' },
+
+    { k: 'snip', id: 'thr-starve', t: 'Slow under load, but the CPU is low? Check for starvation', lang: 'bash', code: `
+# the symptom: requests get slower and slower under load, while CPU use stays low
+dotnet tool install -g dotnet-counters
+dotnet tool install -g dotnet-stack
+
+dotnet-counters monitor -n Shop.Api   # System.Runtime counters by default
+# starvation on .NET 9+ looks like this:
+#   dotnet.thread_pool.thread.count   jumps to 2-3x the cores, then grows 1-2 per second
+#   dotnet.thread_pool.queue.length   above 0 and growing   → work is waiting for a thread
+#   CPU use (top, Task Manager)       well below 100%       → threads are blocked, not busy
+# .NET 8 and older name them "ThreadPool Thread Count" and "ThreadPool Queue Length"
+
+dotnet-stack report -n Shop.Api       # every thread's stack: look for .Result, .Wait(), Sleep`,
+      note: 'The fix is replacing the blocking calls with `await`. Since .NET 6 the pool grows faster when threads block on tasks, but it still lags behind real load. `ThreadPool.SetMinThreads(200, 200)` is a stopgap that hides the problem rather than solving it.' },
+
+    { k: 'snip', id: 'thr-inspect', t: 'A debug endpoint for the thread pool', code: `
+// curl it when production feels slow; take a few readings, seconds apart
+app.MapGet("/debug/threads", () => new
+{
+    Environment.ProcessId,
+    Cores = Environment.ProcessorCount,
+    PoolThreads = ThreadPool.ThreadCount,              // usually near the core count
+    QueuedWork = ThreadPool.PendingWorkItemCount,      // stays above 0: work waits for a thread
+    CompletedWork = ThreadPool.CompletedWorkItemCount,
+    MemoryMb = Environment.WorkingSet / 1_048_576,
+}).RequireAuthorization("admin");                      // internal numbers: admins only`,
+      note: 'The same numbers `dotnet-counters` shows, one `curl` away, with no tools to install on the server.' },
 
     { k: 'call', kind: 'tip', text: 'Going deeper (race conditions, deadlock cycles, the memory model)? The **Multithreading in .NET** manual in this library covers them with interactive diagrams.' }
   ]
@@ -4535,7 +4678,7 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
   ]
 });
 /*@@FILE sheet/80-widgets.js@@*/
-/* ===== Widgets of the .NET sheet: the DI lifetime simulator and the configuration layering simulator ===== */
+/* ===== Widgets of the .NET sheet: the DI lifetime simulator, the configuration layering simulator and the step-through diagram ===== */
 (function () {
   var $, $$, esc, segHTML, bindSeg;
   function use(kit) { $ = kit.$; $$ = kit.$$; esc = kit.esc; segHTML = kit.seg; bindSeg = kit.bindSeg; }
@@ -4624,9 +4767,53 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
     render();
   }
 
+  /* Step-through sequence diagram (same widget as the Auth Workflows sheet).
+     Card fields: actors, steps (kit seq steps; arrows and self-steps may carry x, a plain explanation), minw, dw.
+     Past arrows keep their colour, the current one is highlighted, later ones are faded. */
+  function wrapSeg(html) { return html.replace('class="seg"', 'class="seg ncs-wrap"'); }
+  function walkWidget(el, block, kit) {
+    var steps = block.steps || [], numbered = [];
+    steps.forEach(function (st, i) { if (st.div == null && st.gap == null && st.note == null) numbered.push(i); });
+    var N = numbered.length, cur = 0;
+    var labels = numbered.map(function (_, i) { return String(i + 1); });
+    el.innerHTML =
+      '<div class="walk-bar"><div class="wdg-row"><span class="wdg-lbl">Step</span>' + wrapSeg(kit.seg('step', labels, '1', 'Step')) + '</div>' +
+      '<div class="walk-nav"><button type="button" class="walk-btn" data-d="-1">← Back</button>' +
+      '<button type="button" class="walk-btn" data-d="1">Next →</button></div></div>' +
+      '<div class="walk-x" aria-live="polite"></div>' +
+      '<div class="dg-scroll walk-dg"></div>';
+    var xEl = kit.$('.walk-x', el), dgEl = kit.$('.walk-dg', el);
+    function spec() {
+      var active = numbered[cur];
+      return { type: 'seq', w: block.dw || 680, minw: block.minw || 520, actors: block.actors, alt: block.t,
+        steps: steps.map(function (st, i) {
+          if (st.div != null || st.gap != null || st.note != null) return st;
+          var c = Object.assign({}, st); delete c.x;
+          if (i === active) c.k = 'a'; else if (i > active) c.k = 'm';
+          return c;
+        }) };
+    }
+    function render() {
+      var st = steps[numbered[cur]];
+      xEl.innerHTML = '<span class="walk-n">' + (cur + 1) + '</span><p>' + kit.inl(st.x || st.l || '') + '</p>';
+      dgEl.innerHTML = window.DG.render(spec());
+      kit.$$('.seg[data-k="step"] button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(cur + 1))); });
+      kit.$$('.walk-btn', el).forEach(function (b) { b.disabled = +b.getAttribute('data-d') < 0 ? cur === 0 : cur === N - 1; });
+    }
+    kit.bindSeg(el, function (key, v) { cur = (+v || 1) - 1; render(); });
+    kit.$$('.walk-btn', el).forEach(function (b) {
+      b.addEventListener('click', function () { cur = Math.max(0, Math.min(N - 1, cur + (+b.getAttribute('data-d')))); render(); });
+    });
+    render();
+  }
+  walkWidget.text = function (b) {
+    return (b.steps || []).map(function (st) { return [st.l, st.x, st.div].filter(Boolean).join(' '); }).join(' ');
+  };
+
   window.NCS_WIDGETS = {
     di: function (el, block, kit) { use(kit); diWidget(el); },
-    cfg: function (el, block, kit) { use(kit); cfgWidget(el); }
+    cfg: function (el, block, kit) { use(kit); cfgWidget(el); },
+    walk: walkWidget
   };
 })();
 </script>
