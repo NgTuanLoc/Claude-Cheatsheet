@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.1">
+<meta name="generator" content="cheatsheet-kit 1.2">
 <title>.NET Cheatsheet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -546,6 +546,9 @@ body.searching .short,body.searching .jump{display:none}
 .walk-x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--violet-soft);border-radius:10px;padding:12px 14px;min-height:4.4em}
 .walk-x p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .walk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font:700 13px/1 var(--f-sans)}
+.walk-n.walk-all{width:auto;padding:0 8px;border-radius:13px;font-size:12px}
+.walk-t{min-width:0}
+.walk-t .walk-to{margin-top:9px;max-width:100%;text-align:left}
 
 @media (max-width:760px){
   .di-grid{grid-template-columns:minmax(0,1fr)}
@@ -972,19 +975,19 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: '.NET Cheatsheet',
   lang: 'cs',
-  lede: 'Copy-paste C#, ASP.NET Core and data-access patterns for **.NET 10 LTS**. Start with `shop.cs` below: one file that touches every group, with each line linked to the section that explains it. Then pick a section or a task from the map, or search for an API, a concept or an error.',
+  lede: 'Copy-paste C#, ASP.NET Core and data-access patterns for **.NET 10 LTS**. Start just below with one request\'s trip through the pipeline, from start to end, then `shop.cs`: one file that touches every group, with each line linked to the section that explains it. Or pick a section or a task from the map, or search for an API, a concept or an error.',
   now: { label: 'Release status, November 2026', items: [
     { tone: 'g', t: '.NET 10 LTS, C# 14', d: 'What this sheet targets. Supported until November 14, 2028.' },
     { tone: 'a', t: '.NET 11, C# 15', d: 'Released November 10, 2026. STS, supported until November 14, 2028.' },
     { tone: 'b', t: '.NET 8 and .NET 9', d: 'Out of support since November 10, 2026. Move to .NET 10.' }
   ] },
-  map: 'Six groups, in the order you would build a service.',
+  map: 'The big picture first, then six groups in the order you would build a service.',
   badges: [
     { match: 'C# 15|\\.NET 11', tone: 'next', eg: 'C# 15', d: 'newest release, needs .NET 11' },
     { match: 'C# 14|\\.NET 10|EF 10', tone: 'new', eg: 'C# 14', d: 'the current LTS, .NET 10' },
     { eg: 'C# 12', d: 'older, on every supported version' }
   ],
-  tryIt: 'Some diagrams flip between two states, one steps through a request on the thread pool, and the DI, configuration, collection and pipeline widgets react to your choices.',
+  tryIt: 'Some diagrams flip between two states, two step through one request (through the whole pipeline, and on the thread pool), and the DI, configuration, collection and middleware widgets react to your choices.',
   search: {
     placeholder: 'Search APIs, errors, versions — “ExecuteUpdate”, “captive”, “C# 14”',
     hint: 'an API, a concept or an error: “WhenEach”, “captive”, “2100”.',
@@ -1033,7 +1036,7 @@ window.NCS_META = {
       ['api', 'services.AddAuthorization();'],
       ['host', 'services.AddHealthChecks();'],
       ['', ''],
-      ['', 'var app = builder.Build();'],
+      ['pipe', 'var app = builder.Build();'],
       ['thr', 'AppDomain.CurrentDomain.UnhandledException += (_, e) =>'],
       ['thr', '    app.Logger.LogCritical(e.ExceptionObject as Exception, "Crashing");'],
       ['mw', 'app.UseExceptionHandler();   // first: every error becomes ProblemDetails'],
@@ -1052,7 +1055,7 @@ window.NCS_META = {
       ['asy', '    var dto = await svc.PlaceAsync(req, ct);'],
       ['api', '    return Results.Created($"/api/orders/{dto.Id}", dto);'],
       ['', '});'],
-      ['', 'app.Run();'],
+      ['pipe', 'app.Run();'],
       ['', ''],
       ['typ', 'public record NewOrder([Required] string Customer, Line[] Lines);'],
       ['typ', 'public record Line(string Sku, int Qty, decimal Price);'],
@@ -1119,8 +1122,9 @@ window.NCS_LANGS = {
   docker: { kw: 'FROM AS WORKDIR COPY RUN USER EXPOSE ENTRYPOINT ARG ENV CMD' }
 };
 
-/* The six groups, in reading order. Each answers one question; `secs` sets the order of its sections. */
+/* The groups, in reading order: the big picture, then six groups in the order you would build a service. Each answers one question; `secs` sets the order of its sections. */
 window.NCS_GROUPS = [
+  { id: 'big', name: 'The big picture', q: 'What happens to one request, from start to end?', secs: ['pipe'], top: true },
   { id: 'lang', name: 'C# and core types', q: 'How do I write it in modern C#?', secs: ['cs', 'typ', 'pat', 'gen', 'col', 'bcl'] },
   { id: 'perf', name: 'Concurrency and performance', q: 'How does my code run, and how do I keep it fast?', secs: ['thr', 'asy', 'mem', 'aot'] },
   { id: 'app', name: 'App foundations', q: 'How is an application wired together?', secs: ['di', 'cfg', 'log', 'host'] },
@@ -1132,6 +1136,9 @@ window.NCS_GROUPS = [
 /* "I want to…" rows: [task, hint, [card ids]]. The first card is where the task link lands,
    and its section decides which group the task is listed under. */
 window.NCS_TASKS = [
+  // The big picture
+  ['Follow one request from start to end', 'Kestrel, middleware, endpoint, database and back', ['pipe-walk']],
+  ['Find which step sent a 401, 400 or 500', 'status codes by pipeline step', ['pipe-status', 'mw-pipe']],
   // C# and core types
   ['See what is new in C# 13, 14 and 15', '`field`, extension members, unions', ['cs-14', 'cs-15', 'cs-13']],
   ['Model data so invalid values cannot exist', 'records, typed IDs, value objects', ['typ-kinds', 'typ-ids', 'typ-vo', 'cs-records']],
@@ -1297,6 +1304,56 @@ window.NCS_CFG = {
       why: 'Added after CreateBuilder, so it sits above every default source.' }
   ]
 };
+/*@@FILE sheet/19-data-big.js@@*/
+/* ===== [19-data-big.js] The big picture: PIPE ===== */
+window.NCS = window.NCS || [];
+
+window.NCS.push({
+  id: 'pipe', code: 'PIPE', name: 'The request pipeline, start to end',
+  blurb: 'A request travels through your app like a car through a row of checkpoints: **Kestrel**, the web server inside your app, lets it in, each **middleware** checks it and waves it on, and the **endpoint** runs your code. The response drives back through the same checkpoints in reverse, and any checkpoint can send the request back early, which is where a 401 or a 400 comes from.',
+  short: [
+    'Middleware run in the order you add them, and the response passes back through them in reverse.',
+    'Any step can answer early: authorization with 401, validation with 400, the exception handler with 500.',
+    'Each request gets its own DI scope: `OrderService` and `AppDb` live for one request and are cleaned up at the end.'
+  ],
+  blocks: [
+    { k: 'widget', id: 'pipe-walk', w: 'walk', t: 'One request through the pipeline, start to end', dw: 800, minw: 640,
+      kw: 'request pipeline lifecycle Kestrel HttpContext middleware next routing authentication authorization endpoint binding validation response',
+      intro: 'One `POST /api/orders`, like the one `shop.cs` maps: in through Kestrel and the middleware to your code and the database, then back out the same way. Press **Next** to go one step at a time.',
+      actors: [{ l: 'Client', k: 's' }, 'Kestrel', { l: 'Exception handler', k: 'a' }, { l: 'Routing', k: 'a' }, { l: 'Auth', k: 'a' },
+        'Endpoint', { l: 'Order service', k: 'g' }, { l: 'SQL Server', s: 'db' }],
+      steps: [
+        { div: 'once, at startup' },
+        { self: 1, l: 'app.Run()', k: 's', to: 'prog', x: '**Start, once.** `Program.cs` registers the services, adds the middleware in order and maps the endpoints. `app.Run()` then starts **Kestrel**, the web server inside your app, and it waits for requests.' },
+        { div: 'every request' },
+        { f: 0, t: 1, l: 'POST /api/orders', to: 'di-sim', x: 'A client sends a new order as JSON, with a bearer token. Kestrel reads it and builds an `HttpContext`: the request, an empty response and a **DI scope** that lasts as long as this request.' },
+        { f: 1, t: 2, l: 'HttpContext', to: 'mw-errors', x: 'The request enters the middleware. **UseExceptionHandler** comes first and wraps everything after it: if a later step throws, the client gets a 500 `ProblemDetails` instead of a stack trace.' },
+        { f: 2, t: 3, l: 'next()', to: 'mw-pipe', x: 'Each middleware does its job, then calls `next()` to pass the request on. **Routing** matches `POST /api/orders` to your `MapPost` handler, so the steps after it know which endpoint will run and what it requires.' },
+        { f: 3, t: 4, l: 'next()', to: 'api-auth', x: '**Authentication** reads the token and sets `HttpContext.User`. **Authorization** checks the endpoint\'s policy: with no valid token it answers 401 right here, and nothing after it runs.' },
+        { f: 4, t: 5, l: 'next()', to: 'api-bind', x: 'The **endpoint** fills your handler\'s parameters: the JSON body becomes `NewOrder`, `OrderService` comes from DI and `ct` from the request. Validation checks `[Required]`; a bad body gets 400 here.' },
+        { f: 5, t: 6, l: 'PlaceAsync(…)', to: 'di-life', x: 'Your handler runs and calls the service. `OrderService` is **scoped**: one instance for this request, with its own `AppDb`.' },
+        { f: 6, t: 7, l: 'SaveChangesAsync', to: 'msg-outbox-write', x: 'EF Core saves the order and its outbox message in one commit. While SQL Server works, `await` gives the thread back to the pool.' },
+        { f: 7, t: 6, l: 'committed', d: true, to: 'log-template', x: 'SQL Server confirms the commit. The service logs `Order {OrderId} placed` and returns an `OrderDto`.' },
+        { f: 6, t: 5, l: 'OrderDto', d: true, to: 'api-group', x: '`Results.Created` turns the DTO into **201 Created** with a `Location` header, and `System.Text.Json` writes it as the body.' },
+        { f: 5, t: 1, l: 'back through each middleware', d: true, k: 'g', to: 'mw-custom', x: 'The response travels back through the same middleware in **reverse order**. Code after `await next()` runs now, for example to log the status code and how long the request took.' },
+        { f: 1, t: 0, l: '201 Created', d: true, k: 'g', to: 'ef-reg', x: '**End.** Kestrel sends the response, and the request\'s DI scope is disposed: `OrderService` goes away and `AppDb` returns to its pool for the next request.' }
+      ] },
+
+    { k: 'table', id: 'pipe-status', t: 'Which step sent this status code?', first: 'mono',
+      kw: 'status code 400 401 403 404 405 413 415 429 500 debug',
+      cols: ['Status', 'Sent by', 'Usual cause', 'Read'], rows: [
+      ['400 Bad Request', 'the endpoint, while binding or validating', 'Malformed JSON, or a field that fails `[Required]` or `[Range]`. Validation errors come back as `ProblemDetails`, one entry per field.', 'API'],
+      ['401 Unauthorized', 'authorization', 'No signed-in user: the token is missing, expired or for another audience, or `UseAuthentication()` comes after `UseAuthorization()`.', 'API, MW'],
+      ['403 Forbidden', 'authorization', 'Signed in, but the policy fails: a role, scope or claim is missing.', 'API'],
+      ['404 Not Found', 'routing, or your handler', 'No endpoint matches the path (check the `MapGroup` prefix), or your code returned `NotFound()`.', 'API'],
+      ['405 Method Not Allowed', 'routing', 'The path exists, but for another method: a `GET` sent to a `MapPost` route.', 'API'],
+      ['413 Payload Too Large', 'Kestrel', 'The body is over `MaxRequestBodySize`, 30,000,000 bytes by default. Stream big uploads instead.', 'CTR'],
+      ['415 Unsupported Media Type', 'the endpoint, while binding', 'A JSON body sent without `Content-Type: application/json`.', 'API'],
+      ['429 Too Many Requests', 'the rate limiter', 'The client went over its limit. The default status is 503, so set `RejectionStatusCode` to 429.', 'API'],
+      ['500 Internal Server Error', 'the exception handler', 'Something threw. The client gets `ProblemDetails`; the exception and its stack trace go to your logs.', 'MW, LOG']
+    ] }
+  ]
+});
 /*@@FILE sheet/20-data-lang.js@@*/
 /* ===== [20-data-lang.js] C# and core types: CS, TYP, PAT, GEN, COL, BCL ===== */
 window.NCS = window.NCS || [];
@@ -4768,16 +4825,33 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
   }
 
   /* Step-through sequence diagram (same widget as the Auth Workflows sheet).
-     Card fields: actors, steps (kit seq steps; arrows and self-steps may carry x, a plain explanation), minw, dw.
+     Card fields: actors, steps (kit seq steps; arrows and self-steps may carry x, a plain explanation,
+     and to, the id of the card or section that explains the step, or 'prog'), minw, dw, and intro:
+     with intro the widget opens on an "All" view that shows every arrow at full strength.
      Past arrows keep their colour, the current one is highlighted, later ones are faded. */
   function wrapSeg(html) { return html.replace('class="seg"', 'class="seg ncs-wrap"'); }
+  var JUMPS = null;
+  function jumpChip(kit, id) {
+    if (!JUMPS) {
+      JUMPS = {};
+      (window.NCS || []).forEach(function (s) {
+        JUMPS[s.id] = { to: 's-' + s.id, t: s.name, c: s.code };
+        (s.blocks || []).forEach(function (b) { if (b.id) JUMPS[b.id] = { to: 'c-' + b.id, t: b.t, c: s.code }; });
+      });
+      var P = (window.NCS_META || {}).prog;
+      if (P) JUMPS.prog = { to: 'prog', t: P.nav || P.title, c: P.code || 'FILE' };
+    }
+    var j = id && JUMPS[id];
+    return j ? '<button class="jchip walk-to" type="button" data-to="' + j.to + '">' + kit.inl(j.t) + '<span class="n">' + kit.esc(j.c) + '</span></button>' : '';
+  }
   function walkWidget(el, block, kit) {
     var steps = block.steps || [], numbered = [];
     steps.forEach(function (st, i) { if (st.div == null && st.gap == null && st.note == null) numbered.push(i); });
-    var N = numbered.length, cur = 0;
+    var N = numbered.length, first = block.intro ? -1 : 0, cur = first;
     var labels = numbered.map(function (_, i) { return String(i + 1); });
+    if (block.intro) labels.unshift('All');
     el.innerHTML =
-      '<div class="walk-bar"><div class="wdg-row"><span class="wdg-lbl">Step</span>' + wrapSeg(kit.seg('step', labels, '1', 'Step')) + '</div>' +
+      '<div class="walk-bar"><div class="wdg-row"><span class="wdg-lbl">Step</span>' + wrapSeg(kit.seg('step', labels, labels[0], 'Step')) + '</div>' +
       '<div class="walk-nav"><button type="button" class="walk-btn" data-d="-1">← Back</button>' +
       '<button type="button" class="walk-btn" data-d="1">Next →</button></div></div>' +
       '<div class="walk-x" aria-live="polite"></div>' +
@@ -4788,26 +4862,31 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
       return { type: 'seq', w: block.dw || 680, minw: block.minw || 520, actors: block.actors, alt: block.t,
         steps: steps.map(function (st, i) {
           if (st.div != null || st.gap != null || st.note != null) return st;
-          var c = Object.assign({}, st); delete c.x;
+          var c = Object.assign({}, st); delete c.x; delete c.to;
+          if (cur < 0) return c;
           if (i === active) c.k = 'a'; else if (i > active) c.k = 'm';
           return c;
         }) };
     }
     function render() {
-      var st = steps[numbered[cur]];
-      xEl.innerHTML = '<span class="walk-n">' + (cur + 1) + '</span><p>' + kit.inl(st.x || st.l || '') + '</p>';
+      if (cur < 0) xEl.innerHTML = '<span class="walk-n walk-all">All</span><p>' + kit.inl(block.intro) + '</p>';
+      else {
+        var st = steps[numbered[cur]], text = '<p>' + kit.inl(st.x || st.l || '') + '</p>', chip = jumpChip(kit, st.to);
+        xEl.innerHTML = '<span class="walk-n">' + (cur + 1) + '</span>' + (chip ? '<div class="walk-t">' + text + chip + '</div>' : text);
+      }
       dgEl.innerHTML = window.DG.render(spec());
-      kit.$$('.seg[data-k="step"] button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(cur + 1))); });
-      kit.$$('.walk-btn', el).forEach(function (b) { b.disabled = +b.getAttribute('data-d') < 0 ? cur === 0 : cur === N - 1; });
+      var v = cur < 0 ? 'All' : String(cur + 1);
+      kit.$$('.seg[data-k="step"] button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
+      kit.$$('.walk-btn', el).forEach(function (b) { b.disabled = +b.getAttribute('data-d') < 0 ? cur === first : cur === N - 1; });
     }
-    kit.bindSeg(el, function (key, v) { cur = (+v || 1) - 1; render(); });
+    kit.bindSeg(el, function (key, v) { cur = v === 'All' ? -1 : (+v || 1) - 1; render(); });
     kit.$$('.walk-btn', el).forEach(function (b) {
-      b.addEventListener('click', function () { cur = Math.max(0, Math.min(N - 1, cur + (+b.getAttribute('data-d')))); render(); });
+      b.addEventListener('click', function () { cur = Math.max(first, Math.min(N - 1, cur + (+b.getAttribute('data-d')))); render(); });
     });
     render();
   }
   walkWidget.text = function (b) {
-    return (b.steps || []).map(function (st) { return [st.l, st.x, st.div].filter(Boolean).join(' '); }).join(' ');
+    return [b.intro].concat((b.steps || []).map(function (st) { return [st.l, st.x, st.div].filter(Boolean).join(' '); })).filter(Boolean).join(' ');
   };
 
   window.NCS_WIDGETS = {
@@ -4993,8 +5072,11 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
       '<p class="prog-cap">' + inl(PROG.cap || 'Each tagged line jumps to the section that explains it.') + '</p>' +
       '<div class="prog-body"><div class="pmap" id="pmap"></div><ul class="prog-secs" id="prog-secs" aria-label="Sections this file touches"></ul></div></article>';
   }
-  var sh = '', nav = '';
+  /* a group with top: true (they come first in NCS_GROUPS) sits right under the hero, above the annotated
+     file, and its sidebar entry comes first: use it for one short big-picture section */
+  var sh = '', nav = '', topSh = '', topNav = '';
   GROUPS.forEach(function (g) {
+    var sh0 = sh.length, nav0 = nav.length;
     g.cards = g.sections.reduce(function (n, s) { return n + s.cards; }, 0);
     sh += '<div class="gband" id="g-' + g.id + '" data-g="' + g.id + '"><p class="gk">' + many(g.sections.length, 'section') + ' · ' + many(g.cards, 'card') + '</p>' +
       '<h2>' + esc(g.name) + '</h2><p class="gq">' + esc(g.q) + '</p><div class="gchips">' + g.sections.map(function (s) {
@@ -5008,9 +5090,14 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
       nav += '<li><button class="nav-i" type="button" data-to="s-' + s.id + '"><span class="c">' + s.code + '</span><span class="n">' + esc(s.name) + '</span><span class="ct">' + s.cards + '</span></button></li>';
     });
     nav += '</ul></div>';
+    if (g.top) { topSh += sh.slice(sh0); topNav += nav.slice(nav0); sh = sh.slice(0, sh0); nav = nav.slice(0, nav0); }
   });
   $('#secs').innerHTML = sh;
   $('#nav').innerHTML = nav;
+  if (topSh) {
+    $('#hero').insertAdjacentHTML('afterend', '<div id="secs-top">' + topSh + '</div>');
+    $('#nav-top').insertAdjacentHTML('beforebegin', '<div id="nav-lead">' + topNav + '</div>');
+  }
   if (PROG_TOP) {
     $('#map').insertAdjacentHTML('beforebegin', progHTML());
     $('#nav-top').insertAdjacentHTML('afterbegin', progRow.replace('class="nav-i"', 'class="nav-i nav-top"'));

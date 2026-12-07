@@ -172,8 +172,11 @@
       '<p class="prog-cap">' + inl(PROG.cap || 'Each tagged line jumps to the section that explains it.') + '</p>' +
       '<div class="prog-body"><div class="pmap" id="pmap"></div><ul class="prog-secs" id="prog-secs" aria-label="Sections this file touches"></ul></div></article>';
   }
-  var sh = '', nav = '';
+  /* a group with top: true (they come first in NCS_GROUPS) sits right under the hero, above the annotated
+     file, and its sidebar entry comes first: use it for one short big-picture section */
+  var sh = '', nav = '', topSh = '', topNav = '';
   GROUPS.forEach(function (g) {
+    var sh0 = sh.length, nav0 = nav.length;
     g.cards = g.sections.reduce(function (n, s) { return n + s.cards; }, 0);
     sh += '<div class="gband" id="g-' + g.id + '" data-g="' + g.id + '"><p class="gk">' + many(g.sections.length, 'section') + ' · ' + many(g.cards, 'card') + '</p>' +
       '<h2>' + esc(g.name) + '</h2><p class="gq">' + esc(g.q) + '</p><div class="gchips">' + g.sections.map(function (s) {
@@ -187,9 +190,14 @@
       nav += '<li><button class="nav-i" type="button" data-to="s-' + s.id + '"><span class="c">' + s.code + '</span><span class="n">' + esc(s.name) + '</span><span class="ct">' + s.cards + '</span></button></li>';
     });
     nav += '</ul></div>';
+    if (g.top) { topSh += sh.slice(sh0); topNav += nav.slice(nav0); sh = sh.slice(0, sh0); nav = nav.slice(0, nav0); }
   });
   $('#secs').innerHTML = sh;
   $('#nav').innerHTML = nav;
+  if (topSh) {
+    $('#hero').insertAdjacentHTML('afterend', '<div id="secs-top">' + topSh + '</div>');
+    $('#nav-top').insertAdjacentHTML('beforebegin', '<div id="nav-lead">' + topNav + '</div>');
+  }
   if (PROG_TOP) {
     $('#map').insertAdjacentHTML('beforebegin', progHTML());
     $('#nav-top').insertAdjacentHTML('afterbegin', progRow.replace('class="nav-i"', 'class="nav-i nav-top"'));

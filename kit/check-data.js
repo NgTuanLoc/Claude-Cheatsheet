@@ -113,6 +113,10 @@ for (const g of G) {
   }
 }
 for (const id of secIds) if (!grouped[id]) errs.push(`section ${id} is in no group, so it would never render`);
+G.forEach((g, i) => {
+  if (g.top != null && typeof g.top !== 'boolean') errs.push(`group ${g.id}: top is true or left out`);
+  if (g.top && i > 0 && !G[i - 1].top) errs.push(`group ${g.id} has top: true, so it must come before every other group in NCS_GROUPS`);
+});
 
 // ---- tasks and the annotated file
 const tasksPerGroup = {};

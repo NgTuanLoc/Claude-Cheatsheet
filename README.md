@@ -4,7 +4,7 @@ Self-contained HTML cheat sheets. Each file is a single page with its own styles
 
 | File | What it covers |
 | --- | --- |
-| [`dotnet-cheatsheet.html`](dotnet-cheatsheet.html) | Copy-paste C#, ASP.NET Core and data-access patterns for .NET 10 LTS / C# 14. It opens with `shop.cs`, a whole orders API in one annotated file, and has a task finder, interactive DI / configuration / middleware widgets and a step-through of one request on the thread pool. |
+| [`dotnet-cheatsheet.html`](dotnet-cheatsheet.html) | Copy-paste C#, ASP.NET Core and data-access patterns for .NET 10 LTS / C# 14. It opens with one request's trip through the pipeline, from `app.Run()` to the response, as a step-through diagram, then `shop.cs`, a whole orders API in one annotated file. It also has a task finder, interactive DI / configuration / middleware widgets and a step-through of one request on the thread pool. |
 | [`sql-server-cheatsheet.html`](sql-server-cheatsheet.html) | Copy-paste T-SQL for SQL Server 2025 and Azure SQL — queries, joins, window functions, locking and isolation, indexing and tuning. It opens with `shop.sql`, a whole orders database in one annotated script, and has interactive widgets. |
 | [`react-javascript-cheatsheet.html`](react-javascript-cheatsheet.html) | JavaScript, TypeScript and React patterns for React 19.3, TypeScript 7 and ES2026. It opens with `main.tsx`, a whole app in one annotated file, and has event-loop, re-render and effect widgets. |
 | [`angular-cheatsheet.html`](angular-cheatsheet.html) | Signal-first, zoneless, OnPush patterns for Angular 22.3, TypeScript 6, RxJS 7 and NgRx 22. It opens with a whole shop app in one annotated listing, and has change-detection, injector, flattening-operator and template-translator widgets. |

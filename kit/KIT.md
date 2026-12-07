@@ -1,9 +1,10 @@
 # Cheatsheet kit: reference
 
 One cheatsheet = the kit's engine (`kit/src`, never edited per sheet) + one **sheet** folder you write.
-`kit/starter/` is a small complete sheet that uses every feature. Copy it and replace the content.
+`kit/starter/` is a small complete sheet that uses every feature except top groups. Copy it and replace the content.
 
-Kit version 1.1: the annotated file can sit at the top of the page (`prog` without `group`).
+Kit version 1.2: a group can sit at the top of the page (`top: true`), right under the hero.
+Kit 1.1 added the annotated file at the top of the page (`prog` without `group`).
 
 Contents: [Files](#files) · [Commands](#commands) · [Meta](#meta) · [Sections](#sections) · [Cards](#cards) · [Inline markup](#inline-markup) · [Diagrams](#diagrams) · [Widgets](#widgets) · [Languages](#languages) · [Styling rules](#styling-rules) · [Changing the kit](#changing-the-kit)
 
@@ -50,7 +51,7 @@ window.NCS_META = {
           lines: [['', 'var builder = …;'], ['di', 'builder.Services.AddScoped<…>();'],
                   ['dap', 'SELECT Id FROM dbo.Orders', 'sql']] }            // third cell: this line's language
 };
-window.NCS_GROUPS = [{ id: 'daily', name: 'Everyday work', q: 'The one question this group answers?', secs: ['save', 'branch'] }];
+window.NCS_GROUPS = [{ id: 'daily', name: 'Everyday work', q: 'The one question this group answers?', secs: ['save', 'branch'] }];   // top: true (optional)
 window.NCS_TASKS  = [['Task in the reader\'s words', 'short hint', ['card-id', 'second-card-id']]];
 ```
 
@@ -59,6 +60,9 @@ window.NCS_TASKS  = [['Task in the reader\'s words', 'short hint', ['card-id', '
   the file is the key to the tags. Without `group` the file sits at the top of the page, right under the hero, and
   comes first in the sidebar: use that for a file that walks through the whole topic. With `group: '<group id>'` it
   opens that group instead. Keep lines under about 76 characters so they fit without scrolling on a laptop.
+- `top: true` on a group puts it right under the hero, above the annotated file, and first in the sidebar, the map
+  and the file's key. Use it for one short big-picture section that the rest of the page builds on: the .NET
+  Cheatsheet opens with one request's trip through the pipeline. Top groups come first in `NCS_GROUPS`.
 
 ## Sections
 

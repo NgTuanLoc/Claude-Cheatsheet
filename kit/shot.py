@@ -121,7 +121,7 @@ def run():
         st = pg.evaluate('''() => ({
           groups: document.querySelectorAll('.gband').length, sections: document.querySelectorAll('.sec').length, cards: document.querySelectorAll('.blks > .blk').length,
           takeaways: document.querySelectorAll('.sec .short li').length, subs: document.querySelectorAll('.blks > .sub').length, strips: document.querySelectorAll('.blk > .call').length,
-          tasks: document.querySelectorAll('.gcard .trow').length, mapCards: document.querySelectorAll('.gcard').length, navRows: document.querySelectorAll('#nav .nav-i').length,
+          tasks: document.querySelectorAll('.gcard .trow').length, mapCards: document.querySelectorAll('.gcard').length, navRows: document.querySelectorAll('#nav-lead .nav-i, #nav .nav-i').length,
           twoState: document.querySelectorAll('.blk[data-state]').length, widgets: document.querySelectorAll('.wdg').length, title: document.title, h1: document.querySelector('h1') && document.querySelector('h1').textContent })''')
         if st['takeaways'] != st['sections'] * 3: problems.append(('structure', 'every section needs exactly three takeaways', st))
         if st['mapCards'] != st['groups'] or not st['tasks']: problems.append(('structure', 'the map needs one card per group, with tasks', st))
