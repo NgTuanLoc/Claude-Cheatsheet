@@ -546,9 +546,6 @@ body.searching .short,body.searching .jump{display:none}
 .walk-x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--violet-soft);border-radius:10px;padding:12px 14px;min-height:4.4em}
 .walk-x p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
 .walk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font:700 13px/1 var(--f-sans)}
-.walk-n.walk-all{width:auto;padding:0 8px;border-radius:13px;font-size:12px}
-.walk-t{min-width:0}
-.walk-t .walk-to{margin-top:9px;max-width:100%;text-align:left}
 
 @media (max-width:760px){
   .di-grid{grid-template-columns:minmax(0,1fr)}
@@ -975,19 +972,19 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: '.NET Cheatsheet',
   lang: 'cs',
-  lede: 'Copy-paste C#, ASP.NET Core and data-access patterns for **.NET 10 LTS**. Start just below with one request\'s trip through the pipeline, from start to end, then `shop.cs`: one file that touches every group, with each line linked to the section that explains it. Or pick a section or a task from the map, or search for an API, a concept or an error.',
+  lede: 'Copy-paste C#, ASP.NET Core and data-access patterns for **.NET 10 LTS**. Start just below with the order a request passes through the middleware, then `shop.cs`: one file that touches every group, with each line linked to the section that explains it. Or pick a section or a task from the map, or search for an API, a concept or an error.',
   now: { label: 'Release status, November 2026', items: [
     { tone: 'g', t: '.NET 10 LTS, C# 14', d: 'What this sheet targets. Supported until November 14, 2028.' },
     { tone: 'a', t: '.NET 11, C# 15', d: 'Released November 10, 2026. STS, supported until November 14, 2028.' },
     { tone: 'b', t: '.NET 8 and .NET 9', d: 'Out of support since November 10, 2026. Move to .NET 10.' }
   ] },
-  map: 'The big picture first, then six groups in the order you would build a service.',
+  map: 'The middleware order first, then six groups in the order you would build a service.',
   badges: [
     { match: 'C# 15|\\.NET 11', tone: 'next', eg: 'C# 15', d: 'newest release, needs .NET 11' },
     { match: 'C# 14|\\.NET 10|EF 10', tone: 'new', eg: 'C# 14', d: 'the current LTS, .NET 10' },
     { eg: 'C# 12', d: 'older, on every supported version' }
   ],
-  tryIt: 'Some diagrams flip between two states, two step through one request (through the whole pipeline, and on the thread pool), and the DI, configuration, collection and middleware widgets react to your choices.',
+  tryIt: 'Some diagrams flip between two states, one steps through a request on the thread pool, and the DI, configuration, collection and pipeline widgets react to your choices.',
   search: {
     placeholder: 'Search APIs, errors, versions — “ExecuteUpdate”, “captive”, “C# 14”',
     hint: 'an API, a concept or an error: “WhenEach”, “captive”, “2100”.',
@@ -1055,7 +1052,7 @@ window.NCS_META = {
       ['asy', '    var dto = await svc.PlaceAsync(req, ct);'],
       ['api', '    return Results.Created($"/api/orders/{dto.Id}", dto);'],
       ['', '});'],
-      ['pipe', 'app.Run();'],
+      ['', 'app.Run();'],
       ['', ''],
       ['typ', 'public record NewOrder([Required] string Customer, Line[] Lines);'],
       ['typ', 'public record Line(string Sku, int Qty, decimal Price);'],
@@ -1122,9 +1119,9 @@ window.NCS_LANGS = {
   docker: { kw: 'FROM AS WORKDIR COPY RUN USER EXPOSE ENTRYPOINT ARG ENV CMD' }
 };
 
-/* The groups, in reading order: the big picture, then six groups in the order you would build a service. Each answers one question; `secs` sets the order of its sections. */
+/* The groups, in reading order: the middleware order, then six groups in the order you would build a service. Each answers one question; `secs` sets the order of its sections. */
 window.NCS_GROUPS = [
-  { id: 'big', name: 'The big picture', q: 'What happens to one request, from start to end?', secs: ['pipe'], top: true },
+  { id: 'big', name: 'The request pipeline', q: 'In what order does a request pass through the middleware?', secs: ['pipe'], top: true },
   { id: 'lang', name: 'C# and core types', q: 'How do I write it in modern C#?', secs: ['cs', 'typ', 'pat', 'gen', 'col', 'bcl'] },
   { id: 'perf', name: 'Concurrency and performance', q: 'How does my code run, and how do I keep it fast?', secs: ['thr', 'asy', 'mem', 'aot'] },
   { id: 'app', name: 'App foundations', q: 'How is an application wired together?', secs: ['di', 'cfg', 'log', 'host'] },
@@ -1136,9 +1133,8 @@ window.NCS_GROUPS = [
 /* "I want to…" rows: [task, hint, [card ids]]. The first card is where the task link lands,
    and its section decides which group the task is listed under. */
 window.NCS_TASKS = [
-  // The big picture
-  ['Follow one request from start to end', 'Kestrel, middleware, endpoint, database and back', ['pipe-walk']],
-  ['Find which step sent a 401, 400 or 500', 'status codes by pipeline step', ['pipe-status', 'mw-pipe']],
+  // The request pipeline
+  ['See the middleware order at a glance', 'request down, response back up', ['pipe-order', 'mw-pipe']],
   // C# and core types
   ['See what is new in C# 13, 14 and 15', '`field`, extension members, unions', ['cs-14', 'cs-15', 'cs-13']],
   ['Model data so invalid values cannot exist', 'records, typed IDs, value objects', ['typ-kinds', 'typ-ids', 'typ-vo', 'cs-records']],
@@ -1305,53 +1301,43 @@ window.NCS_CFG = {
   ]
 };
 /*@@FILE sheet/19-data-big.js@@*/
-/* ===== [19-data-big.js] The big picture: PIPE ===== */
+/* ===== [19-data-big.js] The request pipeline: PIPE ===== */
 window.NCS = window.NCS || [];
 
 window.NCS.push({
-  id: 'pipe', code: 'PIPE', name: 'The request pipeline, start to end',
-  blurb: 'A request travels through your app like a car through a row of checkpoints: **Kestrel**, the web server inside your app, lets it in, each **middleware** checks it and waves it on, and the **endpoint** runs your code. The response drives back through the same checkpoints in reverse, and any checkpoint can send the request back early, which is where a 401 or a 400 comes from.',
+  id: 'pipe', code: 'PIPE', name: 'Middleware order, top to bottom',
+  blurb: 'After `builder.Build()`, each `app.Use…()` call adds one middleware to the pipeline. A request passes down through them in the order you added them, reaches your endpoint, and the response comes back up through the same middleware in reverse.',
   short: [
-    'Middleware run in the order you add them, and the response passes back through them in reverse.',
-    'Any step can answer early: authorization with 401, validation with 400, the exception handler with 500.',
-    'Each request gets its own DI scope: `OrderService` and `AppDb` live for one request and are cleaned up at the end.'
+    'Add middleware in this order: the order of your `app.Use…()` calls is the order they run.',
+    'The request goes down the list to the endpoint; the response comes back up in reverse.',
+    'Skip the ones you don\'t use, but keep the rest in this order. MW shows what breaks when the order is wrong.'
   ],
   blocks: [
-    { k: 'widget', id: 'pipe-walk', w: 'walk', t: 'One request through the pipeline, start to end', dw: 800, minw: 640,
-      kw: 'request pipeline lifecycle Kestrel HttpContext middleware next routing authentication authorization endpoint binding validation response',
-      intro: 'One `POST /api/orders`, like the one `shop.cs` maps: in through Kestrel and the middleware to your code and the database, then back out the same way. Press **Next** to go one step at a time.',
-      actors: [{ l: 'Client', k: 's' }, 'Kestrel', { l: 'Exception handler', k: 'a' }, { l: 'Routing', k: 'a' }, { l: 'Auth', k: 'a' },
-        'Endpoint', { l: 'Order service', k: 'g' }, { l: 'SQL Server', s: 'db' }],
-      steps: [
-        { div: 'once, at startup' },
-        { self: 1, l: 'app.Run()', k: 's', to: 'prog', x: '**Start, once.** `Program.cs` registers the services, adds the middleware in order and maps the endpoints. `app.Run()` then starts **Kestrel**, the web server inside your app, and it waits for requests.' },
-        { div: 'every request' },
-        { f: 0, t: 1, l: 'POST /api/orders', to: 'di-sim', x: 'A client sends a new order as JSON, with a bearer token. Kestrel reads it and builds an `HttpContext`: the request, an empty response and a **DI scope** that lasts as long as this request.' },
-        { f: 1, t: 2, l: 'HttpContext', to: 'mw-errors', x: 'The request enters the middleware. **UseExceptionHandler** comes first and wraps everything after it: if a later step throws, the client gets a 500 `ProblemDetails` instead of a stack trace.' },
-        { f: 2, t: 3, l: 'next()', to: 'mw-pipe', x: 'Each middleware does its job, then calls `next()` to pass the request on. **Routing** matches `POST /api/orders` to your `MapPost` handler, so the steps after it know which endpoint will run and what it requires.' },
-        { f: 3, t: 4, l: 'next()', to: 'api-auth', x: '**Authentication** reads the token and sets `HttpContext.User`. **Authorization** checks the endpoint\'s policy: with no valid token it answers 401 right here, and nothing after it runs.' },
-        { f: 4, t: 5, l: 'next()', to: 'api-bind', x: 'The **endpoint** fills your handler\'s parameters: the JSON body becomes `NewOrder`, `OrderService` comes from DI and `ct` from the request. Validation checks `[Required]`; a bad body gets 400 here.' },
-        { f: 5, t: 6, l: 'PlaceAsync(…)', to: 'di-life', x: 'Your handler runs and calls the service. `OrderService` is **scoped**: one instance for this request, with its own `AppDb`.' },
-        { f: 6, t: 7, l: 'SaveChangesAsync', to: 'msg-outbox-write', x: 'EF Core saves the order and its outbox message in one commit. While SQL Server works, `await` gives the thread back to the pool.' },
-        { f: 7, t: 6, l: 'committed', d: true, to: 'log-template', x: 'SQL Server confirms the commit. The service logs `Order {OrderId} placed` and returns an `OrderDto`.' },
-        { f: 6, t: 5, l: 'OrderDto', d: true, to: 'api-group', x: '`Results.Created` turns the DTO into **201 Created** with a `Location` header, and `System.Text.Json` writes it as the body.' },
-        { f: 5, t: 1, l: 'back through each middleware', d: true, k: 'g', to: 'mw-custom', x: 'The response travels back through the same middleware in **reverse order**. Code after `await next()` runs now, for example to log the status code and how long the request took.' },
-        { f: 1, t: 0, l: '201 Created', d: true, k: 'g', to: 'ef-reg', x: '**End.** Kestrel sends the response, and the request\'s DI scope is disposed: `OrderService` goes away and `AppDb` returns to its pool for the next request.' }
-      ] },
-
-    { k: 'table', id: 'pipe-status', t: 'Which step sent this status code?', first: 'mono',
-      kw: 'status code 400 401 403 404 405 413 415 429 500 debug',
-      cols: ['Status', 'Sent by', 'Usual cause', 'Read'], rows: [
-      ['400 Bad Request', 'the endpoint, while binding or validating', 'Malformed JSON, or a field that fails `[Required]` or `[Range]`. Validation errors come back as `ProblemDetails`, one entry per field.', 'API'],
-      ['401 Unauthorized', 'authorization', 'No signed-in user: the token is missing, expired or for another audience, or `UseAuthentication()` comes after `UseAuthorization()`.', 'API, MW'],
-      ['403 Forbidden', 'authorization', 'Signed in, but the policy fails: a role, scope or claim is missing.', 'API'],
-      ['404 Not Found', 'routing, or your handler', 'No endpoint matches the path (check the `MapGroup` prefix), or your code returned `NotFound()`.', 'API'],
-      ['405 Method Not Allowed', 'routing', 'The path exists, but for another method: a `GET` sent to a `MapPost` route.', 'API'],
-      ['413 Payload Too Large', 'Kestrel', 'The body is over `MaxRequestBodySize`, 30,000,000 bytes by default. Stream big uploads instead.', 'CTR'],
-      ['415 Unsupported Media Type', 'the endpoint, while binding', 'A JSON body sent without `Content-Type: application/json`.', 'API'],
-      ['429 Too Many Requests', 'the rate limiter', 'The client went over its limit. The default status is 503, so set `RejectionStatusCode` to 429.', 'API'],
-      ['500 Internal Server Error', 'the exception handler', 'Something threw. The client gets `ProblemDetails`; the exception and its stack trace go to your logs.', 'MW, LOG']
-    ] }
+    { k: 'dg', id: 'pipe-order', t: 'The order a request passes through the middleware',
+      kw: 'pipeline order UseExceptionHandler UseHsts UseHttpsRedirection UseStaticFiles UseRouting UseCors UseAuthentication UseAuthorization UseRateLimiter UseOutputCache endpoint',
+      cap: '**Call them in this order, top to bottom.** The request runs down to your endpoint, then the response travels back up through the same middleware in reverse.',
+      d: { type: 'flow', w: 400, cols: 3, rows: 13, ch: 48, minw: 330,
+        alt: 'Middleware order from top to bottom: exception handler, HSTS, HTTPS redirection, static files, routing, CORS, authentication, authorization, rate limiter, output cache, your middleware, then the endpoint. The request goes down, the response comes back up.',
+        nodes: [
+          { id: 'req', x: 1, y: 0, l: 'Request', s: 'pill', k: 's', w: 140 },
+          { id: 'm1', x: 1, y: 1, l: 'UseExceptionHandler()', sub: 'catches errors from below', w: 200, h: 40 },
+          { id: 'm2', x: 1, y: 2, l: 'UseHsts()', sub: 'production only: force HTTPS', w: 200, h: 40 },
+          { id: 'm3', x: 1, y: 3, l: 'UseHttpsRedirection()', sub: 'sends http:// to https://', w: 200, h: 40 },
+          { id: 'm4', x: 1, y: 4, l: 'UseStaticFiles()', sub: 'serves files, stops there', w: 200, h: 40 },
+          { id: 'm5', x: 1, y: 5, l: 'UseRouting()', sub: 'picks the endpoint', w: 200, h: 40 },
+          { id: 'm6', x: 1, y: 6, l: 'UseCors()', sub: 'cross-origin rules for browsers', w: 200, h: 40 },
+          { id: 'm7', x: 1, y: 7, l: 'UseAuthentication()', sub: 'who are you? sets User', w: 200, h: 40 },
+          { id: 'm8', x: 1, y: 8, l: 'UseAuthorization()', sub: 'may you? 401 or 403', w: 200, h: 40 },
+          { id: 'm9', x: 1, y: 9, l: 'UseRateLimiter()', sub: 'limits calls per user', w: 200, h: 40 },
+          { id: 'm10', x: 1, y: 10, l: 'UseOutputCache()', sub: 'serves cached responses', w: 200, h: 40 },
+          { id: 'm11', x: 1, y: 11, l: 'Your middleware', sub: 'tenant, logging, headers…', w: 200, h: 40 },
+          { id: 'ep', x: 1, y: 12, l: 'Endpoint', sub: 'MapGet, MapPost, controllers', k: 'g', w: 200, h: 40 },
+          { id: 'lt', x: -0.2, y: 0, l: '', s: 'note', w: 8, h: 8 },
+          { id: 'lb', x: -0.2, y: 12, l: '', s: 'note', w: 8, h: 8 },
+          { id: 'rb', x: 2.2, y: 12, l: '', s: 'note', w: 8, h: 8 },
+          { id: 'rt', x: 2.2, y: 0, l: '', s: 'note', w: 8, h: 8 }
+        ],
+        edges: [{ f: 'lt', t: 'lb', l: 'request', k: 'a' }, { f: 'rb', t: 'rt', l: 'response', k: 'g', d: true }] } }
   ]
 });
 /*@@FILE sheet/20-data-lang.js@@*/
@@ -4825,33 +4811,16 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
   }
 
   /* Step-through sequence diagram (same widget as the Auth Workflows sheet).
-     Card fields: actors, steps (kit seq steps; arrows and self-steps may carry x, a plain explanation,
-     and to, the id of the card or section that explains the step, or 'prog'), minw, dw, and intro:
-     with intro the widget opens on an "All" view that shows every arrow at full strength.
+     Card fields: actors, steps (kit seq steps; arrows and self-steps may carry x, a plain explanation), minw, dw.
      Past arrows keep their colour, the current one is highlighted, later ones are faded. */
   function wrapSeg(html) { return html.replace('class="seg"', 'class="seg ncs-wrap"'); }
-  var JUMPS = null;
-  function jumpChip(kit, id) {
-    if (!JUMPS) {
-      JUMPS = {};
-      (window.NCS || []).forEach(function (s) {
-        JUMPS[s.id] = { to: 's-' + s.id, t: s.name, c: s.code };
-        (s.blocks || []).forEach(function (b) { if (b.id) JUMPS[b.id] = { to: 'c-' + b.id, t: b.t, c: s.code }; });
-      });
-      var P = (window.NCS_META || {}).prog;
-      if (P) JUMPS.prog = { to: 'prog', t: P.nav || P.title, c: P.code || 'FILE' };
-    }
-    var j = id && JUMPS[id];
-    return j ? '<button class="jchip walk-to" type="button" data-to="' + j.to + '">' + kit.inl(j.t) + '<span class="n">' + kit.esc(j.c) + '</span></button>' : '';
-  }
   function walkWidget(el, block, kit) {
     var steps = block.steps || [], numbered = [];
     steps.forEach(function (st, i) { if (st.div == null && st.gap == null && st.note == null) numbered.push(i); });
-    var N = numbered.length, first = block.intro ? -1 : 0, cur = first;
+    var N = numbered.length, cur = 0;
     var labels = numbered.map(function (_, i) { return String(i + 1); });
-    if (block.intro) labels.unshift('All');
     el.innerHTML =
-      '<div class="walk-bar"><div class="wdg-row"><span class="wdg-lbl">Step</span>' + wrapSeg(kit.seg('step', labels, labels[0], 'Step')) + '</div>' +
+      '<div class="walk-bar"><div class="wdg-row"><span class="wdg-lbl">Step</span>' + wrapSeg(kit.seg('step', labels, '1', 'Step')) + '</div>' +
       '<div class="walk-nav"><button type="button" class="walk-btn" data-d="-1">← Back</button>' +
       '<button type="button" class="walk-btn" data-d="1">Next →</button></div></div>' +
       '<div class="walk-x" aria-live="polite"></div>' +
@@ -4862,31 +4831,26 @@ grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
       return { type: 'seq', w: block.dw || 680, minw: block.minw || 520, actors: block.actors, alt: block.t,
         steps: steps.map(function (st, i) {
           if (st.div != null || st.gap != null || st.note != null) return st;
-          var c = Object.assign({}, st); delete c.x; delete c.to;
-          if (cur < 0) return c;
+          var c = Object.assign({}, st); delete c.x;
           if (i === active) c.k = 'a'; else if (i > active) c.k = 'm';
           return c;
         }) };
     }
     function render() {
-      if (cur < 0) xEl.innerHTML = '<span class="walk-n walk-all">All</span><p>' + kit.inl(block.intro) + '</p>';
-      else {
-        var st = steps[numbered[cur]], text = '<p>' + kit.inl(st.x || st.l || '') + '</p>', chip = jumpChip(kit, st.to);
-        xEl.innerHTML = '<span class="walk-n">' + (cur + 1) + '</span>' + (chip ? '<div class="walk-t">' + text + chip + '</div>' : text);
-      }
+      var st = steps[numbered[cur]];
+      xEl.innerHTML = '<span class="walk-n">' + (cur + 1) + '</span><p>' + kit.inl(st.x || st.l || '') + '</p>';
       dgEl.innerHTML = window.DG.render(spec());
-      var v = cur < 0 ? 'All' : String(cur + 1);
-      kit.$$('.seg[data-k="step"] button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
-      kit.$$('.walk-btn', el).forEach(function (b) { b.disabled = +b.getAttribute('data-d') < 0 ? cur === first : cur === N - 1; });
+      kit.$$('.seg[data-k="step"] button', el).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === String(cur + 1))); });
+      kit.$$('.walk-btn', el).forEach(function (b) { b.disabled = +b.getAttribute('data-d') < 0 ? cur === 0 : cur === N - 1; });
     }
-    kit.bindSeg(el, function (key, v) { cur = v === 'All' ? -1 : (+v || 1) - 1; render(); });
+    kit.bindSeg(el, function (key, v) { cur = (+v || 1) - 1; render(); });
     kit.$$('.walk-btn', el).forEach(function (b) {
-      b.addEventListener('click', function () { cur = Math.max(first, Math.min(N - 1, cur + (+b.getAttribute('data-d')))); render(); });
+      b.addEventListener('click', function () { cur = Math.max(0, Math.min(N - 1, cur + (+b.getAttribute('data-d')))); render(); });
     });
     render();
   }
   walkWidget.text = function (b) {
-    return [b.intro].concat((b.steps || []).map(function (st) { return [st.l, st.x, st.div].filter(Boolean).join(' '); })).filter(Boolean).join(' ');
+    return (b.steps || []).map(function (st) { return [st.l, st.x, st.div].filter(Boolean).join(' '); }).join(' ');
   };
 
   window.NCS_WIDGETS = {
