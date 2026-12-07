@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.1">
+<meta name="generator" content="cheatsheet-kit 1.2">
 <title>SQL Server Cheatsheet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -586,6 +586,10 @@ body.searching .short,body.searching .jump{display:none}
 .ix-best{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .ix-best .ty{padding:8px 14px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:var(--surface)}
 
+/* RUN: a query and a command are two cases, not a problem and its fix, so the diagram's toggle keeps the plain colours */
+#c-run-flow .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.run-to{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
 @media (max-width:760px){
   .ev-top{grid-template-columns:minmax(0,1fr)}
   .ev-ctl{flex-direction:row;flex-wrap:wrap;align-items:center}
@@ -1023,13 +1027,13 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: 'SQL Server Cheatsheet',
   lang: 'sql',
-  lede: 'Copy-paste T-SQL for **SQL Server 2025** and **Azure SQL**. The sections are sorted into six groups, and each group answers one question. Start with `shop.sql` below, one script that touches all six groups, each line linked to the section that explains it. Then pick a section or a task from the map, or search for a keyword, a function or an error number.',
-  now: { label: 'Release status, November 2026', items: [
-    { tone: 'g', t: 'SQL Server 2025, level 170', d: 'What this sheet targets. Released November 18, 2025. The latest update is CU10 (October 22, 2026).' },
+  lede: 'Copy-paste T-SQL for **SQL Server 2025** and **Azure SQL**. Start just below with the big picture: one query and one command on their way through SQL Server, step by step. Then `shop.sql`, one script that touches all six groups, each line linked to the section that explains it. Each group answers one question: pick a section or a task from the map, or search for a keyword, a function or an error number.',
+  now: { label: 'Release status, December 2026', items: [
+    { tone: 'g', t: 'SQL Server 2025, level 170', d: 'What this sheet targets. Released November 18, 2025. The latest update is CU11 (November 12, 2026).' },
     { tone: 'a', t: 'Azure SQL Database', d: 'Always runs the newest engine. New databases start at compatibility level 170.' },
     { tone: 'b', t: 'SQL Server 2016', d: 'Out of support since July 14, 2026. SQL Server 2017 follows on October 12, 2027.' }
   ] },
-  map: 'Six groups, in the order you would learn them: query, change, design, program, tune, operate.',
+  map: 'The big picture first, then six groups in the order you would learn them: query, change, design, program, tune, operate.',
   badges: [
     { match: '2025', tone: 'new', eg: 'SQL 2025', d: 'the card needs SQL Server 2025 or Azure SQL' },
     { eg: 'SQL 2022', d: 'the card, or its lines marked (2022+), need that version or newer' }
@@ -1041,7 +1045,7 @@ window.NCS_META = {
     empty: 'Try a keyword (“MERGE”), a concept (“sniffing”) or an error number (“1205”).'
   },
   foot: [
-    'The SQL Server Cheatsheet: {count}. Written for SQL Server 2025 (compatibility level 170) and Azure SQL. Version badges and the (2022+) marks in the code show what needs a newer version; everything else works on SQL Server 2017 and later. Release dates, support dates and feature status checked on November 14, 2026.',
+    'The SQL Server Cheatsheet: {count}. Written for SQL Server 2025 (compatibility level 170) and Azure SQL. Version badges and the (2022+) marks in the code show what needs a newer version; everything else works on SQL Server 2017 and later. Release dates, support dates and feature status checked on December 7, 2026.',
     'Companions in this library: the [.NET Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/dotnet-cheatsheet.html) for EF Core, Dapper and the application side, the [React & JavaScript Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/react-javascript-cheatsheet.html), and [Failure Modes & Fixes](https://ngtuanloc.github.io/Claude-Cheatsheet/failure-modes-and-fixes.html) for the production bugs.'
   ],
   prog: {
@@ -1167,6 +1171,7 @@ window.NCS_LANGS = {
 
 /* groups in learning order; each answers one question */
 window.NCS_GROUPS = [
+  { id: 'big', name: 'The big picture', q: 'What happens when SQL Server runs my query or command?', secs: ['run'], top: true },
   { id: 'query', name: 'Query data', q: 'How do I get the rows and values I need?', secs: ['sel', 'join', 'agg', 'win', 'cte', 'fn'] },
   { id: 'change', name: 'Change data safely', q: 'How do I change data without losing or corrupting it?', secs: ['dml', 'tx', 'iso', 'lock'] },
   { id: 'design', name: 'Design tables', q: 'How do I store data so it stays correct and quick to find?', secs: ['type', 'tbl', 'idx', 'json', 'hist'] },
@@ -1177,6 +1182,10 @@ window.NCS_GROUPS = [
 
 /* "I want to…" on the map: [task, hint, [card ids]]. A task belongs to the group of its first card. */
 window.NCS_TASKS = [
+  // The big picture
+  ['See what happens when a query or command runs', 'plan cache, memory, locks and the log', ['run-flow', 'run-steps', 'run-see']],
+  ['Understand why the first run of a query is slower', 'it builds the plan; later runs reuse it', ['run-flow', 'run-steps', 'run-see']],
+  ['Know when a change is safe on disk', 'COMMIT writes the log; the data file follows later', ['run-steps', 'run-flow']],
   // Query data
   ['Page through a large table', 'keyset paging instead of OFFSET', ['sel-page', 'sel-page-cost', 'sel-top']],
   ['Understand why an alias is “invalid” in WHERE', 'the order SQL Server runs a query in', ['sel-order', 'sel-basics']],
@@ -1233,6 +1242,110 @@ window.NCS_TASKS = [
   ['Find where a column or a table is used', 'catalog views and sp_help', ['adm-find']],
   ['Check the version and what is still supported', 'builds, support dates, compatibility level', ['ver-table', 'ver-check', 'ver-compat']]
 ];
+/*@@FILE sheet/05-big.js@@*/
+/* ===== [05-big.js] The big picture: RUN. A top group (kit 1.2): it sits right under the hero, above shop.sql ===== */
+window.NCS = window.NCS || [];
+
+window.NCS.push({
+  id: 'run', code: 'RUN', name: 'How a query or command runs',
+  blurb: 'What happens between your app sending SQL and getting an answer back. The query processor turns the text into a plan, the list of steps to run. The storage engine carries out those steps on 8 KB pages of data kept in memory, and records every change in the transaction log before it reports success. Each step below links to the section that goes deeper.',
+  short: [
+    'A plan is built once and reused from the plan cache. Send values as parameters, so one plan serves every value.',
+    'Data is read in 8 KB pages from memory, or from disk when a page is not there yet. A slow query usually reads too many pages: fix the plan or the index first.',
+    'A change is safe once its log record is on disk at commit. Locks are held until then; the data file is written later.'
+  ],
+  blocks: [
+    { k: 'dg', id: 'run-flow', t: 'A query and a command, from your app to the disk and back',
+      seg: ['A query: SELECT', 'A command: UPDATE'],
+      capB: '**The first run builds the plan; later runs reuse it.** Only pages that are not yet in memory are read from disk (step 7).',
+      capF: '**A command waits for the log, not for the data file.** The row stays locked from step 4 to step 8, and the changed page reaches the data file later (step 10).',
+      b: { type: 'seq', w: 680, minw: 520,
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Disk', s: 'db' }],
+        steps: [
+          { f: 0, t: 1, l: '1 send the query', k: 'a' },
+          { f: 1, t: 2, l: '2 find a plan' },
+          { f: 2, t: 1, l: 'not found', d: true, k: 'w' },
+          { self: 1, l: '3 parse and bind' },
+          { self: 1, l: '4 optimize' },
+          { f: 1, t: 2, l: '5 save the plan' },
+          { f: 1, t: 3, l: '6 run the plan' },
+          { f: 3, t: 4, l: '7 read missing pages', k: 'w' },
+          { f: 4, t: 3, l: 'into memory', d: true },
+          { f: 3, t: 1, l: '8 rows' },
+          { f: 1, t: 0, l: '9 result rows', k: 'g' },
+          { note: 'Run it again: step 2 finds the plan, so steps 3 to 5 are skipped, and pages still in memory skip step 7.', at: [0, 4], k: 'g' }
+        ] },
+      f: { type: 'seq', w: 680, minw: 520,
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Disk', s: 'db' }],
+        steps: [
+          { f: 0, t: 1, l: '1 send the command', k: 'a' },
+          { f: 1, t: 2, l: '2 find a plan' },
+          { f: 2, t: 1, l: 'found: reuse it', d: true, k: 'g' },
+          { f: 1, t: 3, l: '3 run the plan' },
+          { self: 3, l: '4 lock the row', k: 'w' },
+          { self: 3, l: '5 change the page' },
+          { self: 3, l: '6 add a log record' },
+          { div: 'commit', k: 'w' },
+          { f: 3, t: 4, l: '7 write the log', k: 'w' },
+          { self: 3, l: '8 release the lock', k: 'g' },
+          { f: 3, t: 1, l: 'row changed', d: true },
+          { f: 1, t: 0, l: '9 (1 row affected)', k: 'g' },
+          { div: 'later' },
+          { f: 3, t: 4, l: '10 checkpoint', d: true },
+          { note: 'Other sessions that want this row wait from step 4 until step 8.', at: [0, 4], k: 'w' }
+        ] },
+      kw: 'lifecycle execution pipeline compile parse bind optimizer plan cache buffer pool storage engine transaction log write-ahead logging checkpoint dirty page TDS commit durability' },
+
+    /* [label, words, sections to jump to]: the numbers come from the order and match the diagram */
+    { k: 'widget', id: 'run-steps', w: 'runsteps', t: 'Each step in words', follow: 'run-flow',
+      modes: ['A query: SELECT', 'A command: UPDATE'],
+      query: [
+        ['Send', 'Your app sends the text `SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c` and, separately, the value `@c = 42`. SqlClient does this for every command with parameters.'],
+        ['Find a plan', 'SQL Server looks in the plan cache for a plan made for exactly this text. The first time there is none. Because the value is a parameter, the next call with `@c = 7` finds this plan.', ['sniff']],
+        ['Parse and bind', 'It checks the syntax, finds `dbo.Orders` and its columns, and checks your permissions. A wrong name fails here: error 208 for a table, 207 for a column.'],
+        ['Optimize', 'The optimizer estimates how many rows each step returns, from statistics, and picks the cheapest plan: which index, which join, in which order. This costs CPU: a few milliseconds for most queries, more for big ones.', ['plan']],
+        ['Save the plan', 'The plan goes into the plan cache, so the next run skips steps 3 to 5.'],
+        ['Run the plan', 'The executor runs the plan and asks the storage engine for rows, by an index seek or a scan. By default each row read takes a brief shared lock; with RCSI on, it reads the last committed version instead.', ['idx', 'iso']],
+        ['Read missing pages', 'Data is stored in 8 KB pages. A page already in memory (the buffer pool) costs microseconds. A page that is not there is read from the data file first, which takes about 0.1 to 10 ms depending on the storage. A filter that can use an index reads far fewer pages.', ['sarg']],
+        ['Rows', 'The storage engine hands back the rows, and the executor filters, joins, sorts and totals them as the plan says.'],
+        ['Results', 'Rows travel back in network packets as soon as they are ready. If your app reads them slowly, SQL Server waits for it (`ASYNC_NETWORK_IO`).', ['qs']]
+      ],
+      command: [
+        ['Send', "Your app sends `UPDATE dbo.Orders SET Status = 'Paid' WHERE Id = @id` with `@id = 42`. Without `BEGIN TRANSACTION` the statement is its own transaction and commits on its own.", ['tx']],
+        ['Find a plan', 'This text ran before, so the plan cache has its plan, and parsing, binding and optimizing are skipped.'],
+        ['Run the plan', 'The executor finds the row through the primary key index. A page that is not in memory is read from disk first, as in a query.', ['idx']],
+        ['Lock the row', 'The row gets an exclusive lock, and its page and table get intent locks. Another session that wants this row now waits: that is blocking.', ['lock']],
+        ['Change the page', 'The row is changed in its page in memory, which now differs from the data file (a dirty page). Indexes that hold `Status` change too, constraints are checked and triggers run. With RCSI on, the old version of the row is kept, so readers do not wait.', ['iso']],
+        ['Add a log record', 'A log record with the old and new values goes into the log buffer in memory. `ROLLBACK` uses these records to undo the change.', ['tx']],
+        ['Write the log', 'At commit, SQL Server writes the log buffer to the log file and waits until the disk confirms (the `WRITELOG` wait). Each commit waits once, so thousands of one-row transactions are much slower than one batch.', ['dml']],
+        ['Release the lock', 'Locks are held until the commit, then waiting sessions continue. A long transaction blocks others for its whole length.', ['lock']],
+        ['Results', 'Your app gets `(1 row affected)`, or only a “done” message with `SET NOCOUNT ON`.', ['proc']],
+        ['Checkpoint', 'Later, a background checkpoint writes dirty pages to the data file in batches. After a crash, SQL Server replays the log to redo committed changes that had not reached the data file yet.']
+      ],
+      note: 'The numbers match the diagram above. Either toggle switches both.' },
+
+    { k: 'snip', id: 'run-see', t: 'Watch the steps happen', code: `
+SET STATISTICS IO, TIME ON;                    -- shows compile time (steps 3-4) and pages read (steps 6-7)
+EXEC sys.sp_executesql
+     N'SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c',
+     N'@c int', @c = 42;                       -- run it twice: the second run compiles in 0 ms
+SET STATISTICS IO, TIME OFF;
+
+SELECT cp.usecounts, cp.objtype, st.text       -- steps 2 and 5: the cached plan, and how often it was reused
+FROM sys.dm_exec_cached_plans AS cp
+CROSS APPLY sys.dm_exec_sql_text(cp.plan_handle) AS st
+WHERE st.text LIKE N'%dbo.Orders%'
+  AND st.text NOT LIKE N'%dm_exec%';
+
+BEGIN TRANSACTION;
+UPDATE dbo.Orders SET Status = 'Paid' WHERE Id = 42;
+SELECT resource_type, request_mode, request_status   -- step 4: X on the row (KEY), IX on its page and table
+FROM sys.dm_tran_locks
+WHERE request_session_id = @@SPID;
+COMMIT;                                        -- steps 7-8: wait for the log write, then release the locks`,
+      note: 'In the output, *logical reads* are pages read from memory and *physical reads* are pages that had to come from disk first. The two views need `VIEW SERVER STATE`, or `VIEW DATABASE STATE` in Azure SQL Database.' }
+  ]
+});
 /*@@FILE sheet/10-query.js@@*/
 /* ===== [10-query.js] Query data: SEL, JOIN, AGG, WIN, CTE, FN ===== */
 window.NCS = window.NCS || [];
@@ -4659,7 +4772,7 @@ window.NCS.push({
     'An upgrade keeps the old compatibility level. Raise it as a separate, tested step.'
   ],
   blocks: [
-    { k: 'table', id: 'ver-table', first: 'mono', t: 'Versions and support dates, November 2026',
+    { k: 'table', id: 'ver-table', first: 'mono', t: 'Versions and support dates, December 2026',
       cols: ['Version', 'Build', 'Compat', 'Released', 'Mainstream support', 'Extended support', 'Headline T-SQL'],
       rows: [
         ['SQL Server 2025', '17.x', '170', 'Nov 18, 2025', 'Jan 6, 2031', 'Jan 6, 2036', '`json` type, regex, `||`, JSON aggregates, optimized locking, optional-parameter plans'],
@@ -4685,7 +4798,7 @@ window.NCS.push({
     { k: 'snip', id: 'ver-check', t: 'What am I running?', code: `
 SELECT @@VERSION;
 SELECT SERVERPROPERTY('ProductVersion')     AS build,     -- 17.0.x = SQL Server 2025
-       SERVERPROPERTY('ProductUpdateLevel') AS cu,        -- e.g. CU10
+       SERVERPROPERTY('ProductUpdateLevel') AS cu,        -- e.g. CU11
        SERVERPROPERTY('Edition')            AS edition,
        SERVERPROPERTY('EngineEdition')      AS engine;    -- 5 = Azure SQL Database, 8 = Managed Instance
 
@@ -4697,7 +4810,8 @@ ALTER DATABASE CURRENT SET COMPATIBILITY_LEVEL = 170;     -- on purpose, with Qu
   ]
 });
 /*@@FILE sheet/80-widgets.js@@*/
-/* ===== Widgets of the SQL Server sheet: query order, join visualizer, window explorer, isolation levels, index simulator =====
+/* ===== Widgets of the SQL Server sheet: query order, join visualizer, window explorer, isolation levels, index simulator,
+   and the step list that follows the RUN diagram =====
    Each widget reads its data from its own card in the group files (block.query, block.kinds, block.levels, ...). */
 (function () {
   var $, $$, esc, inl, seg, bindSeg, code, copy, hl;
@@ -5029,7 +5143,41 @@ ALTER DATABASE CURRENT SET COMPATIBILITY_LEVEL = 170;     -- on purpose, with Qu
   }
   idx.text = function (b) { return b.indexes.map(function (x) { return x.name + ' ' + x.label; }).join(' ') + ' ' + b.queries.map(function (q) { return q.label + ' ' + q.sql + ' ' + q.best; }).join(' '); };
 
-  window.NCS_WIDGETS = { qorder: qorder, join: join, win: win, iso: iso, idx: idx };
+  /* ---- RUN: the words under the two-state diagram, in step with its toggle ---- */
+  function runsteps(el, b, kit) {
+    use(kit);
+    var modes = b.modes, mode = modes[0], card = document.getElementById('c-' + b.follow), SECS = {};
+    (window.NCS || []).forEach(function (s) { SECS[s.id] = s; });
+    el.innerHTML = '<div class="wdg-row"><span class="wdg-lbl">Steps for</span>' + seg('m', modes, mode, 'Which statement') + '</div>' +
+      '<div class="mw mw-plain"><ol class="mw-list" aria-live="polite"></ol></div>' +
+      (b.note ? '<p class="note" style="border:0;padding:0">' + inl(b.note) + '</p>' : '');
+    function render() {
+      var list = mode === modes[0] ? b.query : b.command;
+      $('.mw-list', el).innerHTML = list.map(function (x, i) {
+        var to = (x[2] || []).map(function (id) {                      /* jump to the section that goes deeper */
+          var s = SECS[id];
+          return s ? '<button class="jchip" type="button" data-to="s-' + id + '">' + esc(s.name) + '<span class="n">' + esc(s.code) + '</span></button>' : '';
+        }).join('');
+        return '<li class="mw-i"><span class="ix">' + (i + 1) + '</span><code>' + esc(x[0]) + '</code><span class="d">' + inl(x[1]) +
+          (to ? '<span class="run-to">' + to + '</span>' : '') + '</span></li>';
+      }).join('');
+      $$('.seg button', el).forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-v') === mode)); });
+    }
+    /* the diagram card flips through the kit's own toggle: click it, and follow it when the reader clicks it */
+    bindSeg(el, function (k, v) {
+      mode = v; render();
+      var s = mode === modes[0] ? 'b' : 'f', btn = card && card.querySelector('.blk-h .seg button[data-s="' + s + '"]');
+      if (btn && card.getAttribute('data-state') !== s) btn.click();
+    });
+    if (card && window.MutationObserver) new MutationObserver(function () {
+      var m = card.getAttribute('data-state') === 'f' ? modes[1] : modes[0];
+      if (m !== mode) { mode = m; render(); }
+    }).observe(card, { attributes: true, attributeFilter: ['data-state'] });
+    render();
+  }
+  runsteps.text = function (b) { return b.query.concat(b.command).map(function (x) { return x.join(' '); }).join(' '); };
+
+  window.NCS_WIDGETS = { qorder: qorder, join: join, win: win, iso: iso, idx: idx, runsteps: runsteps };
 })();
 /*@@FILE sheet/90-parked.js@@*/
 /* ===== [90-parked.js] Cards taken off the page in the November 2026 review. Nothing renders them.
@@ -5340,8 +5488,11 @@ ORDER BY qs.total_worker_time DESC;`,
       '<p class="prog-cap">' + inl(PROG.cap || 'Each tagged line jumps to the section that explains it.') + '</p>' +
       '<div class="prog-body"><div class="pmap" id="pmap"></div><ul class="prog-secs" id="prog-secs" aria-label="Sections this file touches"></ul></div></article>';
   }
-  var sh = '', nav = '';
+  /* a group with top: true (they come first in NCS_GROUPS) sits right under the hero, above the annotated
+     file, and its sidebar entry comes first: use it for one short big-picture section */
+  var sh = '', nav = '', topSh = '', topNav = '';
   GROUPS.forEach(function (g) {
+    var sh0 = sh.length, nav0 = nav.length;
     g.cards = g.sections.reduce(function (n, s) { return n + s.cards; }, 0);
     sh += '<div class="gband" id="g-' + g.id + '" data-g="' + g.id + '"><p class="gk">' + many(g.sections.length, 'section') + ' · ' + many(g.cards, 'card') + '</p>' +
       '<h2>' + esc(g.name) + '</h2><p class="gq">' + esc(g.q) + '</p><div class="gchips">' + g.sections.map(function (s) {
@@ -5355,9 +5506,14 @@ ORDER BY qs.total_worker_time DESC;`,
       nav += '<li><button class="nav-i" type="button" data-to="s-' + s.id + '"><span class="c">' + s.code + '</span><span class="n">' + esc(s.name) + '</span><span class="ct">' + s.cards + '</span></button></li>';
     });
     nav += '</ul></div>';
+    if (g.top) { topSh += sh.slice(sh0); topNav += nav.slice(nav0); sh = sh.slice(0, sh0); nav = nav.slice(0, nav0); }
   });
   $('#secs').innerHTML = sh;
   $('#nav').innerHTML = nav;
+  if (topSh) {
+    $('#hero').insertAdjacentHTML('afterend', '<div id="secs-top">' + topSh + '</div>');
+    $('#nav-top').insertAdjacentHTML('beforebegin', '<div id="nav-lead">' + topNav + '</div>');
+  }
   if (PROG_TOP) {
     $('#map').insertAdjacentHTML('beforebegin', progHTML());
     $('#nav-top').insertAdjacentHTML('afterbegin', progRow.replace('class="nav-i"', 'class="nav-i nav-top"'));
