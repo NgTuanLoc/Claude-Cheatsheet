@@ -1258,9 +1258,9 @@ window.NCS.push({
     { k: 'dg', id: 'run-flow', t: 'A query and a command, from your app to the disk and back',
       seg: ['A query: SELECT', 'A command: UPDATE'],
       capB: '**The first run builds the plan; later runs reuse it.** Only pages that are not yet in memory are read from the data file (step 7).',
-      capF: '**Write-ahead logging (WAL): the log reaches the disk before the data does.** COMMIT waits only for the log file (step 7); the changed page goes to the data file later (step 10).',
+      capF: '**Write-ahead logging (WAL): at commit only the log is written.** The data file gets the page later, copied from memory by the checkpoint (step 10); the log is read back only after a crash (step 11).',
       b: { type: 'seq', w: 800, minw: 560,
-        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine (memory)', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
         steps: [
           { f: 0, t: 1, l: '1 send the query', k: 'a' },
           { f: 1, t: 2, l: '2 find a plan' },
@@ -1275,23 +1275,26 @@ window.NCS.push({
           { f: 1, t: 0, l: '9 result rows', k: 'g' }
         ] },
       f: { type: 'seq', w: 800, minw: 560,
-        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine (memory)', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
         steps: [
           { f: 0, t: 1, l: '1 send the command', k: 'a' },
           { f: 1, t: 2, l: '2 find a plan' },
           { f: 2, t: 1, l: 'found: reuse it', d: true, k: 'g' },
           { f: 1, t: 3, l: '3 run the plan' },
           { self: 3, l: '4 lock the row', k: 'w' },
-          { self: 3, l: '5 add a log record' },
-          { self: 3, l: '6 change the page' },
-          { div: 'commit', k: 'w' },
+          { self: 3, l: '5 log record into the log buffer' },
+          { self: 3, l: '6 change the page in memory (dirty)' },
+          { div: 'commit: only the log is written', k: 'w' },
           { f: 3, t: 4, l: '7 write the log (WAL)', k: 'w' },
           { f: 4, t: 3, l: 'safe on disk', d: true, k: 'g' },
           { self: 3, l: '8 release the lock', k: 'g' },
           { f: 3, t: 1, l: 'row changed', d: true },
           { f: 1, t: 0, l: '9 (1 row affected)', k: 'g' },
-          { div: 'later' },
-          { f: 3, t: 5, l: '10 write the page', d: true }
+          { div: 'later, in the background' },
+          { f: 3, t: 5, l: '10 checkpoint copies the dirty page from memory', d: true },
+          { note: 'The checkpoint copies pages from memory. It never reads the log.', at: [3, 5] },
+          { div: 'only after a crash', k: 'b' },
+          { f: 4, t: 3, l: '11 recovery reads the log: redo, undo', d: true, k: 'b' }
         ] },
       kw: 'lifecycle execution pipeline compile parse bind optimizer plan cache buffer pool storage engine transaction log write-ahead logging WAL log file data file checkpoint lazy writer dirty page recovery redo undo TDS connection pool memory grant commit durability' },
 
@@ -1319,7 +1322,8 @@ window.NCS.push({
         ['Write the log (WAL)', 'At commit, SQL Server adds a commit record and writes the log buffer to the log file, then waits for the disk (`WRITELOG`). Once the log is on disk the change is committed, even though the data file still holds the old page: that is write-ahead logging. In an availability group with synchronous commit it also waits for a secondary (`HADR_SYNC_COMMIT`).', ['dml']],
         ['Release the lock', 'Locks are held until the commit, then waiting sessions continue. A long transaction blocks others for its whole length.', ['lock']],
         ['Results', 'Your app gets `(1 row affected)`, or only a “done” message with `SET NOCOUNT ON`.', ['proc']],
-        ['Write the page', 'Later, a background checkpoint, or the lazy writer when memory runs short, writes dirty pages to the data file, never before their log records are on disk. After a crash, SQL Server reads the log to redo committed changes and undo unfinished ones. Log space is reused only after a log backup (FULL recovery) or a checkpoint (SIMPLE).', ['bak']]
+        ['Checkpoint', 'Later, in the background, the checkpoint (or the lazy writer, when memory runs short) copies dirty pages from memory to the data file. It writes the page as it is in memory; it does not replay the log. The only rule: a page goes to disk after its log records. Log space is reused only after a log backup (FULL recovery) or a checkpoint (SIMPLE).', ['bak']],
+        ['Recovery (after a crash)', 'A crash loses the dirty pages in memory, not the committed changes. On restart SQL Server reads the log: it redoes committed changes that never reached the data file and undoes unfinished ones. Apart from this, the log is read only by `ROLLBACK`, log backups, availability groups and CDC.', ['tx', 'bak']]
       ],
       note: 'The numbers match the diagram above. Either toggle switches both.' }
   ]
