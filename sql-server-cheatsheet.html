@@ -1183,8 +1183,8 @@ window.NCS_GROUPS = [
 /* "I want to…" on the map: [task, hint, [card ids]]. A task belongs to the group of its first card. */
 window.NCS_TASKS = [
   // The big picture
-  ['See what happens when a query or command runs', 'plan cache, memory, locks and the log', ['run-flow', 'run-steps', 'run-see']],
-  ['Understand why the first run of a query is slower', 'it builds the plan; later runs reuse it', ['run-flow', 'run-steps', 'run-see']],
+  ['See what happens when a query or command runs', 'plan cache, memory, locks and the log', ['run-flow', 'run-steps']],
+  ['Understand why the first run of a query is slower', 'it builds the plan; later runs reuse it', ['run-steps', 'run-flow']],
   ['Know when a change is safe on disk', 'COMMIT writes the log; the data file follows later', ['run-steps', 'run-flow']],
   // Query data
   ['Page through a large table', 'keyset paging instead of OFFSET', ['sel-page', 'sel-page-cost', 'sel-top']],
@@ -1272,8 +1272,7 @@ window.NCS.push({
           { f: 3, t: 4, l: '7 read missing pages', k: 'w' },
           { f: 4, t: 3, l: 'into memory', d: true },
           { f: 3, t: 1, l: '8 rows' },
-          { f: 1, t: 0, l: '9 result rows', k: 'g' },
-          { note: 'Run it again: step 2 finds the plan, so steps 3 to 5 are skipped, and pages still in memory skip step 7.', at: [0, 4], k: 'g' }
+          { f: 1, t: 0, l: '9 result rows', k: 'g' }
         ] },
       f: { type: 'seq', w: 680, minw: 520,
         actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Disk', s: 'db' }],
@@ -1291,8 +1290,7 @@ window.NCS.push({
           { f: 3, t: 1, l: 'row changed', d: true },
           { f: 1, t: 0, l: '9 (1 row affected)', k: 'g' },
           { div: 'later' },
-          { f: 3, t: 4, l: '10 checkpoint', d: true },
-          { note: 'Other sessions that want this row wait from step 4 until step 8.', at: [0, 4], k: 'w' }
+          { f: 3, t: 4, l: '10 checkpoint', d: true }
         ] },
       kw: 'lifecycle execution pipeline compile parse bind optimizer plan cache buffer pool storage engine transaction log write-ahead logging checkpoint dirty page TDS commit durability' },
 
@@ -1322,28 +1320,7 @@ window.NCS.push({
         ['Results', 'Your app gets `(1 row affected)`, or only a “done” message with `SET NOCOUNT ON`.', ['proc']],
         ['Checkpoint', 'Later, a background checkpoint writes dirty pages to the data file in batches. After a crash, SQL Server replays the log to redo committed changes that had not reached the data file yet.']
       ],
-      note: 'The numbers match the diagram above. Either toggle switches both.' },
-
-    { k: 'snip', id: 'run-see', t: 'Watch the steps happen', code: `
-SET STATISTICS IO, TIME ON;                    -- shows compile time (steps 3-4) and pages read (steps 6-7)
-EXEC sys.sp_executesql
-     N'SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c',
-     N'@c int', @c = 42;                       -- run it twice: the second run compiles in 0 ms
-SET STATISTICS IO, TIME OFF;
-
-SELECT cp.usecounts, cp.objtype, st.text       -- steps 2 and 5: the cached plan, and how often it was reused
-FROM sys.dm_exec_cached_plans AS cp
-CROSS APPLY sys.dm_exec_sql_text(cp.plan_handle) AS st
-WHERE st.text LIKE N'%dbo.Orders%'
-  AND st.text NOT LIKE N'%dm_exec%';
-
-BEGIN TRANSACTION;
-UPDATE dbo.Orders SET Status = 'Paid' WHERE Id = 42;
-SELECT resource_type, request_mode, request_status   -- step 4: X on the row (KEY), IX on its page and table
-FROM sys.dm_tran_locks
-WHERE request_session_id = @@SPID;
-COMMIT;                                        -- steps 7-8: wait for the log write, then release the locks`,
-      note: 'In the output, *logical reads* are pages read from memory and *physical reads* are pages that had to come from disk first. The two views need `VIEW SERVER STATE`, or `VIEW DATABASE STATE` in Azure SQL Database.' }
+      note: 'The numbers match the diagram above. Either toggle switches both.' }
   ]
 });
 /*@@FILE sheet/10-query.js@@*/
@@ -5309,6 +5286,30 @@ WHERE CAST(qp.query_plan AS nvarchar(max)) LIKE N'%CONVERT_IMPLICIT%'
 ORDER BY qs.total_worker_time DESC;`,
       note: 'Expensive on a big plan cache: run it off-peak. `CONVERT_IMPLICIT` in a `SELECT` list is harmless; look for it inside seek and scan predicates.'
     }
+  },
+  {
+    was: 'section run',
+    why: 'Taken out of The big picture on 7 Dec 2026, so the top of the page is only the diagram and its words.',
+    card: { k: 'snip', id: 'run-see', t: 'Watch the steps happen', code: `
+    SET STATISTICS IO, TIME ON;                    -- shows compile time (steps 3-4) and pages read (steps 6-7)
+    EXEC sys.sp_executesql
+         N'SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c',
+         N'@c int', @c = 42;                       -- run it twice: the second run compiles in 0 ms
+    SET STATISTICS IO, TIME OFF;
+    
+    SELECT cp.usecounts, cp.objtype, st.text       -- steps 2 and 5: the cached plan, and how often it was reused
+    FROM sys.dm_exec_cached_plans AS cp
+    CROSS APPLY sys.dm_exec_sql_text(cp.plan_handle) AS st
+    WHERE st.text LIKE N'%dbo.Orders%'
+      AND st.text NOT LIKE N'%dm_exec%';
+    
+    BEGIN TRANSACTION;
+    UPDATE dbo.Orders SET Status = 'Paid' WHERE Id = 42;
+    SELECT resource_type, request_mode, request_status   -- step 4: X on the row (KEY), IX on its page and table
+    FROM sys.dm_tran_locks
+    WHERE request_session_id = @@SPID;
+    COMMIT;                                        -- steps 7-8: wait for the log write, then release the locks`,
+          note: 'In the output, *logical reads* are pages read from memory and *physical reads* are pages that had to come from disk first. The two views need `VIEW SERVER STATE`, or `VIEW DATABASE STATE` in Azure SQL Database.' }
   }
 ];
 </script>
