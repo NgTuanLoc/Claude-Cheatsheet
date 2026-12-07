@@ -1185,7 +1185,7 @@ window.NCS_TASKS = [
   // The big picture
   ['See what happens when a query or command runs', 'plan cache, memory, locks and the log', ['run-flow', 'run-steps']],
   ['Understand why the first run of a query is slower', 'it builds the plan; later runs reuse it', ['run-steps', 'run-flow']],
-  ['Know when a change is safe on disk', 'COMMIT writes the log; the data file follows later', ['run-steps', 'run-flow']],
+  ['Know when a change is safe on disk', 'write-ahead logging (WAL): the log first, the data file later', ['run-flow', 'run-steps']],
   // Query data
   ['Page through a large table', 'keyset paging instead of OFFSET', ['sel-page', 'sel-page-cost', 'sel-top']],
   ['Understand why an alias is “invalid” in WHERE', 'the order SQL Server runs a query in', ['sel-order', 'sel-basics']],
@@ -1248,19 +1248,19 @@ window.NCS = window.NCS || [];
 
 window.NCS.push({
   id: 'run', code: 'RUN', name: 'How a query or command runs',
-  blurb: 'What happens between your app sending SQL and getting an answer back. The query processor turns the text into a plan, the list of steps to run. The storage engine carries out those steps on 8 KB pages of data kept in memory, and records every change in the transaction log before it reports success. Each step below links to the section that goes deeper.',
+  blurb: 'What happens between your app sending SQL and getting an answer back. The query processor turns the text into a plan, the list of steps to run. The storage engine carries out those steps on 8 KB pages of data kept in memory. Every change is written to the transaction log on disk before the data file gets it: that is write-ahead logging (WAL). Each step below links to the section that goes deeper.',
   short: [
     'A plan is built once and reused from the plan cache. Send values as parameters, so one plan serves every value.',
-    'Data is read in 8 KB pages from memory, or from disk when a page is not there yet. A slow query usually reads too many pages: fix the plan or the index first.',
-    'A change is safe once its log record is on disk at commit. Locks are held until then; the data file is written later.'
+    'Data is read in 8 KB pages from memory, or from the data file when a page is not there yet. A slow query usually reads too many pages: fix the plan or the index first.',
+    'Write-ahead logging (WAL): a change is committed once its log record is on disk. The data file is written later, and locks are held until the commit.'
   ],
   blocks: [
     { k: 'dg', id: 'run-flow', t: 'A query and a command, from your app to the disk and back',
       seg: ['A query: SELECT', 'A command: UPDATE'],
-      capB: '**The first run builds the plan; later runs reuse it.** Only pages that are not yet in memory are read from disk (step 7).',
-      capF: '**A command waits for the log, not for the data file.** The row stays locked from step 4 to step 8, and the changed page reaches the data file later (step 10).',
-      b: { type: 'seq', w: 680, minw: 520,
-        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Disk', s: 'db' }],
+      capB: '**The first run builds the plan; later runs reuse it.** Only pages that are not yet in memory are read from the data file (step 7).',
+      capF: '**Write-ahead logging (WAL): the log reaches the disk before the data does.** COMMIT waits only for the log file (step 7); the changed page goes to the data file later (step 10).',
+      b: { type: 'seq', w: 800, minw: 560,
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
         steps: [
           { f: 0, t: 1, l: '1 send the query', k: 'a' },
           { f: 1, t: 2, l: '2 find a plan' },
@@ -1269,56 +1269,57 @@ window.NCS.push({
           { self: 1, l: '4 optimize' },
           { f: 1, t: 2, l: '5 save the plan' },
           { f: 1, t: 3, l: '6 run the plan' },
-          { f: 3, t: 4, l: '7 read missing pages', k: 'w' },
-          { f: 4, t: 3, l: 'into memory', d: true },
+          { f: 3, t: 5, l: '7 read missing pages', k: 'w' },
+          { f: 5, t: 3, l: 'into memory', d: true },
           { f: 3, t: 1, l: '8 rows' },
           { f: 1, t: 0, l: '9 result rows', k: 'g' }
         ] },
-      f: { type: 'seq', w: 680, minw: 520,
-        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Disk', s: 'db' }],
+      f: { type: 'seq', w: 800, minw: 560,
+        actors: [{ l: 'Your app', k: 'a' }, 'Query processor', 'Plan cache', 'Storage engine', { l: 'Log file', s: 'db' }, { l: 'Data file', s: 'db' }],
         steps: [
           { f: 0, t: 1, l: '1 send the command', k: 'a' },
           { f: 1, t: 2, l: '2 find a plan' },
           { f: 2, t: 1, l: 'found: reuse it', d: true, k: 'g' },
           { f: 1, t: 3, l: '3 run the plan' },
           { self: 3, l: '4 lock the row', k: 'w' },
-          { self: 3, l: '5 change the page' },
-          { self: 3, l: '6 add a log record' },
+          { self: 3, l: '5 add a log record' },
+          { self: 3, l: '6 change the page' },
           { div: 'commit', k: 'w' },
-          { f: 3, t: 4, l: '7 write the log', k: 'w' },
+          { f: 3, t: 4, l: '7 write the log (WAL)', k: 'w' },
+          { f: 4, t: 3, l: 'safe on disk', d: true, k: 'g' },
           { self: 3, l: '8 release the lock', k: 'g' },
           { f: 3, t: 1, l: 'row changed', d: true },
           { f: 1, t: 0, l: '9 (1 row affected)', k: 'g' },
           { div: 'later' },
-          { f: 3, t: 4, l: '10 checkpoint', d: true }
+          { f: 3, t: 5, l: '10 write the page', d: true }
         ] },
-      kw: 'lifecycle execution pipeline compile parse bind optimizer plan cache buffer pool storage engine transaction log write-ahead logging checkpoint dirty page TDS commit durability' },
+      kw: 'lifecycle execution pipeline compile parse bind optimizer plan cache buffer pool storage engine transaction log write-ahead logging WAL log file data file checkpoint lazy writer dirty page recovery redo undo TDS connection pool memory grant commit durability' },
 
     /* [label, words, sections to jump to]: the numbers come from the order and match the diagram */
     { k: 'widget', id: 'run-steps', w: 'runsteps', t: 'Each step in words', follow: 'run-flow',
       modes: ['A query: SELECT', 'A command: UPDATE'],
       query: [
-        ['Send', 'Your app sends the text `SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c` and, separately, the value `@c = 42`. SqlClient does this for every command with parameters.'],
+        ['Send', 'Your app sends the text `SELECT Id, Total FROM dbo.Orders WHERE CustomerId = @c` and, separately, the value `@c = 42`, in SQL Server’s network protocol (TDS). It uses a connection from SqlClient’s pool: opening a new one (network, TLS, login) costs more than a small query.', ['az']],
         ['Find a plan', 'SQL Server looks in the plan cache for a plan made for exactly this text. The first time there is none. Because the value is a parameter, the next call with `@c = 7` finds this plan.', ['sniff']],
         ['Parse and bind', 'It checks the syntax, finds `dbo.Orders` and its columns, and checks your permissions. A wrong name fails here: error 208 for a table, 207 for a column.'],
-        ['Optimize', 'The optimizer estimates how many rows each step returns, from statistics, and picks the cheapest plan: which index, which join, in which order. This costs CPU: a few milliseconds for most queries, more for big ones.', ['plan']],
-        ['Save the plan', 'The plan goes into the plan cache, so the next run skips steps 3 to 5.'],
-        ['Run the plan', 'The executor runs the plan and asks the storage engine for rows, by an index seek or a scan. By default each row read takes a brief shared lock; with RCSI on, it reads the last committed version instead.', ['idx', 'iso']],
-        ['Read missing pages', 'Data is stored in 8 KB pages. A page already in memory (the buffer pool) costs microseconds. A page that is not there is read from the data file first, which takes about 0.1 to 10 ms depending on the storage. A filter that can use an index reads far fewer pages.', ['sarg']],
+        ['Optimize', 'The optimizer estimates how many rows each step returns, from statistics, and picks the cheapest plan: which index, which join, in which order. Out-of-date statistics are refreshed first. This costs CPU: a few milliseconds for most queries, more for big ones.', ['plan']],
+        ['Save the plan', 'The plan goes into the plan cache, so the next run skips steps 3 to 5. With Query Store on (the default for new databases since SQL Server 2022), it also records the plan and how each run went, so you can find slow queries later.', ['qs']],
+        ['Run the plan', 'A worker thread runs the plan and asks the storage engine for rows, by an index seek or a scan. A plan that sorts or hashes first reserves memory (a memory grant). By default each row read takes a brief shared lock; with RCSI on, it reads the last committed version instead.', ['idx', 'iso']],
+        ['Read missing pages', 'Data is stored in 8 KB pages. A page already in memory (the buffer pool) costs microseconds. A page that is not there is read from the data file first, about 0.1 to 10 ms depending on the storage; the query waits as `PAGEIOLATCH_SH`. A filter that can use an index reads far fewer pages.', ['sarg']],
         ['Rows', 'The storage engine hands back the rows, and the executor filters, joins, sorts and totals them as the plan says.'],
         ['Results', 'Rows travel back in network packets as soon as they are ready. If your app reads them slowly, SQL Server waits for it (`ASYNC_NETWORK_IO`).', ['qs']]
       ],
       command: [
         ['Send', "Your app sends `UPDATE dbo.Orders SET Status = 'Paid' WHERE Id = @id` with `@id = 42`. Without `BEGIN TRANSACTION` the statement is its own transaction and commits on its own.", ['tx']],
         ['Find a plan', 'This text ran before, so the plan cache has its plan, and parsing, binding and optimizing are skipped.'],
-        ['Run the plan', 'The executor finds the row through the primary key index. A page that is not in memory is read from disk first, as in a query.', ['idx']],
-        ['Lock the row', 'The row gets an exclusive lock, and its page and table get intent locks. Another session that wants this row now waits: that is blocking.', ['lock']],
-        ['Change the page', 'The row is changed in its page in memory, which now differs from the data file (a dirty page). Indexes that hold `Status` change too, constraints are checked and triggers run. With RCSI on, the old version of the row is kept, so readers do not wait.', ['iso']],
-        ['Add a log record', 'A log record with the old and new values goes into the log buffer in memory. `ROLLBACK` uses these records to undo the change.', ['tx']],
-        ['Write the log', 'At commit, SQL Server writes the log buffer to the log file and waits until the disk confirms (the `WRITELOG` wait). Each commit waits once, so thousands of one-row transactions are much slower than one batch.', ['dml']],
+        ['Run the plan', 'The executor finds the row through the primary key index. A page that is not in memory is read from the data file first, as in a query.', ['idx']],
+        ['Lock the row', 'The row gets an exclusive lock, and its page and table get intent locks. Another session that wants this row now waits, with a wait type that starts `LCK_M_`: that is blocking.', ['lock']],
+        ['Add a log record', 'Before the page changes, the change is written as a log record, with the old and new values, into the log buffer in memory. `ROLLBACK` uses these records to undo the change.', ['tx']],
+        ['Change the page', 'The row is changed in its page in memory, which is now a dirty page: newer than the copy in the data file. Indexes that hold `Status` change too, constraints are checked and triggers run. With RCSI on, the old version of the row is kept, so readers do not wait.', ['iso']],
+        ['Write the log (WAL)', 'At commit, SQL Server adds a commit record and writes the log buffer to the log file, then waits for the disk (`WRITELOG`). Once the log is on disk the change is committed, even though the data file still holds the old page: that is write-ahead logging. In an availability group with synchronous commit it also waits for a secondary (`HADR_SYNC_COMMIT`).', ['dml']],
         ['Release the lock', 'Locks are held until the commit, then waiting sessions continue. A long transaction blocks others for its whole length.', ['lock']],
         ['Results', 'Your app gets `(1 row affected)`, or only a “done” message with `SET NOCOUNT ON`.', ['proc']],
-        ['Checkpoint', 'Later, a background checkpoint writes dirty pages to the data file in batches. After a crash, SQL Server replays the log to redo committed changes that had not reached the data file yet.']
+        ['Write the page', 'Later, a background checkpoint, or the lazy writer when memory runs short, writes dirty pages to the data file, never before their log records are on disk. After a crash, SQL Server reads the log to redo committed changes and undo unfinished ones. Log space is reused only after a log backup (FULL recovery) or a checkpoint (SIMPLE).', ['bak']]
       ],
       note: 'The numbers match the diagram above. Either toggle switches both.' }
   ]
