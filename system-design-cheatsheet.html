@@ -1,4 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>System Design Interview Cheatsheet</title>
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -539,7 +544,26 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
 }
 @media print{ .depth,.depth-bar,.gl-pop{display:none!important} .gl{text-decoration:none} }
 @media (min-width:761px){.tbl.nw1 td:first-child{white-space:nowrap}}
+
+/* ===== v5: the journey of one request, and step-by-step walkthroughs ===== */
+.journey{grid-column:1/-1;min-width:0}
+.journey .blk-h .bt{font-size:17px}
+#answer-p{scroll-margin-top:70px}
+.wf-w{border-top:1px solid var(--line);padding:13px 16px 4px;background:var(--bg)}
+.wf-k{margin:0 0 11px;font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.wf-k span{margin-left:10px;font:400 12.5px/1.4 var(--f-sans);letter-spacing:0;text-transform:none}
+.wf{list-style:none;margin:0;padding:0;columns:2 21rem;column-gap:34px}
+.wf-i{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;break-inside:avoid;padding:0 0 13px}
+.wf-n{width:22px;height:22px;border-radius:11px;background:var(--violet);color:var(--bg);font:700 11px/22px var(--f-sans);text-align:center;margin-top:1px}
+.wf-r .wf-n{background:var(--teal);font-size:12px}
+.wf-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:2px 0 3px}
+.wf-h b{font-weight:600;color:var(--ink)}
+.wf-t{font:500 12px/1.4 var(--f-mono);color:var(--ink-3)}
+.wf-d{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+@media (max-width:760px){.wf-w{padding:12px 14px 3px}.wf-k span{display:block;margin:4px 0 0}}
 </style>
+</head>
+<body>
 <div class="app">
   <aside class="side" id="side" aria-label="Contents">
     <div class="side-brand">System Design Interview Cheatsheet</div>
@@ -549,7 +573,8 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
       <span class="seg"><button type="button" data-depth="must" aria-pressed="false" title="Must know cards only">Must know</button><button type="button" data-depth="common" aria-pressed="false" title="Must know and Common cards">+ Common</button><button type="button" data-depth="all" aria-pressed="true" title="Every card">All</button></span>
     </div>
     <div id="nav-top">
-      <button class="nav-i nav-top" type="button" data-to="intro"><span class="c">MAP</span><span class="n">A model answer, annotated</span></button>
+      <button class="nav-i nav-top" type="button" data-to="c-flow-journey"><span class="c">TRIP</span><span class="n">The journey of one request</span></button>
+      <button class="nav-i nav-top" type="button" data-to="answer-p"><span class="c">MAP</span><span class="n">A model answer, annotated</span></button>
       <button class="nav-i nav-top" type="button" data-to="paths-p"><span class="c">PATH</span><span class="n">Three ways through</span></button>
       <button class="nav-i nav-top" type="button" data-to="finder"><span class="c">FIND</span><span class="n">Find by task</span></button>
     </div>
@@ -583,7 +608,7 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
     <header class="hero">
       <p class="eyebrow" id="eyebrow">Cheatsheet</p>
       <h1>System Design Interview Cheatsheet</h1>
-      <p class="lede">What to reach for in a 45-minute design round: the framework, the numbers, the building blocks and patterns, and more than 50 case studies worked through one template, from URL shorteners to LLM chat. Examples use C#, SQL, Redis and Azure; the ideas carry to any stack. Start with the model answer, pick one of the three paths below it, or find a task.</p>
+      <p class="lede">What to reach for in a 45-minute design round: the framework, the numbers, the building blocks and patterns, and more than 50 case studies worked through one template, from URL shorteners to LLM chat. Examples use C#, SQL, Redis and Azure; the ideas carry to any stack. Start with the journey of one request and the model answer below, then pick one of the three paths or find a task.</p>
       <div class="now" role="list" aria-label="Three rules for the round">
         <div class="now-i now-g" role="listitem"><b>Clarify, then count</b>The first ten minutes on requirements and numbers decide every later choice.</div>
         <div class="now-i now-b" role="listitem"><b>Draw the boring version</b>One box per job, end to end, before any sharding, Kafka or second region.</div>
@@ -591,8 +616,9 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
       </div>
     </header>
 
-    <section class="intro" id="intro" aria-label="Model answer, how to read the cards and three reading paths">
-      <div class="panel">
+    <section class="intro" id="intro" aria-label="The journey of one request, a model answer, how to read the cards and three reading paths">
+      <div class="journey" id="journey"></div>
+      <div class="panel" id="answer-p">
         <h2>A model answer, annotated</h2>
         <div class="pmap" id="pmap"></div>
         <div class="pmap-cap"><span>Tagged lines jump to their section.</span><span id="pmap-copy"></span></div>
@@ -1192,8 +1218,8 @@ window.SDI_ANSWER = [
 /* Three ways through the sheet: each sets the depth filter and points at where to start */
 window.SDI_PATHS = [
   { t: 'One hour', when: 'the night before', depth: 'must',
-    d: 'The framework, the numbers and the two classic prompts. Enough to give any answer a structure.',
-    to: ['flow', 'num', 'est', 'play-template', 'feed-short', 'feed-news'] },
+    d: 'The journey of one request, the framework, the numbers and the two classic prompts. Enough to give any answer a structure.',
+    to: ['flow-journey', 'flow', 'num', 'est', 'play-template', 'feed-short', 'feed-news'] },
   { t: 'A weekend', when: 'a week before', depth: 'common',
     d: 'Every Must know and Common card: the building blocks, the standard moves for recurring problems, and a case study from each family.',
     to: ['blk', 'db', 'cache', 'msg', 'pat', 'play-index'] },
@@ -1318,6 +1344,80 @@ window.SDI.push({
   id: 'flow', code: 'FLOW', grp: 'Start here', name: 'The 45-minute framework',
   blurb: 'Spend the first ten minutes on requirements and numbers; they decide every later choice. Then draw the simple version end to end, and only then go deep.',
   blocks: [
+    { k: 'dg', id: 'flow-journey', top: true, t: 'The journey of one request, from tap to database', v: 'Must know', seg: ['Open a product', 'Place an order'], neutral: true, kw: 'request journey lifecycle what happens when you open an app type a URL client to backend DNS CDN WAF TLS load balancer API gateway service cache database replica queue workers end to end path timing',
+      capB: '**Most reads never reach the database.** Images and scripts come from the CDN, and the product from Redis in about a millisecond; only a cache miss goes on to a replica. The shopper waits about 80 ms, and most of it is distance: to the edge, then on to your region.',
+      capF: '**The shopper’s wait ends at step 6.** The order and an outbox row commit in one transaction on the primary, and 201 Created goes back the same way. Steps 7 and 8 happen after that: the event is published, and workers charge the card, send the email and update search, retrying until they succeed.',
+      note: 'Each step’s name opens the card that explains it. In Azure terms: Front Door (2), Application Gateway (3), API Management (4), AKS (5), Azure Managed Redis, PostgreSQL or Azure SQL, Service Bus and Functions. Small systems merge 3 and 4 into one ingress. Timings are rounded; a shopper on another continent adds 100 ms or more.',
+      walk: {
+        b: [
+          ['1', '[[blk-https|DNS]]', 'The app asks which address serves `api.shop.com`, and DNS answers with the nearest edge. The phone caches that answer for its TTL, so most taps skip this step.', '0 ms if cached'],
+          ['2', '[[blk-parts|CDN + WAF]]', 'The HTTPS connection ends here, about 20 ms from the shopper, and the firewall drops attacks. Images and scripts come from the edge cache; the API call goes on to your region over a connection that is already open.', '~20 ms'],
+          ['3', '[[blk-lb|Load balancer]]', 'Your region is about 50 ms further. The load balancer picks a healthy server in one of three availability zones; a server that fails its health checks gets no traffic.', '~50 ms, mostly the trip'],
+          ['4', '[[blk-proxy|API gateway]]', 'Checks the access token’s signature and expiry without a database call, applies this user’s [[rel-rl|rate limit]], and routes the request to the product service. It also adds a trace ID that every later hop logs.', '~1 ms'],
+          ['5', '[[blk-ref|Product service]]', 'One of many identical copies runs the code: check the input and permissions, then fetch the product. The copies keep no state between requests, so any copy can serve any request and you scale by adding copies.', '~5 ms'],
+          ['6', '[[cache-aside|Redis cache]]', 'The service asks Redis for `product:42`. A popular product is almost always there, so the answer comes back in about a millisecond and the database is never touched.', '~1 ms'],
+          ['7', '[[db-repl|Read replica]]', 'Only on a miss: the service reads the product from a replica, then saves it in Redis with a TTL so the next request is a hit. A replica can lag the primary by a moment, which is fine for a product page.', '~5 ms'],
+          ['↩', 'Response', '200 OK goes back the same way and reaches the app about 80 ms after the tap. Most of that is distance (steps 2 and 3), not your code.', '~80 ms in all']
+        ],
+        f: [
+          ['1', '[[blk-https|DNS]]', 'Same as a read: the address is almost always cached on the phone.', '0 ms if cached'],
+          ['2', '[[blk-parts|CDN + WAF]]', 'TLS ends here and the firewall checks the request. A POST is never cached, so it goes straight on to your region.', '~20 ms'],
+          ['3', '[[blk-lb|Load balancer]]', 'Same as a read: a healthy server in one of three zones, about 50 ms further on.', '~50 ms, mostly the trip'],
+          ['4', '[[blk-proxy|API gateway]]', 'Checks the token and the rate limit, then routes `POST /orders` to the order service.', '~1 ms'],
+          ['5', '[[txn-shop|Order service]]', 'Looks up the [[rel-idem|idempotency key]] first: a retry of an order it already took gets the saved answer instead of a second order. Then it checks the cart, the prices and the stock.', '~5 ms'],
+          ['6', '[[msg-outbox|Primary DB]]', 'One transaction writes the order and an outbox row holding the OrderPlaced event: both commit, or neither does.', '~5 ms'],
+          ['↩', 'Response', '201 Created goes back the same way, about 100 ms after the tap. The shopper sees “Order placed” while steps 7 and 8 run.', '~100 ms in all'],
+          ['7', '[[msg-kinds|Queue]]', 'A relay reads new outbox rows and publishes them to the queue (Service Bus or Kafka). If it crashes, it sends again: an event can arrive twice, but it is never lost.', 'right after the commit'],
+          ['8', '[[pat-steps|Workers]]', 'Separate consumers charge the card, email the receipt and update the search index. Each one retries on failure and ignores duplicates, so a slow payment provider never slows the checkout.', 'seconds later']
+        ] },
+      b: { type: 'flow', w: 1000, cols: 6, rows: 3, ch: 106, minw: 800,
+        alt: 'Read journey: the app looks up the name in DNS, connects over HTTPS to the CDN and firewall near the user, which serves images from object storage and forwards the API call to your region: load balancer, API gateway, product service, then Redis for a hit or a read replica on a miss; 200 OK arrives about 80 ms after the tap',
+        groups: [{ n: ['dns', 'cdn'], l: 'Near the user', k: 's' }, { n: ['lb', 'gw', 'svc', 'ca', 'db', 'obj', 'wk', 'q'], l: 'Your region, 3 zones, ~50 ms further', k: 'n' }],
+        nodes: [
+          { id: 'cl', x: 0, y: 1, l: 'Shopper’s app', sub: 'GET /products/42', submono: true, s: 'browser', w: 112 },
+          { id: 'ans', x: 0, y: 2, l: '200 OK', sub: '~80 ms after the tap', s: 'pill', k: 'g', w: 112 },
+          { id: 'dns', x: 1, y: 0, l: 'DNS', sub: 'cached: 0 ms', badge: '1', bk: 'a', w: 112 },
+          { id: 'cdn', x: 1, y: 1, l: 'CDN + WAF', sub: '~20 ms away; TLS ends here', badge: '2', bk: 'a', w: 112 },
+          { id: 'obj', x: 3, y: 2, l: 'Object storage', sub: 'images, JS, CSS', w: 112 },
+          { id: 'lb', x: 2, y: 1, l: 'Load balancer', sub: 'picks a healthy server', badge: '3', bk: 'a', w: 112 },
+          { id: 'gw', x: 3, y: 1, l: 'API gateway', sub: 'token, rate limit', badge: '4', bk: 'a', w: 112 },
+          { id: 'svc', x: 4, y: 1, l: 'Product service', sub: 'stateless copies', s: 'stack', badge: '5', bk: 'a', w: 112 },
+          { id: 'ca', x: 5, y: 0, l: 'Redis cache', sub: 'hit: ~1 ms', k: 'g', badge: '6', bk: 'a', w: 112 },
+          { id: 'db', x: 5, y: 1, l: 'Read replica', sub: 'on a miss: ~5 ms', s: 'db', badge: '7', bk: 'a', w: 112 },
+          { id: 'wk', x: 4, y: 2, l: 'Workers', sub: 'not on this path', s: 'stack', k: 'm', w: 112 },
+          { id: 'q', x: 5, y: 2, l: 'Queue', sub: 'not on this path', s: 'queue', k: 'm', w: 112 }
+        ],
+        edges: [
+          { f: 'cl', t: 'dns', l: 'look up the name' }, { f: 'cl', t: 'cdn' }, { f: 'ans', t: 'cl', k: 'g' },
+          { f: 'cdn', t: 'obj', l: 'images, on a miss', d: true, c: 18 }, { f: 'cdn', t: 'lb' },
+          { f: 'lb', t: 'gw' }, { f: 'gw', t: 'svc' },
+          { f: 'svc', t: 'ca', l: 'hit', k: 'g' }, { f: 'svc', t: 'db', l: 'miss', d: true }
+        ] },
+      f: { type: 'flow', w: 1000, cols: 6, rows: 3, ch: 106, minw: 800,
+        alt: 'Write journey: the app looks up the name, connects to the CDN and firewall, which passes the API call to your region: load balancer, API gateway, order service, then one transaction on the primary database; 201 Created arrives about 100 ms after the tap; after the commit the event goes to a queue and workers handle payment, email and search',
+        groups: [{ n: ['dns', 'cdn'], l: 'Near the user', k: 's' }, { n: ['lb', 'gw', 'svc', 'ca', 'db', 'obj', 'wk', 'q'], l: 'Your region, 3 zones, ~50 ms further', k: 'n' }],
+        nodes: [
+          { id: 'cl', x: 0, y: 1, l: 'Shopper’s app', sub: 'POST /orders', submono: true, s: 'browser', w: 112 },
+          { id: 'ans', x: 0, y: 2, l: '201 Created', sub: '~100 ms after the tap', s: 'pill', k: 'g', w: 112 },
+          { id: 'dns', x: 1, y: 0, l: 'DNS', sub: 'cached: 0 ms', badge: '1', bk: 'a', w: 112 },
+          { id: 'cdn', x: 1, y: 1, l: 'CDN + WAF', sub: '~20 ms away; TLS ends here', badge: '2', bk: 'a', w: 112 },
+          { id: 'obj', x: 3, y: 2, l: 'Object storage', sub: 'not on this path', k: 'm', w: 112 },
+          { id: 'lb', x: 2, y: 1, l: 'Load balancer', sub: 'picks a healthy server', badge: '3', bk: 'a', w: 112 },
+          { id: 'gw', x: 3, y: 1, l: 'API gateway', sub: 'token, rate limit', badge: '4', bk: 'a', w: 112 },
+          { id: 'svc', x: 4, y: 1, l: 'Order service', sub: 'idempotency key, rules', s: 'stack', badge: '5', bk: 'a', w: 112 },
+          { id: 'ca', x: 5, y: 0, l: 'Redis cache', sub: 'not on this path', k: 'm', w: 112 },
+          { id: 'db', x: 5, y: 1, l: 'Primary DB', sub: 'order + outbox row, ~5 ms', s: 'db', k: 'g', badge: '6', bk: 'a', w: 112 },
+          { id: 'wk', x: 4, y: 2, l: 'Workers', sub: 'pay, email, search', s: 'stack', k: 'w', badge: '8', bk: 'a', w: 112 },
+          { id: 'q', x: 5, y: 2, l: 'Queue', sub: 'OrderPlaced event', s: 'queue', k: 'w', badge: '7', bk: 'a', w: 112 }
+        ],
+        edges: [
+          { f: 'cl', t: 'dns', l: 'look up the name' }, { f: 'cl', t: 'cdn' }, { f: 'ans', t: 'cl', k: 'g' },
+          { f: 'cdn', t: 'lb' },
+          { f: 'lb', t: 'gw' }, { f: 'gw', t: 'svc' },
+          { f: 'svc', t: 'db', l: 'one transaction', k: 'g', lw: 120 },
+          { f: 'db', t: 'q', l: 'after commit', k: 'w', lw: 110 }, { f: 'q', t: 'wk', l: 'later', k: 'w', lx: 5 }
+        ] } },
+
     { k: 'sub', t: 'Run the round', d: 'What to do, in what order, and what to say while you do it.' },
 
     { k: 'dg', id: 'flow-steps', t: 'Seven steps, time-boxed', v: 'Must know', kw: 'timeline time box pacing order agenda',
@@ -5409,6 +5509,7 @@ window.SDI.push({
 /* ===== Find by task: grouped by the stage of the round. Targets are card ids or section ids. ===== */
 window.SDI_FINDER = [
   { g: 'Run the round', rows: [
+    ['See how one request travels', 'DNS to database and back, read and write', ['flow-journey', 'blk-https', 'blk-ref']],
     ['Start an answer', 'the 45-minute plan and the first questions', ['flow-steps', 'flow-pace', 'flow-reqs', 'play-template']],
     ['Know what gets scored', 'signals by level, round types, common mistakes', ['flow-levels', 'flow-score', 'flow-formats', 'check-mistakes']],
     ['Defend a trade-off', 'need, choice, cost, way out', ['trade-all', 'trade-say', 'check-follow']],
@@ -5656,6 +5757,19 @@ window.SDI_FINDER = [
   function verCls(v) { return /Deep dive/.test(v) ? ' v-next' : /Must know/.test(v) ? ' v-new' : ''; }
   function note(s) { return s ? '<p class="note">' + inl(s) + '</p>' : ''; }
   function lead(s) { return s ? '<p class="lead">' + inl(s) + '</p>' : ''; }
+  /* a numbered walkthrough under a diagram: rows of [number, step name, what happens, time]; '↩' marks the response */
+  function walkList(rows) {
+    return '<ol class="wf">' + rows.map(function (r) {
+      return '<li class="wf-i' + (r[0] === '↩' ? ' wf-r' : '') + '"><span class="wf-n">' + esc(r[0]) + '</span><div class="wf-b"><p class="wf-h"><b>' + inl(r[1], true) + '</b>' +
+        (r[3] ? '<span class="wf-t">' + inl(r[3], true) + '</span>' : '') + '</p><p class="wf-d">' + inl(r[2]) + '</p></div></li>';
+    }).join('') + '</ol>';
+  }
+  function walkHTML(b) {
+    if (!b.walk) return '';
+    var k = '<p class="wf-k">Step by step<span>The numbers match the badges in the diagram.</span></p>';
+    if (Array.isArray(b.walk)) return '<div class="wf-w">' + k + walkList(b.walk) + '</div>';
+    return '<div class="wf-w">' + k + '<div class="st-b">' + walkList(b.walk.b) + '</div><div class="st-f">' + walkList(b.walk.f) + '</div></div>';
+  }
   var HTAG = 'h3';
   function head(b, tools) {
     return '<header class="blk-h"><' + HTAG + ' class="bt">' + inl(b.t, true) + '</' + HTAG + '><span class="tools">' +
@@ -5739,9 +5853,9 @@ window.SDI_FINDER = [
           attrs = ' data-state="b"';
           h = head(b, '<span class="seg' + (b.neutral ? ' n' : '') + '" role="group" aria-label="Diagram state"><button type="button" data-s="b" aria-pressed="true">' + esc(b.seg[0]) + '</button><button type="button" data-s="f" aria-pressed="false">' + esc(b.seg[1]) + '</button></span>') +
             '<figure class="dgf"><div class="dgf-top"><figcaption><span class="st-b">' + inl(b.capB) + '</span><span class="st-f">' + inl(b.capF) + '</span></figcaption></div>' +
-            '<div class="dg-scroll"><div class="st-b">' + DG.render(Object.assign({ alt: plain(b.seg[0] + ': ' + b.capB) }, b.b)) + '</div><div class="st-f">' + DG.render(Object.assign({ alt: plain(b.seg[1] + ': ' + b.capF) }, b.f)) + '</div></div></figure>' + note(b.note) + briefHTML(b);
+            '<div class="dg-scroll"><div class="st-b">' + DG.render(Object.assign({ alt: plain(b.seg[0] + ': ' + b.capB) }, b.b)) + '</div><div class="st-f">' + DG.render(Object.assign({ alt: plain(b.seg[1] + ': ' + b.capF) }, b.f)) + '</div></div></figure>' + walkHTML(b) + note(b.note) + briefHTML(b);
         } else {
-          h = head(b) + '<figure class="dgf"><div class="dgf-top"><figcaption>' + inl(b.cap) + '</figcaption></div><div class="dg-scroll">' + DG.render(Object.assign({ alt: plain(b.cap) }, b.d)) + '</div></figure>' + note(b.note) + briefHTML(b);
+          h = head(b) + '<figure class="dgf"><div class="dgf-top"><figcaption>' + inl(b.cap) + '</figcaption></div><div class="dg-scroll">' + DG.render(Object.assign({ alt: plain(b.cap) }, b.d)) + '</div></figure>' + walkHTML(b) + note(b.note) + briefHTML(b);
         }
         break;
       case 'widget':
@@ -5756,19 +5870,20 @@ window.SDI_FINDER = [
 
   /* ---- sections + nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  var sh = '', nav = '';
+  var sh = '', nav = '', TOPS = [];
   GROUPS.forEach(function (g) {
     var secs = SECS.filter(function (s) { return s.grp === g; });
     if (!secs.length) return;
     nav += '<div class="nav-g" data-g="' + esc(g) + '"><button class="nav-gh" type="button" aria-expanded="true">' + esc(g) + '<span class="chev">' + chev + '</span></button><ul class="nav-list">';
     secs.forEach(function (s) {
-      var n = s.blocks.filter(function (b) { return b.k !== 'call' && b.k !== 'sub'; }).length;
-      HTAG = s.blocks.some(function (b) { return b.k === 'sub'; }) ? 'h4' : 'h3';
+      var own = s.blocks.filter(function (b) { if (b.top) { TOPS.push(b); return false; } return true; });
+      var n = own.filter(function (b) { return b.k !== 'call' && b.k !== 'sub'; }).length;
+      HTAG = own.some(function (b) { return b.k === 'sub'; }) ? 'h4' : 'h3';
       GL_SEEN = {}; GL_ON = s.id !== 'terms';
       var blurb = inl(s.blurb);
       sh += '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-n="' + n + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
         '<span class="ct">' + n + ' cards</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
-        '<p class="sec-blurb">' + blurb + '</p><div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+        '<p class="sec-blurb">' + blurb + '</p><div class="blks" id="b-' + s.id + '">' + own.map(blockHTML).join('') + '</div></section>';
       nav += '<li><button class="nav-i" type="button" data-to="s-' + s.id + '"><span class="c">' + s.code + '</span><span class="n">' + esc(s.name) + '</span><span class="ct">' + n + '</span></button></li>';
     });
     nav += '</ul></div>';
@@ -5776,6 +5891,8 @@ window.SDI_FINDER = [
   GL_ON = false; HTAG = 'h3';
   var CASES = 0; SECS.forEach(function (s) { s.blocks.forEach(function (b) { if (b.brief) CASES++; }); });
   $('#secs').innerHTML = sh;
+  /* the journey of one request opens the page, under the title */
+  HTAG = 'h2'; $('#journey').innerHTML = TOPS.map(blockHTML).join(''); HTAG = 'h3'; GL_ON = false;
   $('#nav').innerHTML = nav;
   $('#side-meta').textContent = CARDS + ' cards · ' + SECS.length + ' sections · ' + CASES + ' case studies';
   $('#eyebrow').textContent = 'Cheatsheet · ' + CARDS + ' cards · ' + SECS.length + ' sections · ' + CASES + ' case studies';
@@ -6086,6 +6203,7 @@ window.SDI_FINDER = [
   }
   function go(id) {
     var el = document.getElementById(id); if (!el) return;
+    if (q.value && el.closest('.intro')) { q.value = ''; filter(); }
     var sec = el.closest('.sec');
     if ((el.hidden || (sec && sec.hidden)) && q.value) { q.value = ''; filter(); }
     if ((el.hidden || (sec && sec.hidden)) && depth !== 'all') setDepth('all');
@@ -6183,6 +6301,7 @@ window.SDI_FINDER = [
   function btext(b) {
     var parts = [b.sec.code, b.sec.name, b.t, b.v, b.lead, b.code, b.bad, b.good, b.note, b.badNote, b.goodNote, b.cap, b.capB, b.capF, b.text, b.kw], r = b.brief;
     if (b.rows) parts.push(b.cols.join(' '), b.rows.map(function (r) { return r.join(' '); }).join(' '));
+    if (b.walk) [].concat(Array.isArray(b.walk) ? [b.walk] : [b.walk.b, b.walk.f]).forEach(function (L) { parts.push(L.map(function (r) { return r.join(' '); }).join(' ')); });
     if (b.w && WSEARCH[b.w]) parts.push(WSEARCH[b.w]());
     if (r) parts.push(r.name, r.core, r.tests, r.ask, r.num, [].concat(r.api || []).join(' '), [].concat(r.data || []).join(' '), (r.deep || []).join(' '));
     if (b.k === 'terms') (window.SDI_TERMS || []).forEach(function (g) { if (g.id === b.g) parts.push(g.rows.map(function (x) { return [x.t, x.x, (x.a || []).join(' '), x.m].join(' '); }).join(' ')); });
@@ -6263,9 +6382,9 @@ window.SDI_FINDER = [
       entries.forEach(function (en) { if (en.isIntersecting) mark(en.target.id); });
     }, { rootMargin: '-15% 0px -75% 0px' });
     $$('.sec').forEach(function (s) { io.observe(s); });
-    io.observe($('#intro')); io.observe($('#finder'));
+    ['c-flow-journey', 'answer-p', 'paths-p', 'finder'].forEach(function (id) { var x = document.getElementById(id); if (x) io.observe(x); });
   }
 })();
 </script>
-
-</body></html>
+</body>
+</html>
