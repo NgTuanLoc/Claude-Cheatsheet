@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="cheatsheet-kit 1.2">
 <title>Azure Cheatsheet</title>
-<meta name="claude:search" content="An interactive Azure cheatsheet for .NET developers: how Azure is organised, Entra ID, managed identities, role assignments, Key Vault and App Configuration. It covers App Service, Functions, Container Apps, AKS and ACR; Blob Storage, Azure SQL, PostgreSQL, Cosmos DB, Managed Redis and Microsoft Foundry models; Service Bus, Event Hubs, Event Grid, API Management and private networking. It ends with GitHub Actions OIDC deploys, Azure Monitor, Application Insights, KQL, reliability and cost, with C#, az CLI and Bicep samples.">
+<meta name="claude:search" content="An interactive Azure cheatsheet for .NET developers: how Azure is organised, Entra ID, managed identities, role assignments, Key Vault and App Configuration. It covers App Service, Functions, Container Apps, AKS and ACR; Blob Storage, Azure SQL, PostgreSQL, Cosmos DB, Managed Redis and Microsoft Foundry models; Service Bus, Event Hubs, Event Grid, API Management and private networking. It ends with GitHub Actions OIDC deploys, Azure Monitor, Application Insights, KQL, reliability and cost, with C#, az CLI and Terraform samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
@@ -948,9 +948,9 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: 'Azure Cheatsheet',
   lang: 'bash',
-  lede: 'Azure is Microsoft’s cloud: you rent managed services instead of running servers. This sheet covers everyday Azure for a .NET developer: how Azure is organised, identity and secrets, where to run code, data and AI models, messaging and networking, and shipping and running it all. Samples use **C#** (.NET 10), the **az CLI** and **Bicep**, and every app signs in with a **managed identity**, never a password. It opens with the Shop on Azure in one annotated listing; a picture opens every section, and **Words you need** explains every term in one line.',
+  lede: 'Azure is Microsoft’s cloud: you rent managed services instead of running servers. This sheet covers everyday Azure for a .NET developer: how Azure is organised, identity and secrets, where to run code, data and AI models, messaging and networking, and shipping and running it all. Samples use **C#** (.NET 10), the **az CLI** and **Terraform**, and every app signs in with a **managed identity**, never a password. It opens with the Shop on Azure in one annotated listing; a picture opens every section, and **Words you need** explains every term in one line.',
   now: { label: 'What is current, December 2026', items: [
-    { tone: 'g', t: 'Azure CLI 2.94, azd 1.40', d: 'Every core `az` command here was checked against Azure CLI 2.94. C# samples target .NET 10 LTS; .NET 11 runs on App Service and Functions since November.' },
+    { tone: 'g', t: 'Azure CLI 2.94, Terraform 1.17', d: 'Every core `az` command here was checked against Azure CLI 2.94, and every Terraform argument against the azurerm provider 5.16 docs. C# samples target .NET 10 LTS; .NET 11 runs on App Service and Functions since November.' },
     { tone: 'a', t: 'Passwordless by default', d: 'Managed identities and Entra ID roles everywhere: new Key Vaults use RBAC (API 2026-02-01), and Foundry, SQL, PostgreSQL, Redis and Cosmos DB all accept Entra tokens.' },
     { tone: 'b', t: 'Retired or retiring', d: 'The Functions in-process model (support ended 10 Nov 2026), AKS managed NGINX ingress (30 Nov 2026), new Azure Cache for Redis caches (blocked), Front Door classic (31 Mar 2027), Linux Consumption (30 Sep 2028).' }
   ] },
@@ -959,63 +959,63 @@ window.NCS_META = {
     { match: '2026', tone: 'new', eg: 'New in 2026', d: 'shipped or changed in 2026' },
     { eg: 'Aspire 13', d: 'needs that version or later' }
   ],
-  tryIt: 'Step through a token request, a browser upload, the life of a message, a pod’s workload identity, a CI sign-in, a call through API Management and a model call; flip the two-state diagrams; work out replicas in **ACA** and the availability of a whole chain in **REL**; and use the pickers to choose compute, data, messaging and what goes in front of your app.',
+  tryIt: 'Step through a Terraform plan and apply, a token request, a browser upload, the life of a message, a pod’s workload identity, a CI sign-in, a call through API Management and a model call; flip the two-state diagrams; work out replicas in **ACA** and the availability of a whole chain in **REL**; and use the pickers to choose compute, data, messaging and what goes in front of your app.',
   search: {
     placeholder: 'Search services, commands and errors: “managed identity”, “az containerapp”, “403”',
     hint: 'a service, a command or an error: “Key Vault”, “az role assignment”, “AuthorizationPermissionMismatch”.',
     empty: 'Try a service (“Service Bus”), a command (“az acr build”) or an error (“PrincipalNotFound”).'
   },
   foot: [
-    'Azure Cheatsheet: {count}. Everyday Azure for .NET developers: Azure CLI 2.94, azd 1.40, Bicep, .NET 10 LTS with the Azure SDK (Azure.Identity 1.21), the `OpenAI` .NET package 2.12 for Microsoft Foundry, Kubernetes 1.35–1.37 on AKS. Facts checked on 8 Dec 2026 against Microsoft Learn ([Functions in-process end of support](https://learn.microsoft.com/azure/azure-functions/migrate-dotnet-to-isolated-model), [Key Vault RBAC default](https://learn.microsoft.com/azure/key-vault/general/access-control-default), [AKS versions](https://learn.microsoft.com/azure/aks/supported-kubernetes-versions), [Redis retirement](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq), [default outbound access](https://learn.microsoft.com/azure/virtual-network/ip-services/default-outbound-access), [Foundry endpoints](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints), [OpenTelemetry for Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable)), the [Azure SDK releases](https://azure.github.io/azure-sdk/releases/latest/dotnet.html) and the Ignite 2026 announcements. Every `az` command and flag outside CLI extensions was checked against the help of Azure CLI 2.94; the extension commands (`az redisenterprise`) and the C# and Bicep samples were checked against Microsoft’s documentation, not compiled.',
+    'Azure Cheatsheet: {count}. Everyday Azure for .NET developers: Azure CLI 2.94, azd 1.40, Terraform 1.17 with the azurerm provider 5.16, .NET 10 LTS with the Azure SDK (Azure.Identity 1.21), the `OpenAI` .NET package 2.12 for Microsoft Foundry, Kubernetes 1.35–1.37 on AKS. Facts checked on 8 Dec 2026 against Microsoft Learn ([Functions in-process end of support](https://learn.microsoft.com/azure/azure-functions/migrate-dotnet-to-isolated-model), [Key Vault RBAC default](https://learn.microsoft.com/azure/key-vault/general/access-control-default), [AKS versions](https://learn.microsoft.com/azure/aks/supported-kubernetes-versions), [Redis retirement](https://learn.microsoft.com/azure/azure-cache-for-redis/retirement-faq), [default outbound access](https://learn.microsoft.com/azure/virtual-network/ip-services/default-outbound-access), [Foundry endpoints](https://learn.microsoft.com/azure/foundry/foundry-models/concepts/endpoints), [OpenTelemetry for Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/app/opentelemetry-enable)), the [Azure SDK releases](https://azure.github.io/azure-sdk/releases/latest/dotnet.html), the Ignite 2026 announcements, and HashiCorp’s [azurerm provider docs](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs) ([5.0 upgrade guide](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/5.0-upgrade-guide)) and [azurerm backend](https://developer.hashicorp.com/terraform/language/backend/azurerm). Every `az` command and flag outside CLI extensions was checked against the help of Azure CLI 2.94; every Terraform sample parses as HCL, and its resource arguments were checked against the azurerm 5.16 documentation. The extension commands (`az redisenterprise`) and the C# samples were checked against Microsoft’s documentation, not compiled, and nothing was applied to a real subscription.',
     'See also: [.NET Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/dotnet-cheatsheet.html), [Docker & Kubernetes Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/docker-kubernetes-cheatsheet.html), [Auth Workflows Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/auth-workflows-cheatsheet.html), [SQL Server Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/sql-server-cheatsheet.html), [AI Engineer Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/ai-engineer-cheatsheet.html).'
   ],
   prog: {
     code: 'FILE', nav: 'The Shop on Azure, annotated', title: 'The whole app in one listing: the Shop on Azure',
-    cap: 'An orders API on Container Apps: its Bicep, its `Program.cs`, the deploy job, the commands you run and the on-call query. The identity module (which also grants AcrPull, Service Bus Data Sender and Storage Blob Data Contributor), the environment, the outbox relay and small types are left out. Click a tagged line to jump to the section that explains it.',
-    copy: 'Copy the listing', lang: 'bicep',
+    cap: 'An orders API on Container Apps: its Terraform, its `Program.cs`, the deploy job, the commands you run and the on-call query. The identity module (which also grants AcrPull, Service Bus Data Sender and Storage Blob Data Contributor), the environment, the vault, the outbox relay and small types are left out. Click a tagged line to jump to the section that explains it.',
+    copy: 'Copy the listing', lang: 'tf',
     lines: [
-      ['', `// ── infra/main.bicep (excerpt) ─────────────────────────────`],
-      ['iac', `param env string = 'prod'`],
-      ['cicd', `param imageTag string                        // set by CI`],
-      ['acr', `var acr = 'crshopprod.azurecr.io'            // AcrPull via the identity`],
-      ['mi', `module mi 'modules/identity.bicep' = { params: { name: 'id-shop-api' } }`],
-      ['kv', `resource kv 'Microsoft.KeyVault/vaults@2026-02-01' existing = {`],
-      ['kv', `  name: 'kv-shop-$` + `{env}'`],
+      ['', `# ── infra/main.tf (excerpt) ──────────────────────────────────`],
+      ['cicd', `variable "image_tag" { type = string }         # set by CI`],
+      ['mi', `module "id" { source = "./modules/identity" }   # id-shop-api`],
+      ['rbac', `resource "azurerm_role_assignment" "kv_secrets" {`],
+      ['kv', `  scope                            = azurerm_key_vault.kv.id # kv-shop-prod`],
+      ['kv', `  role_definition_name             = "Key Vault Secrets User"`],
+      ['rbac', `  principal_id                     = module.id.principal_id`],
+      ['rbac', `  skip_service_principal_aad_check = true    # a brand-new identity`],
       ['', `}`],
-      ['rbac', `resource kvRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {`],
-      ['rbac', `  name: guid(kv.id, 'id-shop-api', 'secrets-user')   // stable name`],
-      ['rbac', `  scope: kv`],
-      ['', `  properties: {`],
-      ['rbac', `    principalId: mi.outputs.principalId`],
-      ['rbac', `    principalType: 'ServicePrincipal'`],
-      ['rbac', `    roleDefinitionId: subscriptionResourceId(`],
-      ['rbac', `      'Microsoft.Authorization/roleDefinitions',`],
-      ['kv', `      '4633458b-17de-408a-b874-0445c86b69e6')   // Secrets User`],
+      ['aca', `resource "azurerm_container_app" "api" {`],
+      ['', `  name                         = "ca-shop-api"`],
+      ['core', `  resource_group_name          = "rg-shop-prod"   # southeastasia`],
+      ['aca', `  container_app_environment_id = azurerm_container_app_environment.cae.id`],
+      ['aca', `  revision_mode                = "Single"`],
+      ['mi', `  identity {`],
+      ['mi', `    type         = "UserAssigned"`],
+      ['mi', `    identity_ids = [module.id.id]`],
       ['', `  }`],
-      ['', `}`],
-      ['aca', `resource cae 'Microsoft.App/managedEnvironments@2026-01-01' existing = {`],
-      ['net', `  name: 'cae-shop-$` + `{env}'                     // inside vnet-shop-prod`],
-      ['', `}`],
-      ['aca', `resource api 'Microsoft.App/containerApps@2026-01-01' = {`],
-      ['', `  name: 'ca-shop-api'`],
-      ['core', `  location: resourceGroup().location         // southeastasia`],
-      ['mi', `  identity: {`],
-      ['mi', `    type: 'UserAssigned'`],
-      ['mi', `    userAssignedIdentities: { '$` + `{mi.outputs.id}': {} }`],
+      ['acr', `  registry {`],
+      ['acr', `    server   = "crshopprod.azurecr.io"`],
+      ['acr', `    identity = module.id.id                  # AcrPull, no password`],
       ['', `  }`],
-      ['', `  properties: {`],
-      ['aca', `    managedEnvironmentId: cae.id`],
-      ['', `    configuration: {`],
-      ['aca', `      ingress: { external: true, targetPort: 8080 }`],
-      ['acr', `      registries: [{ server: acr, identity: mi.outputs.id }]`],
+      ['aca', `  ingress {`],
+      ['net', `    external_enabled = true          # public; the data stays private`],
+      ['aca', `    target_port      = 8080`],
+      ['', `    traffic_weight {`],
+      ['', `      latest_revision = true`],
+      ['', `      percentage      = 100`],
       ['', `    }`],
-      ['', `    template: {`],
-      ['', `      containers: [{`],
-      ['', `        name: 'api'`],
-      ['acr', `        image: '$` + `{acr}/shop-api:$` + `{imageTag}'`],
-      ['mi', `        env: [{ name: 'AZURE_CLIENT_ID', value: mi.outputs.clientId }]`],
-      ['', `      }]`],
-      ['aca', `      scale: { minReplicas: 1, maxReplicas: 10 }`],
+      ['', `  }`],
+      ['', `  template {`],
+      ['aca', `    min_replicas = 1`],
+      ['aca', `    max_replicas = 10`],
+      ['', `    container {`],
+      ['', `      name   = "api"`],
+      ['acr', `      image  = "crshopprod.azurecr.io/shop-api:$` + `{var.image_tag}"`],
+      ['', `      cpu    = 0.5`],
+      ['', `      memory = "1Gi"`],
+      ['mi', `      env {`],
+      ['mi', `        name  = "AZURE_CLIENT_ID"`],
+      ['mi', `        value = module.id.client_id`],
+      ['', `      }`],
       ['', `    }`],
       ['', `  }`],
       ['', `}`],
@@ -1069,15 +1069,15 @@ window.NCS_META = {
       ['cicd', `    environment: prod             # the subject Entra ID trusts`, 'yaml'],
       ['', `    steps:`, 'yaml'],
       ['cicd', `      - uses: azure/login@v3      # client, tenant, subscription IDs`, 'yaml'],
+      ['iac', `      - uses: hashicorp/setup-terraform@v4`, 'yaml'],
       ['', `      - run: |`, 'yaml'],
       ['acr', `          az acr build -r crshopprod -t "shop-api:$SHA" src/Shop.Api`, 'yaml'],
-      ['iac', `          az deployment group create -g rg-shop-prod \\`, 'yaml'],
-      ['iac', `            -f infra/main.bicep -p imageTag="$SHA"`, 'yaml'],
+      ['iac', `          terraform -chdir=infra init       # signs in with that login`, 'yaml'],
+      ['iac', `          terraform -chdir=infra apply -auto-approve -var image_tag="$SHA"`, 'yaml'],
       ['', ``],
       ['', `# ── the commands you run ──────────────────────────────────────`, 'bash'],
       ['cli', `az login && az account set --subscription "Shop Prod"`, 'bash'],
-      ['iac', `az deployment group what-if -g rg-shop-prod -f infra/main.bicep \\`, 'bash'],
-      ['iac', `  -p imageTag=1.4.0                  # what would change?`, 'bash'],
+      ['iac', `terraform -chdir=infra plan -var image_tag=1.4.0    # what would change?`, 'bash'],
       ['', ``],
       ['', `// ── KQL: the query behind the on-call alert ───────────────────`, 'kql'],
       ['kql', `AppRequests`, 'kql'],
@@ -1090,8 +1090,8 @@ window.NCS_META = {
 
 window.NCS_LANGS = {
   bash: { kw: 'if then else elif fi for while do done case esac function export' },
-  bicep: { n: 'Bicep', com: 'c', str: 'q', num: 'c', attr: 'at', fn: 'call',
-    kw: 'param var resource module output existing targetScope for in if true false null import type func metadata extension using' },
+  tf: { n: 'Terraform', com: 'hash', str: 'sh', num: 'c', fn: 'call',
+    kw: 'terraform provider resource data variable output locals module moved removed import lifecycle dynamic for_each count depends_on for in if true false null var local each self' },
   kql: { n: 'KQL', com: 'c', str: 'q', num: 'c', fn: 'call',
     kw: 'where project extend summarize by order sort asc desc take limit top join kind on render union let distinct and or not in has contains startswith endswith between inner leftouter timechart barchart columnchart' }
 };
@@ -1115,11 +1115,12 @@ window.NCS_TASKS = [
   ['Sign in and pick the right subscription', 'az login', ['cli-login']],
   ['Get one value into a shell variable', '--query, -o tsv', ['cli-query']],
   ['Deploy an app and its infrastructure in one go', 'azd up', ['cli-azd', 'cli-azdyaml']],
-  ['Choose between portal, az, azd, Bicep and Terraform', 'picker', ['cli-pick', 'iac-vs']],
-  ['Write my first Bicep file', 'param, resource, output', ['iac-file', 'iac-anatomy']],
-  ['Preview a deployment before running it', 'what-if', ['iac-deploy']],
-  ['Use one template for dev and prod', '.bicepparam', ['iac-params']],
-  ['Delete what I removed from the Bicep file', 'deployment stacks', ['iac-delete']],
+  ['Choose between portal, az, azd, Terraform and Bicep', 'picker', ['cli-pick', 'iac-vs']],
+  ['Write my first Terraform configuration', 'provider, resource, output', ['iac-file', 'iac-anatomy']],
+  ['Preview changes before applying them', 'terraform plan', ['iac-walk', 'iac-deploy']],
+  ['Use the same files for dev and prod', '.tfvars, one state each', ['iac-params']],
+  ['Keep Terraform state in Azure', 'azurerm backend', ['iac-state']],
+  ['Stop Terraform from destroying data', 'prevent_destroy, removed', ['iac-delete']],
 
   ['See who can sign in to Azure', 'principals', ['entra-who', 'entra-objects']],
   ['Follow a token from request to check', 'step through', ['entra-token']],
@@ -1129,7 +1130,7 @@ window.NCS_TASKS = [
   ['Call Azure from .NET without a connection string', 'DefaultAzureCredential', ['mi-code', 'mi-di']],
   ['Make the credential predictable in production', 'ManagedIdentityCredential', ['mi-prod', 'mi-env', 'mi-chain']],
   ['Fix CredentialUnavailableException', 'identity errors', ['mi-errors', 'mi-local']],
-  ['Grant my app access to a storage account', 'role assignment', ['rbac-assign', 'rbac-bicep']],
+  ['Grant my app access to a storage account', 'role assignment', ['rbac-assign', 'rbac-tf']],
   ['Find out why I get a 403', 'picker', ['rbac-why']],
   ['Pick the right built-in role', 'common roles', ['rbac-roles']],
   ['Protect production from deletes', 'resource lock', ['rbac-lock', 'rbac-check']],
@@ -1152,7 +1153,7 @@ window.NCS_TASKS = [
   ['Connect a trigger without a connection string', 'identity connections', ['func-settings']],
   ['Pick a Functions hosting plan', 'Flex Consumption', ['func-plans', 'func-create']],
   ['Avoid HTTP timeouts on slow work', '230 seconds', ['func-long']],
-  ['Deploy a container to Container Apps', 'az containerapp', ['aca-model', 'aca-create', 'aca-up']],
+  ['Deploy a container to Container Apps', 'az containerapp, Terraform', ['aca-model', 'aca-create', 'aca-up', 'aca-tf']],
   ['Work out how many replicas I will get', 'KEDA calculator', ['aca-scale', 'aca-rule']],
   ['Send 10% of traffic to a new version', 'revisions', ['aca-revisions']],
   ['Debug a container app', 'logs, exec', ['aca-debug']],
@@ -1177,7 +1178,7 @@ window.NCS_TASKS = [
   ['Set up Cosmos DB with Entra ID', 'data roles', ['cosmos-create', 'cosmos-rbac']],
   ['Add a Redis cache in front of SQL', 'HybridCache', ['cache-aside', 'cache-setup', 'cache-hybrid']],
   ['Move off Azure Cache for Redis', 'Managed Redis', ['cache-tiers', 'cache-create']],
-  ['Deploy a model in Microsoft Foundry', 'gpt-5.5', ['ai-map', 'ai-create', 'ai-bicep']],
+  ['Deploy a model in Microsoft Foundry', 'gpt-5.5', ['ai-map', 'ai-create', 'ai-tf']],
   ['Call a model from .NET without an API key', 'Responses API', ['ai-code', 'ai-walk']],
   ['Stream a model’s answer', 'Chat Completions', ['ai-stream']],
   ['Answer questions from my own documents', 'RAG', ['ai-rag']],
@@ -1203,6 +1204,7 @@ window.NCS_TASKS = [
   ['Debug a private endpoint', 'nslookup', ['net-debug', 'net-nsg']],
 
   ['Deploy from GitHub Actions without secrets', 'OIDC', ['cicd-walk', 'cicd-fic', 'cicd-gh']],
+  ['Run Terraform from GitHub Actions', 'ARM_USE_OIDC', ['cicd-tf']],
   ['Fix “No matching federated identity record found”', 'subjects', ['cicd-subject', 'cicd-secret']],
   ['Deploy from Azure Pipelines without secrets', 'workload identity federation', ['cicd-ado', 'cicd-flow']],
   ['Send a resource’s logs to Log Analytics', 'diagnostic settings', ['mon-flow', 'mon-diag', 'mon-plans']],
@@ -1230,7 +1232,7 @@ window.NCS.push({
   blurb: 'Azure is Microsoft’s cloud: you rent services such as databases, app hosting and queues instead of running servers. Everything you create is a **resource**; it sits in a **resource group**, inside a **subscription**, inside your organisation’s **Entra ID tenant**. Think of an office building: the tenant is the company, a subscription is a floor with its own electricity bill, a resource group is a room, and resources are the furniture.',
   short: [
     'Tenant → management group → subscription → resource group → resource. Roles and policies set on a level apply to everything below it.',
-    'Every create, change and delete goes through **Azure Resource Manager** (ARM), whether you click in the portal, run `az`, deploy Bicep or call an SDK.',
+    'Every create, change and delete goes through **Azure Resource Manager** (ARM), whether you click in the portal, run `az`, apply Terraform or call an SDK.',
     'Reading the data inside a resource (a blob, a secret, a message) goes to that service’s own endpoint and needs a **data role**, not just Contributor.'
   ],
   blocks: [
@@ -1252,7 +1254,7 @@ window.NCS.push({
       capF: '**Data plane:** reading or writing what is inside (blobs, secrets, messages) goes straight to the service’s own endpoint, which checks a data role such as Storage Blob Data Reader. Resource Manager is not involved, and Contributor alone gets a 403 here.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
         nodes: [
-          { id: 'you', x: 0, y: 0, w: 132, l: 'You or CI', sub: 'portal, az, Bicep', s: 'browser', k: 'a' },
+          { id: 'you', x: 0, y: 0, w: 132, l: 'You or CI', sub: 'portal, az, Terraform', s: 'browser', k: 'a' },
           { id: 'arm', x: 1.5, y: 0, w: 132, l: 'Resource Manager', sub: 'management.azure.com', k: 's' },
           { id: 'st', x: 3, y: 0, w: 132, l: 'stshopprod', sub: 'created by Microsoft.Storage', s: 'db', k: 'g' },
           { id: 'log', x: 1.5, y: 1, w: 132, l: 'Activity log', sub: 'who changed what', s: 'doc', k: 'm' }
@@ -1273,7 +1275,7 @@ window.NCS.push({
 KV_ID=$(az keyvault show -n kv-shop-prod --query id -o tsv)
 az resource show --ids "$KV_ID" --query location -o tsv
 az resource list -g rg-shop-prod -o table      # everything in one group`,
-      note: 'Role assignments, private endpoints, diagnostic settings and Bicep all point at resources by this ID. Most `az` commands accept `--ids` instead of `-n` and `-g`.' },
+      note: 'Role assignments, private endpoints, diagnostic settings and Terraform all point at resources by this ID. Most `az` commands accept `--ids` instead of `-n` and `-g`.' },
     { k: 'table', id: 'core-region', t: 'Regions, zones and pairs',
       cols: ['Term', 'In plain words', 'Why it matters'],
       rows: [
@@ -1309,7 +1311,7 @@ az resource list -g rg-shop-prod -o table      # everything in one group`,
 az provider register --namespace Microsoft.App --wait
 az provider show -n Microsoft.App --query registrationState -o tsv   # Registered
 az provider list --query "[?registrationState=='Registered'].namespace" -o tsv`,
-      note: 'Each service family (`Microsoft.App`, `Microsoft.CognitiveServices`) is a resource provider that must be registered once per subscription. Bicep and `azd` usually register what they deploy.',
+      note: 'Each service family (`Microsoft.App`, `Microsoft.CognitiveServices`) is a resource provider that must be registered once per subscription. `azd` registers what it deploys. Since version 5.0 the azurerm Terraform provider registers none, so list them in its `resource_providers_to_register`.',
       call: { kind: 'trap', text: 'In a locked-down subscription only an admin can register providers, and the error names the namespace to ask for.' } }
   ]
 });
@@ -1363,9 +1365,9 @@ window.NCS.push({
         ['Azure Resource Manager (ARM)', 'the front door for every management call; checks your role first', '**CORE**'],
         ['Region, availability zone', 'a metro area of datacenters; a separate building inside one', '**CORE**'],
         ['SKU, tier', 'the size and feature level of a resource, and its price: `Standard_ZRS`, `P0v4`', '**COST**'],
-        ['Bicep', 'Azure’s language for describing resources in files; it compiles to an ARM template', '**IAC**'],
-        ['What-if', 'a dry run of a deployment that lists what would be created, changed or deleted', '**IAC**'],
-        ['Deployment stack', 'a deployment that remembers what it created, so it can delete what you remove', '**IAC**'],
+        ['Terraform', 'a tool that builds resources from `.tf` files and records what it made in a state file', '**IAC**'],
+        ['Terraform state', 'Terraform’s record of the resources it manages and their IDs, kept in a storage account', '**IAC**'],
+        ['Plan', 'a dry run that lists what Terraform would create, change or destroy', '**IAC**'],
         ['azd', 'the Azure Developer CLI: provisions infrastructure and deploys code in one command', '**CLI**']
       ] },
     { k: 'table', id: 'terms-sec', t: 'Identity and access',
@@ -1432,17 +1434,17 @@ window.NCS.push({
   short: [
     '`az login`, then `az account set` to the right subscription: most surprises come from running commands against the wrong one.',
     '`--query` (JMESPath) and `-o tsv` pull single values into shell variables; `-o table` is for reading.',
-    '`azd up` = provision infrastructure (Bicep) + build + deploy, driven by `azure.yaml`.'
+    '`azd up` = provision infrastructure (Bicep, or Terraform in beta) + build + deploy, driven by `azure.yaml`.'
   ],
   blocks: [
     { k: 'dg', id: 'cli-tools', t: 'Many tools, one front door',
-      cap: '**Same API underneath:** the portal, `az`, `azd`, Bicep, Terraform and the SDKs all send requests to Resource Manager. A resource created one way can be managed any other way.',
+      cap: '**Same API underneath:** the portal, `az`, `azd`, Terraform, Bicep and the SDKs all send requests to Resource Manager. A resource created one way can be managed any other way.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 74, minw: 540,
         nodes: [
           { id: 'portal', x: 0, y: 0, l: 'Portal', sub: 'explore, one-off fixes', s: 'browser', k: 'a' },
           { id: 'az', x: 1, y: 0, l: 'az CLI', sub: 'scripts, quick changes', k: 'a' },
           { id: 'azd', x: 2, y: 0, l: 'azd', sub: 'infra + code together', k: 'a' },
-          { id: 'iac', x: 3, y: 0, l: 'Bicep, Terraform', sub: 'files in Git', s: 'doc', k: 'a' },
+          { id: 'iac', x: 3, y: 0, l: 'Terraform, Bicep', sub: 'files in Git', s: 'doc', k: 'a' },
           { id: 'arm', x: 1.5, y: 1, w: 220, l: 'Azure Resource Manager', sub: 'authenticates, checks roles, records the activity log', k: 's' },
           { id: 'res', x: 1.5, y: 2, w: 220, l: 'Your resources', sub: 'in your subscriptions', s: 'stack', k: 'g' }
         ],
@@ -1484,16 +1486,16 @@ az rest --method get \\
 azd auth login
 azd init                      # detects your projects, writes azure.yaml and infra/
 azd env new shop-dev          # one environment per stage, values in .azure/<env>/.env
-azd up                        # provision (Bicep) + package + deploy
+azd up                        # provision + package + deploy
 azd deploy api                # later: redeploy one service
-azd env get-values            # endpoints and names the Bicep outputs
+azd env get-values            # endpoints and names your infrastructure outputs
 azd down --purge              # delete everything, including soft-deleted vaults`,
       note: '`azd provision` runs only the infrastructure, `azd deploy` only the code. `azd pipeline config` sets up GitHub Actions or Azure Pipelines with OIDC for you.' },
     { k: 'snip', id: 'cli-azdyaml', t: 'azure.yaml: what azd deploys, and where', lang: 'yaml', code: `
 name: shop
 infra:
-  provider: bicep
-  path: infra                 # main.bicep + main.parameters.json
+  provider: terraform         # in beta; the default is bicep
+  path: infra                 # main.tf + main.tfvars.json
 services:
   api:
     project: ./src/Shop.Api
@@ -1503,7 +1505,7 @@ services:
     project: ./src/Shop.Jobs
     language: dotnet
     host: function`,
-      note: 'Bicep outputs such as `AZURE_CONTAINER_REGISTRY_ENDPOINT` become environment values that azd uses when it builds and deploys each service.' },
+      note: 'Terraform outputs such as `AZURE_CONTAINER_REGISTRY_ENDPOINT` become environment values that azd uses when it builds and deploys each service. azd runs Terraform with your `az login`.' },
     { k: 'snip', id: 'cli-aspire', t: 'Aspire: describe the app in C#, deploy with one command', v: 'Aspire 13', lang: 'cs', code: `
 // AppHost/Program.cs
 var builder = DistributedApplication.CreateBuilder(args);
@@ -1524,26 +1526,26 @@ builder.Build().Run();   // locally: dashboard + emulators. In Azure: aspire dep
       items: [
         { need: 'Look around, or fix one thing once', use: 'Portal', why: 'Fast to explore. Anything you will do twice belongs in a script or a file.' },
         { need: 'Script a quick change or a lookup', use: 'az CLI', code: `az webapp restart -g rg-shop-prod -n app-shop-api`, why: 'Every command maps to one API call, so scripts are easy to read and review.' },
-        { need: 'Create app infrastructure the same way every time', use: 'Bicep in Git', hint: 'IAC', why: 'Reviewed in pull requests, previewed with what-if, identical in every environment.' },
-        { need: 'Start a project and deploy code and infra together', use: 'azd', hint: 'CLI', why: '`azd up` runs Bicep, builds containers and deploys, using one `azure.yaml`.' },
+        { need: 'Create app infrastructure the same way every time', use: 'Terraform in Git', hint: 'IAC', why: 'Reviewed in pull requests, previewed with `terraform plan`, identical in every environment.' },
+        { need: 'Start a project and deploy code and infra together', use: 'azd', hint: 'CLI', why: '`azd up` runs your Bicep or Terraform, builds containers and deploys, using one `azure.yaml`.' },
         { need: 'Run a distributed .NET app locally and in Azure', use: 'Aspire', why: 'The AppHost is the single description of services, databases and queues; it generates the Bicep.' },
-        { need: 'Manage Azure next to AWS or Google Cloud', use: 'Terraform', why: 'One tool and state file across clouds. Bicep is simpler when everything is in Azure.' }
+        { need: 'Stay with Azure’s own language and no state file', use: 'Bicep', why: 'Nothing to store or lock, and new resource types work on day one. Removing a resource needs a deployment stack.' }
       ] }
   ]
 });
 
 window.NCS.push({
-  id: 'iac', code: 'IAC', name: 'Infrastructure as code with Bicep',
-  blurb: 'Bicep is Azure’s own language for describing resources in files you keep in Git. You write **what** you want (a storage account named `stshopprod`, zone-redundant); Resource Manager works out what to create or change. It is a recipe you can review, rather than a cook you have to watch.',
+  id: 'iac', code: 'IAC', name: 'Infrastructure as code with Terraform',
+  blurb: 'Terraform builds your Azure resources from `.tf` files you keep in Git. You write **what** you want (a storage account named `stshopprod`, zone-redundant); Terraform compares that with its **state**, its record of what it created, and works out what to create, change or destroy. It is a recipe you can review, rather than a cook you have to watch.',
   short: [
-    'A file is made of inputs (`param`), values (`var`), `resource` and `module` blocks and results (`output`); `existing` points at something already deployed.',
-    'Run `what-if` before every deployment; it shows each create, change and delete.',
-    'Deployments are incremental: removing a resource from the file does not delete it. Use a **deployment stack** when you want that.'
+    'A configuration is a folder of `.tf` files made of `terraform`, `provider`, `resource`, `data`, `variable`, `locals`, `module` and `output` blocks.',
+    'Run `terraform plan` before every apply: it lists each create, change and destroy, and applying the saved plan does exactly that.',
+    'State is Terraform’s memory: keep it in a storage account, never in Git. Delete a block and the next apply destroys the resource.'
   ],
   blocks: [
     { k: 'dg', id: 'iac-why', t: 'By hand vs as code', seg: ['By hand', 'As code'],
       capB: '**By hand:** each environment is clicked together separately. Prod drifts from dev, nobody remembers why a setting changed, and rebuilding after a mistake means guessing.',
-      capF: '**As code:** one `main.bicep` with a parameter file per environment. Changes go through a pull request, `what-if` previews them, and the same file builds dev and prod.',
+      capF: '**As code:** the same `.tf` files build dev and prod, each with its own variables file and state. Changes go through a pull request, and `terraform plan` shows them before anything happens.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 520,
         nodes: [
           { id: 'p', x: 0, y: 0.5, l: 'Portal clicks', sub: 'different every time', s: 'browser', k: 'b' },
@@ -1553,103 +1555,159 @@ window.NCS.push({
         edges: [{ f: 'p', t: 'dev', l: 'Monday' }, { f: 'p', t: 'prod', l: 'Friday', k: 'b' }] },
       f: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 520,
         nodes: [
-          { id: 'git', x: 0, y: 0.5, l: 'main.bicep', sub: 'reviewed in a PR', s: 'doc', k: 'a' },
-          { id: 'wi', x: 1, y: 0.5, l: 'what-if', sub: 'preview the changes', k: 's' },
-          { id: 'dev', x: 2, y: 0, l: 'rg-shop-dev', sub: 'dev.bicepparam', s: 'stack', k: 'g' },
-          { id: 'prod', x: 2, y: 1, l: 'rg-shop-prod', sub: 'prod.bicepparam', s: 'stack', k: 'g' }
+          { id: 'git', x: 0, y: 0.5, l: 'main.tf', sub: 'reviewed in a PR', s: 'doc', k: 'a' },
+          { id: 'wi', x: 1, y: 0.5, l: 'terraform plan', sub: 'preview the changes', k: 's' },
+          { id: 'dev', x: 2, y: 0, l: 'rg-shop-dev', sub: 'dev.tfvars, own state', s: 'stack', k: 'g' },
+          { id: 'prod', x: 2, y: 1, l: 'rg-shop-prod', sub: 'prod.tfvars, own state', s: 'stack', k: 'g' }
         ],
         edges: [{ f: 'git', t: 'wi' }, { f: 'wi', t: 'dev', k: 'g' }, { f: 'wi', t: 'prod', k: 'g' }] } },
-    { k: 'sub', t: 'Write and deploy' },
-    { k: 'snip', id: 'iac-file', t: 'A whole Bicep file', lang: 'bicep', code: `
-// main.bicep: a storage account for the Shop's invoices
-@allowed(['dev', 'prod'])
-param env string
-param location string = resourceGroup().location
-
-var prefix = 'shop-$` + `{env}'
-
-resource st 'Microsoft.Storage/storageAccounts@2025-06-01' = {
-  name: 'st$` + `{replace(prefix, '-', '')}'        // stshopprod
-  location: location
-  sku: { name: env == 'prod' ? 'Standard_ZRS' : 'Standard_LRS' }
-  kind: 'StorageV2'
-  properties: {
-    allowBlobPublicAccess: false
-    allowSharedKeyAccess: false                 // Entra ID only
-    minimumTlsVersion: 'TLS1_2'
-  }
-}
-
-output blobEndpoint string = st.properties.primaryEndpoints.blob`,
-      note: 'The `@2025-06-01` is the API version: it fixes which properties exist. VS Code’s Bicep extension completes properties and flags mistakes as you type.' },
-    { k: 'snip', id: 'iac-deploy', t: 'Preview, then deploy', code: `
-az group create -n rg-shop-prod -l southeastasia
-az deployment group what-if -g rg-shop-prod -p main.prod.bicepparam
-az deployment group create  -g rg-shop-prod -p main.prod.bicepparam -n shop
-az deployment group show    -g rg-shop-prod -n shop --query properties.outputs
-
-# templates that create resource groups or policies run at subscription scope
-az deployment sub create -l southeastasia -f subscription.bicep`,
-      note: 'The parameter file’s `using` line names the template, so `-f` is not needed with a `.bicepparam` file. Name deployments with `-n` to find them again; the history is under the resource group’s **Deployments**.' },
-    { k: 'snip', id: 'iac-params', half: true, t: 'A parameter file per environment', lang: 'bicep', code: `
-// main.prod.bicepparam
-using 'main.bicep'
-
-param env = 'prod'
-param location = readEnvironmentVariable(
-  'AZURE_LOCATION', 'southeastasia')`,
-      note: '`.bicepparam` files are checked against the template: a wrong name or type fails before anything deploys.' },
-    { k: 'snip', id: 'iac-existing', half: true, t: 'Refer to resources, split into modules', lang: 'bicep', code: `
-resource kv 'Microsoft.KeyVault/vaults@2026-02-01'
-    existing = { name: 'kv-shop-$` + `{env}' }
-
-module api 'modules/container-app.bicep' = {
-  params: {
-    name: 'ca-shop-api'
-    vaultUri: kv.properties.vaultUri
-  }
-}
-
-output apiId string = api.outputs.principalId`,
-      note: 'A module is just another Bicep file; its outputs feed the next resource.' },
-    { k: 'sub', t: 'Reference' },
-    { k: 'table', id: 'iac-anatomy', t: 'The parts of a Bicep file', first: 'mono',
-      cols: ['Keyword', 'What it does', 'Example'],
-      rows: [
-        ['param', 'an input, with a type and an optional default', '`param env string = \'dev\'`'],
-        ['var', 'a value worked out once and reused', '`var prefix = \'shop-\' + env`'],
-        ['resource', 'one Azure resource: type, API version, properties', '`resource st \'Microsoft.Storage/…\' = {…}`'],
-        ['existing', 'a resource that is already there, to read or attach to', '`resource kv \'…\' existing = { name: … }`'],
-        ['module', 'another Bicep file, or one from a registry such as Azure Verified Modules', '`module api \'modules/app.bicep\' = {…}`'],
-        ['output', 'a value the deployment returns', '`output url string = app.properties.fqdn`'],
-        ['@decorators', 'rules and metadata on a param', '`@secure()`, `@allowed([…])`, `@minLength(3)`'],
-        ['if, for', 'deploy only sometimes; deploy one per item', '`= if (env == \'prod\') {…}`, `[for q in queues: {…}]`'],
-        ['functions', 'built-in helpers', '`uniqueString()`, `guid()`, `resourceGroup()`, `subscriptionResourceId()`']
+    { k: 'widget', id: 'iac-walk', w: 'walk', t: 'What happens when you run plan and apply', minw: 560,
+      actors: [{ l: 'You', k: 'a' }, { l: 'Terraform', k: 's' }, { l: 'State blob', k: 'w' }, { l: 'Azure', k: 'g' }],
+      steps: [
+        { f: 0, t: 1, l: 'terraform plan -out=tfplan', x: 'Terraform reads every `.tf` file in the folder: this is what you want.' },
+        { f: 1, t: 2, l: 'lock, read the state', x: 'The azurerm backend takes a lease on the state blob, `shop-prod.tfstate`, so a second plan or apply waits instead of corrupting it. The state lists every resource Terraform manages, with its ID.' },
+        { f: 1, t: 3, l: 'refresh: read each resource', x: 'It reads each resource in the state from Resource Manager, to notice changes made outside Terraform (drift).' },
+        { self: 1, l: 'diff: + ~ -', x: 'Your files against the refreshed state give the plan: `+` create, `~` change in place, `-/+` destroy and recreate, `-` destroy. A resource that is still in the state but gone from the files is destroyed.' },
+        { f: 1, t: 0, l: 'the plan, saved to tfplan', d: true, x: 'You, or a reviewer on the pull request, read it. Look twice at every `-/+` and `-`.' },
+        { f: 0, t: 1, l: 'terraform apply tfplan', x: 'A saved plan applies exactly as shown, without asking again. If the state changed since the plan was made, Terraform refuses and asks for a new plan.' },
+        { f: 1, t: 3, l: 'PUT, PATCH, DELETE', x: 'The calls go to Resource Manager in dependency order, up to 10 at a time by default.' },
+        { f: 1, t: 2, l: 'save the state, unlock', x: 'The new IDs and attributes are written to the state and the lease is released, so the next plan starts from here.' }
       ] },
-    { k: 'gb', id: 'iac-delete', t: 'Removing something from the file does not remove it from Azure',
+    { k: 'sub', t: 'Write and apply' },
+    { k: 'snip', id: 'iac-file', t: 'A whole configuration', lang: 'tf', code: `
+# main.tf: a storage account for the Shop's invoices
+terraform {
+  required_version = "~> 1.17"
+  required_providers {
+    azurerm = { source = "hashicorp/azurerm", version = "~> 5.16" }
+  }
+}
+
+provider "azurerm" {
+  features {}                    # required, even when empty
+  storage_use_azuread = true     # data-plane calls with Entra ID, no keys
+}                                # subscription: your az login, or ARM_SUBSCRIPTION_ID
+
+variable "env" {
+  type = string
+  validation {
+    condition     = contains(["dev", "prod"], var.env)
+    error_message = "env must be dev or prod."
+  }
+}
+
+resource "azurerm_resource_group" "shop" {
+  name     = "rg-shop-$` + `{var.env}"
+  location = "southeastasia"
+}
+
+resource "azurerm_storage_account" "st" {
+  name                            = "stshop$` + `{var.env}"   # stshopprod
+  resource_group_name             = azurerm_resource_group.shop.name
+  location                        = azurerm_resource_group.shop.location
+  account_tier                    = "Standard"
+  account_replication_type        = var.env == "prod" ? "ZRS" : "LRS"
+  shared_access_key_enabled       = false   # Entra ID only
+  allow_nested_items_to_be_public = false   # no anonymous blobs
+}
+
+output "blob_endpoint" {
+  value = azurerm_storage_account.st.primary_blob_endpoint
+}`,
+      note: '`~> 5.16` accepts 5.16 and any later 5.x, never 6.0. `terraform fmt` lines up the `=` signs, and the HashiCorp Terraform extension for VS Code completes arguments and shows their docs as you type.' },
+    { k: 'snip', id: 'iac-state', t: 'Keep the state in a storage account', lang: 'tf', code: `
+# backend.tf: the state lives in Azure, locked while a plan or apply runs
+terraform {
+  backend "azurerm" {
+    storage_account_name = "stshoptfstate"
+    container_name       = "tfstate"
+    key                  = "shop-prod.tfstate"   # one blob per environment
+    use_azuread_auth     = true                  # Entra ID, not the account key
+  }
+}`,
+      note: 'Create the state account once, with blob versioning and soft delete on. Whoever runs Terraform needs a blob data role on it, such as **Storage Blob Data Contributor**. The state holds every attribute Terraform read, secrets included, so guard it like a secret.',
+      call: { kind: 'trap', text: 'Never commit `terraform.tfstate` or the `.terraform/` folder: list both in `.gitignore`. Do commit `.terraform.lock.hcl`, which pins the exact provider builds.' } },
+    { k: 'snip', id: 'iac-deploy', t: 'Plan, then apply', code: `
+az login                                    # Terraform signs in with this login
+export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
+
+terraform init                              # providers, backend, modules
+terraform fmt -recursive && terraform validate
+terraform plan -var-file=prod.tfvars -out=tfplan
+terraform apply tfplan                      # exactly what the plan showed
+terraform output -raw blob_endpoint
+terraform state list                        # what this state manages`,
+      note: 'In CI the same commands run with OIDC instead of your login (**CICD**). `terraform apply` without a plan file plans again and waits for you to type `yes`.' },
+    { k: 'snip', id: 'iac-params', half: true, t: 'Same files, one variables file per environment', lang: 'tf', code: `
+# variables.tf
+variable "env" { type = string }
+
+variable "location" {
+  type    = string
+  default = "southeastasia"
+}
+
+# prod.tfvars
+env = "prod"`,
+      note: 'Give each environment its own state too: `terraform init -reconfigure -backend-config="key=shop-dev.tfstate"`. A variable with no default must be set, or `plan` stops and asks for it.' },
+    { k: 'snip', id: 'iac-existing', half: true, t: 'Read what exists, split into modules', lang: 'tf', code: `
+data "azurerm_key_vault" "kv" {
+  name                = "kv-shop-$` + `{var.env}"
+  resource_group_name = "rg-shop-$` + `{var.env}"
+}
+
+module "api" {
+  source   = "./modules/container-app"
+  name     = "ca-shop-api"
+  vault_id = data.azurerm_key_vault.kv.id
+}
+
+output "api_principal_id" {
+  value = module.api.principal_id
+}`,
+      note: 'A `data` block reads a resource that something else manages. A module is a folder of `.tf` files with its own variables and outputs.' },
+    { k: 'sub', t: 'Reference' },
+    { k: 'table', id: 'iac-anatomy', t: 'The parts of a configuration', first: 'mono',
+      cols: ['Block', 'What it does', 'Example'],
+      rows: [
+        ['terraform', 'settings: Terraform and provider versions, the backend', '`required_providers { azurerm = {…} }`'],
+        ['provider', 'how to reach Azure; `features {}` is required', '`provider "azurerm" { features {} }`'],
+        ['resource', 'one thing Terraform creates and manages', '`resource "azurerm_storage_account" "st" {…}`'],
+        ['data', 'reads something that already exists', '`data "azurerm_client_config" "me" {}`'],
+        ['variable', 'an input, with a type, a default and checks', '`variable "env" { type = string }`'],
+        ['locals', 'values worked out once and reused', '`locals { prefix = "shop-$' + '{var.env}" }`'],
+        ['module', 'a folder of `.tf` files, local or from the Terraform Registry', '`module "api" { source = "./modules/app" }`'],
+        ['output', 'a value printed after apply, for people and scripts', '`output "url" { value = … }`'],
+        ['count, for_each', 'none, one, or one per item', '`for_each = toset(["orders", "invoices"])`'],
+        ['lifecycle', 'protect a resource, or ignore some changes', '`prevent_destroy = true`, `ignore_changes = [tags]`'],
+        ['moved, removed, import', 'rename, forget or adopt resources without recreating them', '`moved { from = … to = … }`']
+      ] },
+    { k: 'gb', id: 'iac-delete', t: 'Deleting a block destroys the resource', lang: 'tf',
       bad: `
-# Complete mode deletes everything in the group
-# that is not in this file, data included
-az deployment group create -g rg-shop-prod \\
-  -f main.bicep --mode Complete      # ✗`,
+# a "clean-up" deleted the block for stshopprod
+# terraform plan:
+#   - azurerm_storage_account.st will be destroyed
+# Plan: 0 to add, 0 to change, 1 to destroy.
+# apply it, and every invoice is gone        ✗`,
       good: `
-# a stack tracks what it created
-az stack group create --name shop \\
-  -g rg-shop-prod -f main.bicep \\
-  --action-on-unmanage deleteResources \\
-  --deny-settings-mode none          # ✓`,
-      badNote: 'Complete mode also deletes resources someone else deployed into the group.',
-      goodNote: 'Delete a resource from the file and the next stack update deletes it, and only it.' },
-    { k: 'table', id: 'iac-vs', t: 'Bicep, ARM JSON, Terraform or scripts?',
+resource "azurerm_storage_account" "st" {
+  # …
+  lifecycle {
+    prevent_destroy = true   # plan fails instead ✓
+  }
+}`,
+      badNote: 'A change Azure cannot make in place, such as a new `name` or `location`, also shows as `-/+`: destroy, then create.',
+      goodNote: '`prevent_destroy` works only while the block exists. To stop managing a resource but keep it, replace its block with a `removed` block whose `lifecycle` says `destroy = false`.' },
+    { k: 'table', id: 'iac-vs', t: 'Terraform, Bicep or scripts?',
       cols: ['Tool', 'Good at', 'Watch out for'],
       rows: [
-        ['Bicep', 'Azure-only infrastructure; day-zero support for new resource types; no state file', 'Azure only; deletes need a deployment stack'],
-        ['ARM JSON', 'what Bicep compiles to; still read by older tools', 'verbose; write Bicep and let it generate JSON'],
-        ['Terraform', 'one tool across clouds and SaaS (GitHub, Datadog)', 'a state file to store and lock; new Azure features arrive later'],
+        ['Terraform', 'one workflow for Azure, GitHub, DNS and monitoring; `plan` shows every destroy; a large module registry', 'a state file to store, lock and protect; a brand-new Azure property can arrive later'],
+        ['Bicep', 'Azure’s own language; no state file; new resource types on day one', 'Azure only; removing a resource needs a deployment stack'],
         ['az scripts', 'one-off changes, glue in pipelines', 'not repeatable: running twice can fail or duplicate'],
-        ['Aspire, azd', 'app-first: infrastructure generated from the app’s needs', 'you still read and own the Bicep they produce']
+        ['Aspire, azd', 'app-first: infrastructure generated from the app’s needs', 'Aspire generates Bicep; azd runs Terraform in beta'],
+        ['OpenTofu', 'an open-source (MPL) fork of Terraform with the same language', 'Terraform itself is source-available (BSL); features drift apart, so pick one per repository']
       ],
-      call: { kind: 'tip', text: 'Azure Verified Modules (`br/public:avm/res/…`) are Microsoft-maintained Bicep modules with secure defaults. Pin a version and read what they deploy.' } }
+      call: { kind: 'tip', text: 'When azurerm lacks a new property, the `azapi` provider calls the Azure API directly with the same login. Azure Verified Modules (`Azure/avm-res-…/azurerm` in the Terraform Registry) are Microsoft-maintained modules with secure defaults: pin a version and read what they deploy.' } }
   ]
 });
 /*@@FILE sheet/20-identity.js@@*/
@@ -1889,32 +1947,26 @@ az role assignment create \\
   --assignee-object-id "$PRINCIPAL" --assignee-principal-type ServicePrincipal \\
   --role "Storage Blob Data Contributor" --scope "$ST_ID"`,
       note: '`--assignee-principal-type` skips a directory lookup that fails for brand-new identities. Use `User` or `Group` for people.' },
-    { k: 'snip', id: 'rbac-bicep', t: 'Grant a role in Bicep', lang: 'bicep', code: `
-param principalId string                 // id-shop-api's principalId
-
-resource st 'Microsoft.Storage/storageAccounts@2025-06-01' existing = {
-  name: 'stshopprod'
+    { k: 'snip', id: 'rbac-tf', t: 'Grant a role in Terraform', lang: 'tf', code: `
+data "azurerm_storage_account" "st" {
+  name                = "stshopprod"
+  resource_group_name = "rg-shop-prod"
 }
 
-var blobDataContributor = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'   // built-in role ID
-
-resource blobRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  name: guid(st.id, principalId, blobDataContributor)   // same inputs, same name: safe to re-run
-  scope: st
-  properties: {
-    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', blobDataContributor)
-    principalId: principalId
-    principalType: 'ServicePrincipal'
-  }
+resource "azurerm_role_assignment" "api_blob" {
+  scope                            = data.azurerm_storage_account.st.id
+  role_definition_name             = "Storage Blob Data Contributor"
+  principal_id                     = azurerm_user_assigned_identity.api.principal_id
+  skip_service_principal_aad_check = true   # a new identity: skip the directory lookup
 }`,
-      note: 'Built-in roles have fixed IDs in every tenant: `az role definition list --name "Storage Blob Data Contributor" --query [0].name -o tsv`.' },
+      note: 'Terraform gives the assignment a random GUID name and keeps it in the state, so applying again changes nothing. `role_definition_id` takes the role’s fixed ID instead of its name.' },
     { k: 'table', id: 'rbac-roles', t: 'Roles you will use most',
       cols: ['Role', 'Lets you', 'Give it to'],
       rows: [
         ['Owner', 'everything, including granting roles', 'a few admins, ideally just in time through Privileged Identity Management (PIM)'],
         ['Contributor', 'create, change and delete resources; no role grants, no data in data-plane services', 'deployment pipelines, on their resource group'],
         ['Reader', 'see resources and their settings', 'the whole team'],
-        ['Role Based Access Control Administrator', 'grant roles, optionally limited to a list of roles', 'pipelines whose Bicep creates role assignments'],
+        ['Role Based Access Control Administrator', 'grant roles, optionally limited to a list of roles', 'pipelines whose Terraform creates role assignments'],
         ['Storage Blob Data Reader, Contributor', 'read; read and write blobs', 'apps'],
         ['Key Vault Secrets User, Officer', 'read secrets; manage secrets', 'apps; people and pipelines'],
         ['App Configuration Data Reader', 'read keys and feature flags', 'apps'],
@@ -1927,7 +1979,7 @@ resource blobRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
       note: 'Cosmos DB and Azure SQL keep their own data permissions: Cosmos DB data roles (**COSMOS**) and database users (**SQL**).' },
     { k: 'widget', id: 'rbac-why', w: 'picker', t: 'Why do I get a 403?', prompt: 'I see', watch: 'Why:',
       items: [
-        { need: 'AuthorizationFailed from az, Bicep or the portal', use: 'A control-plane role is missing', code: `az role assignment list --assignee "$ME" --all -o table`, why: 'Your identity lacks a role such as Contributor at that scope. The message names the action and the scope it needed.' },
+        { need: 'AuthorizationFailed from az, Terraform or the portal', use: 'A control-plane role is missing', code: `az role assignment list --assignee "$ME" --all -o table`, why: 'Your identity lacks a role such as Contributor at that scope. The message names the action and the scope it needed.' },
         { need: 'AuthorizationPermissionMismatch from Storage', use: 'A data role is missing', code: `az role assignment create --assignee-object-id "$PRINCIPAL" \\
   --assignee-principal-type ServicePrincipal \\
   --role "Storage Blob Data Reader" --scope "$ST_ID"`, why: 'Owner and Contributor do not include reading blobs with Entra ID. Grant a Storage Blob Data role.' },
@@ -2035,7 +2087,7 @@ az role assignment create \\
   --assignee-principal-type ServicePrincipal \\
   --role "Key Vault Secrets User" \\
   --scope "$KV_ID"                    # ✓`,
-      goodNote: 'From control-plane API 2026-02-01 new vaults use RBAC unless told otherwise. Templates and tools on older Key Vault API versions stop working on 27 Feb 2027: use Azure CLI 2.90 or later and `Microsoft.KeyVault/vaults@2026-02-01` in Bicep.' },
+      goodNote: 'From control-plane API 2026-02-01 new vaults use RBAC unless told otherwise. Templates and tools on older Key Vault API versions stop working on 27 Feb 2027: use Azure CLI 2.90 or later. In Terraform, azurerm 5 makes every vault set `rbac_authorization_enabled`.' },
     { k: 'table', id: 'kv-what', t: 'Secrets, keys or certificates?',
       cols: ['Object', 'Holds', 'Typical use'],
       rows: [
@@ -2126,7 +2178,7 @@ public OrdersService(
       cols: ['Kind of setting', 'Put it in', 'Why'],
       rows: [
         ['defaults that ship with the code', '`appsettings.json`', 'versioned and reviewed with the code'],
-        ['endpoints and names your infrastructure creates', 'app settings or environment variables set by Bicep', 'they change with the environment, not at runtime'],
+        ['endpoints and names your infrastructure creates', 'app settings or environment variables set by Terraform', 'they change with the environment, not at runtime'],
         ['shared settings you change without a deploy', 'App Configuration', 'one place for many apps, with history and labels'],
         ['feature flags', 'App Configuration', 'flip at runtime, roll out gradually'],
         ['secrets', 'Key Vault, referenced from App Configuration or app settings', 'access-controlled, audited, rotatable'],
@@ -2467,53 +2519,75 @@ az containerapp show -n ca-shop-api -g rg-shop-prod --query properties.configura
 # a first try: builds the image, creates the environment and the app
 az containerapp up -n ca-shop-api -g rg-shop-dev -l southeastasia \\
   --source ./src/Shop.Api --ingress external --target-port 8080`,
-      note: 'With `--source`, a Dockerfile is used if present; otherwise a buildpack builds the image. Use Bicep or azd for anything you will keep.' },
-    { k: 'snip', id: 'aca-bicep', t: 'A container app in Bicep', lang: 'bicep', code: `
-resource api 'Microsoft.App/containerApps@2026-01-01' = {
-  name: 'ca-shop-api'
-  location: location
-  identity: { type: 'UserAssigned', userAssignedIdentities: { '$` + `{uai.id}': {} } }
-  properties: {
-    managedEnvironmentId: env.id
-    configuration: {
-      ingress: { external: true, targetPort: 8080 }
-      registries: [{ server: 'crshopprod.azurecr.io', identity: uai.id }]
-      secrets: [{
-        name: 'stripe-key'
-        keyVaultUrl: '$` + `{kv.properties.vaultUri}secrets/Stripe--ApiKey'
-        identity: uai.id
-      }]
-    }
-    template: {
-      containers: [{
-        name: 'api'
-        image: 'crshopprod.azurecr.io/shop-api:$` + `{imageTag}'
-        resources: { cpu: json('0.5'), memory: '1Gi' }
-        env: [
-          { name: 'AZURE_CLIENT_ID', value: uai.properties.clientId }
-          { name: 'Stripe__ApiKey', secretRef: 'stripe-key' }
-        ]
-      }]
-      scale: { minReplicas: 1, maxReplicas: 10 }
+      note: 'With `--source`, a Dockerfile is used if present; otherwise a buildpack builds the image. Use Terraform or azd for anything you will keep.' },
+    { k: 'snip', id: 'aca-tf', t: 'A container app in Terraform', lang: 'tf', code: `
+resource "azurerm_container_app" "api" {
+  name                         = "ca-shop-api"
+  resource_group_name          = azurerm_resource_group.shop.name
+  container_app_environment_id = azurerm_container_app_environment.cae.id
+  revision_mode                = "Single"
+
+  identity {
+    type         = "UserAssigned"
+    identity_ids = [azurerm_user_assigned_identity.api.id]
+  }
+  registry {
+    server   = "crshopprod.azurecr.io"
+    identity = azurerm_user_assigned_identity.api.id    # AcrPull, no password
+  }
+  secret {
+    name                = "stripe-key"
+    key_vault_secret_id = "$` + `{azurerm_key_vault.kv.vault_uri}secrets/Stripe--ApiKey"
+    identity            = azurerm_user_assigned_identity.api.id
+  }
+  ingress {
+    external_enabled = true
+    target_port      = 8080
+    traffic_weight {
+      latest_revision = true
+      percentage      = 100
     }
   }
-}` },
-    { k: 'sub', t: 'Scale and release' },
-    { k: 'snip', id: 'aca-rule', t: 'Scale a worker on queue length', lang: 'bicep', code: `
-// ca-shop-worker's template: one replica per 20 waiting messages, none when the queue is empty
-scale: {
-  minReplicas: 0
-  maxReplicas: 10
-  rules: [{
-    name: 'orders-queue'
-    custom: {
-      type: 'azure-servicebus'                     // a KEDA scaler
-      metadata: { namespace: 'sbns-shop-prod', queueName: 'orders', messageCount: '20' }
-      identity: uai.id                             // KEDA reads the queue as id-shop-api
+  template {
+    min_replicas = 1
+    max_replicas = 10
+    container {
+      name   = "api"
+      image  = "crshopprod.azurecr.io/shop-api:$` + `{var.image_tag}"
+      cpu    = 0.5
+      memory = "1Gi"
+      env {
+        name  = "AZURE_CLIENT_ID"
+        value = azurerm_user_assigned_identity.api.client_id
+      }
+      env {
+        name        = "Stripe__ApiKey"
+        secret_name = "stripe-key"            # the Key Vault secret above
+      }
     }
-  }]
+  }
 }`,
-      note: 'The identity needs **Azure Service Bus Data Owner** on the namespace for KEDA to read the message count. Other scalers: `azure-queue`, `azure-eventhub`, `redis`, `cron`, `http`.' },
+      note: '`cpu` and `memory` must be a valid pair, such as 0.5 and `1Gi`. `revision_mode = "Multiple"` keeps old revisions running for traffic splits.' },
+    { k: 'sub', t: 'Scale and release' },
+    { k: 'snip', id: 'aca-rule', t: 'Scale a worker on queue length', lang: 'tf', code: `
+# in ca-shop-worker: one replica per 20 waiting messages, none when the queue is empty
+template {
+  min_replicas = 0
+  max_replicas = 10
+
+  custom_scale_rule {
+    name             = "orders-queue"
+    custom_rule_type = "azure-servicebus"        # a KEDA scaler
+    metadata = {
+      namespace    = "sbns-shop-prod"
+      queueName    = "orders"
+      messageCount = "20"
+    }
+    identity_id = azurerm_user_assigned_identity.api.id   # KEDA reads the queue as id-shop-api
+  }
+  # container { … }
+}`,
+      note: 'The identity needs **Azure Service Bus Data Owner** on the namespace for KEDA to read the message count. Other rule blocks: `azure_queue_scale_rule`, `http_scale_rule`, `tcp_scale_rule`; any KEDA scaler works as a custom rule.' },
     { k: 'snip', id: 'aca-revisions', t: 'Split traffic between revisions', code: `
 az containerapp revision set-mode -n ca-shop-api -g rg-shop-prod --mode multiple
 az containerapp update -n ca-shop-api -g rg-shop-prod \\
@@ -3163,27 +3237,35 @@ az role assignment create --assignee-object-id "$PRINCIPAL" --assignee-principal
   --role "Cognitive Services OpenAI User" \\
   --scope "$(az cognitiveservices account show -n ai-shop-prod -g rg-shop-prod --query id -o tsv)"`,
       note: 'The custom domain gives the resource its own host name, which Entra ID tokens require. `az cognitiveservices account list-models -n ai-shop-prod -g rg-shop-prod` lists what you can deploy there.' },
-    { k: 'snip', id: 'ai-bicep', t: 'The same in Bicep', lang: 'bicep', code: `
-resource ai 'Microsoft.CognitiveServices/accounts@2026-03-01' = {
-  name: 'ai-shop-prod'
-  location: 'swedencentral'
-  kind: 'AIServices'
-  sku: { name: 'S0' }
-  identity: { type: 'SystemAssigned' }
-  properties: {
-    customSubDomainName: 'ai-shop-prod'    // needed for Entra ID tokens
-    disableLocalAuth: true                 // no API keys
-    allowProjectManagement: true           // Foundry projects
+    { k: 'snip', id: 'ai-tf', t: 'The same in Terraform', lang: 'tf', code: `
+resource "azurerm_cognitive_account" "ai" {
+  name                       = "ai-shop-prod"
+  location                   = "swedencentral"
+  resource_group_name        = azurerm_resource_group.shop.name
+  kind                       = "AIServices"
+  sku_name                   = "S0"
+  custom_subdomain_name      = "ai-shop-prod"   # needed for Entra ID tokens
+  local_auth_enabled         = false            # no API keys
+  project_management_enabled = true             # Foundry projects
+
+  identity {
+    type = "SystemAssigned"
   }
 }
 
-resource chat 'Microsoft.CognitiveServices/accounts/deployments@2026-03-01' = {
-  parent: ai
-  name: 'chat'
-  sku: { name: 'GlobalStandard', capacity: 50 }
-  properties: {
-    model: { format: 'OpenAI', name: 'gpt-5.5', version: '2026-04-24' }
-    versionUpgradeOption: 'OnceNewDefaultVersionAvailable'
+resource "azurerm_cognitive_deployment" "chat" {
+  name                   = "chat"
+  cognitive_account_id   = azurerm_cognitive_account.ai.id
+  version_upgrade_option = "OnceNewDefaultVersionAvailable"
+
+  model {
+    format  = "OpenAI"
+    name    = "gpt-5.5"
+    version = "2026-04-24"
+  }
+  sku {
+    name     = "GlobalStandard"
+    capacity = 50                               # thousands of tokens per minute
   }
 }` },
     { k: 'table', id: 'ai-types', t: 'Deployment types',
@@ -3677,21 +3759,34 @@ window.NCS.push({
   <on-error><base /></on-error>
 </policies>`,
       note: '`<base />` runs the policy of the enclosing scope (product, then global) at that point. `@(…)` is a C# policy expression.' },
-    { k: 'snip', id: 'apim-create', t: 'Create a v2 instance and import an API', lang: 'bicep', code: `
-resource apim 'Microsoft.ApiManagement/service@2024-05-01' = {
-  name: 'apim-shop-prod'
-  location: location
-  sku: { name: 'StandardV2', capacity: 1 }
-  identity: { type: 'SystemAssigned' }
-  properties: {
-    publisherName: 'Shop'
-    publisherEmail: 'ops@shop.example'
+    { k: 'snip', id: 'apim-create', t: 'Create a v2 instance and import an API', lang: 'tf', code: `
+resource "azurerm_api_management" "apim" {
+  name                = "apim-shop-prod"
+  location            = azurerm_resource_group.shop.location
+  resource_group_name = azurerm_resource_group.shop.name
+  publisher_name      = "Shop"
+  publisher_email     = "ops@shop.example"
+  sku_name            = "StandardV2_1"          # tier_units
+
+  identity {
+    type = "SystemAssigned"
   }
 }
-// then import the API from its OpenAPI document:
-//   az apim api import -g rg-shop-prod --service-name apim-shop-prod --api-id orders --path orders \\
-//     --specification-format OpenApi --specification-url https://<api-host>/openapi/v1.json`,
-      note: 'The `az apim create` command does not offer the v2 tiers yet, so create the instance in Bicep. A v2 instance is ready in minutes rather than the hour the classic tiers take.' },
+
+resource "azurerm_api_management_api" "orders" {
+  name                = "orders"
+  resource_group_name = azurerm_resource_group.shop.name
+  api_management_name = azurerm_api_management.apim.name
+  revision            = "1"
+  path                = "orders"
+  protocols           = ["https"]
+
+  import {
+    content_format = "openapi+json-link"
+    content_value  = "https://$` + `{azurerm_container_app.api.ingress[0].fqdn}/openapi/v1.json"
+  }
+}`,
+      note: 'The `az apim create` command does not offer the v2 tiers yet; Terraform does (`BasicV2`, `StandardV2`, `PremiumV2`). A v2 instance is ready in minutes rather than the hour the classic tiers take.' },
     { k: 'table', id: 'apim-terms', t: 'The building blocks',
       cols: ['Term', 'What it is'],
       rows: [
@@ -3857,13 +3952,13 @@ window.NCS.push({
         { f: 0, t: 2, l: 'azure/login: exchange it', x: '`azure/login@v3` sends the GitHub token to Entra ID as proof for the app registration `gh-shop-deploy-prod`.' },
         { self: 2, l: 'issuer, subject, audience?', x: 'Entra ID looks for a federated credential on that app with issuer `https://token.actions.githubusercontent.com`, the same subject, and audience `api://AzureADTokenExchange`. A pull request from a fork has a different subject and is refused.' },
         { f: 2, t: 0, l: 'Azure access token', d: true, x: 'It returns an ordinary access token for the app’s service principal.' },
-        { f: 0, t: 3, l: 'az, Bicep, deploy', x: 'Every `az` command in the job now runs as that service principal, limited to its role assignments, such as Contributor on `rg-shop-prod`.' }
+        { f: 0, t: 3, l: 'az, terraform, deploy', x: 'Every `az` command in the job now runs as that service principal, limited to its role assignments, such as Contributor on `rg-shop-prod`. Terraform with `ARM_USE_OIDC=true` makes the same exchange itself.' }
       ] },
     { k: 'dg', id: 'cicd-flow', t: 'Build once, promote the same image',
       cap: '**One artifact all the way:** the image tagged with the commit SHA goes to dev, passes smoke tests, waits for an approval, and is deployed to prod unchanged.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 90, minw: 560,
         nodes: [
-          { id: 'pr', x: 0, y: 0, w: 120, l: 'Pull request', sub: 'build, test, what-if', k: 'a' },
+          { id: 'pr', x: 0, y: 0, w: 120, l: 'Pull request', sub: 'build, test, plan', k: 'a' },
           { id: 'img', x: 1, y: 0, w: 120, l: 'shop-api:<sha>', sub: 'built on merge, in ACR', s: 'stack', k: 's' },
           { id: 'dev', x: 2, y: 0, w: 120, l: 'Deploy dev', sub: 'automatic', k: 'g' },
           { id: 'smoke', x: 3, y: 0, w: 120, l: 'Smoke tests', sub: 'health, key paths', k: 'g' },
@@ -3884,7 +3979,7 @@ az ad app federated-credential create --id "$APP_ID" --parameters '{
 }'
 az role assignment create --assignee "$APP_ID" --role Contributor \\
   --scope "$(az group show -n rg-shop-prod --query id -o tsv)"`,
-      note: 'Contributor cannot create role assignments. If your Bicep grants roles, also give the pipeline **Role Based Access Control Administrator**, limited to the roles it hands out. A user-assigned managed identity with a federated credential works the same way.' },
+      note: 'Contributor cannot create role assignments. If your Terraform grants roles, also give the pipeline **Role Based Access Control Administrator**, limited to the roles it hands out, and a blob data role on the state account. A user-assigned managed identity with a federated credential works the same way.' },
     { k: 'snip', id: 'cicd-gh', t: 'A workflow that tests, builds and deploys', lang: 'yaml', code: `
 name: deploy
 on:
@@ -3911,6 +4006,26 @@ jobs:
           az containerapp update -n ca-shop-api -g rg-shop-prod \\
             --image crshopprod.azurecr.io/shop-api:$` + `{{ github.sha }}`,
       note: 'Client, tenant and subscription IDs are not secrets, so they can live in repository variables. Use separate app registrations, and so separate subjects, for dev and prod.' },
+    { k: 'snip', id: 'cicd-tf', t: 'Terraform in a workflow, signed in with OIDC', lang: 'yaml', code: `
+jobs:
+  infra:
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions: { id-token: write, contents: read }
+    env:
+      ARM_USE_OIDC: "true"                    # provider and backend ask GitHub for tokens
+      ARM_CLIENT_ID: $` + `{{ vars.AZURE_CLIENT_ID }}
+      ARM_TENANT_ID: $` + `{{ vars.AZURE_TENANT_ID }}
+      ARM_SUBSCRIPTION_ID: $` + `{{ vars.AZURE_SUBSCRIPTION_ID }}
+    defaults: { run: { working-directory: infra } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: 1.17.3 }
+      - run: terraform init -backend-config="key=shop-prod.tfstate"
+      - run: terraform plan -var-file=prod.tfvars -var="image_tag=$` + `{{ github.sha }}" -out=tfplan
+      - run: terraform apply tfplan`,
+      note: 'The same federated credential works. The provider and the backend find GitHub’s token endpoint on their own (`ACTIONS_ID_TOKEN_REQUEST_URL`), so the job needs no `azure/login` step. Run the plan on pull requests too, so reviewers see it before the merge.' },
     { k: 'table', id: 'cicd-subject', t: 'Subjects for common triggers', first: 'mono',
       cols: ['The job runs for', 'Subject in the federated credential'],
       rows: [
@@ -3947,8 +4062,9 @@ steps:
       scriptType: bash
       scriptLocation: inlineScript
       inlineScript: |
-        az deployment group create -g rg-shop-prod -p infra/main.prod.bicepparam
-        az acr build -r crshopprod -t shop-api:$(Build.BuildId) src/Shop.Api`,
+        az acr build -r crshopprod -t shop-api:$(Build.BuildId) src/Shop.Api
+        az containerapp update -n ca-shop-api -g rg-shop-prod \\
+          --image crshopprod.azurecr.io/shop-api:$(Build.BuildId)`,
       note: 'Choose “Workload identity federation (automatic)” when you create the service connection, and Azure DevOps creates the identity and its federated credential. Existing secret-based connections can be converted in place.' }
   ]
 });
@@ -4307,33 +4423,30 @@ window.NCS.push({
           { id: 'net', x: 2, y: 2, l: 'Network extras', sub: 'NAT, private endpoints, Front Door', k: 'w' }
         ],
         edges: [{ f: 'on', t: 'bill', k: 'b' }, { f: 'use', t: 'bill', k: 'g' }, { f: 'data', t: 'bill' }, { f: 'logs', t: 'bill' }, { f: 'net', t: 'bill' }] } },
-    { k: 'snip', id: 'cost-budget', t: 'A budget with alerts, in Bicep', lang: 'bicep', code: `
-resource budget 'Microsoft.Consumption/budgets@2023-11-01' = {
-  name: 'budget-shop-prod'
-  properties: {
-    category: 'Cost'
-    amount: 500                            // per month, in the billing currency
-    timeGrain: 'Monthly'
-    timePeriod: { startDate: '2026-12-01' }
-    notifications: {
-      actual80: {
-        enabled: true
-        operator: 'GreaterThan'
-        threshold: 80
-        thresholdType: 'Actual'
-        contactEmails: ['loc@shop.example']
-      }
-      forecast100: {
-        enabled: true
-        operator: 'GreaterThan'
-        threshold: 100
-        thresholdType: 'Forecasted'        // warns before you get there
-        contactEmails: ['loc@shop.example']
-      }
-    }
+    { k: 'snip', id: 'cost-budget', t: 'A budget with alerts, in Terraform', lang: 'tf', code: `
+resource "azurerm_consumption_budget_resource_group" "shop" {
+  name              = "budget-shop-prod"
+  resource_group_id = azurerm_resource_group.shop.id
+  amount            = 500                     # per month, in the billing currency
+  time_grain        = "Monthly"
+
+  time_period {
+    start_date = "2026-12-01T00:00:00Z"
+  }
+  notification {
+    operator       = "GreaterThan"
+    threshold      = 80
+    threshold_type = "Actual"
+    contact_emails = ["loc@shop.example"]
+  }
+  notification {
+    operator       = "GreaterThan"
+    threshold      = 100
+    threshold_type = "Forecasted"             # warns before you get there
+    contact_emails = ["loc@shop.example"]
   }
 }`,
-      note: 'Deployed with the resource group’s template, this budget covers that group. A budget only warns; it never stops resources.' },
+      note: 'This budget covers the resource group. A budget only warns; it never stops resources.' },
     { k: 'snip', id: 'cost-tags', t: 'Tag resources and find the untagged', code: `
 az tag update --resource-id "$(az group show -n rg-shop-prod --query id -o tsv)" \\
   --operation merge --tags env=prod app=shop owner=loc costcenter=retail
