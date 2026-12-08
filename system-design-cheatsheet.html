@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>System Design Interview Cheatsheet</title>
+<meta name="claude:search" content="A system design interview cheatsheet: one long reference page of cards in sections, from the 45-minute framework, latency numbers and estimation to building blocks, patterns such as caching, messaging and micro-frontends, production concerns and more than 50 worked case studies. Readers search, filter by depth, use a task finder or reading paths, toggle two-state diagrams and step-by-step walkthroughs, and copy code samples. A study guide and quick reference for engineers preparing for design rounds.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -654,7 +655,7 @@ button.ver[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent-fill)}
     <div class="empty" id="empty" hidden>No card matches that search at this depth. Try a case study (“crawler”), a pattern (“saga”) or a number (“429”), or set Depth to All.</div>
 
     <footer class="foot">
-      <p>The System Design Interview Cheatsheet: <span id="foot-count"></span>. Latency, throughput and size figures are rounded orders of magnitude from widely cited references, for estimates on a whiteboard, not for capacity plans. Numbers in the worked case studies are assumptions chosen to size the design; the real-system rows link to their sources, read in November 2026. Cloud prices and product names checked in October 2026.</p>
+      <p>The System Design Interview Cheatsheet: <span id="foot-count"></span>. Latency, throughput and size figures are rounded orders of magnitude from widely cited references, for estimates on a whiteboard, not for capacity plans. Numbers in the worked case studies are assumptions chosen to size the design; the real-system rows link to their sources, read in November and December 2026. Cloud prices and product names checked in October 2026; micro-frontend tools in December 2026.</p>
       <p>Companions in this library: the <a href="dotnet-cheatsheet.html">.NET Cheatsheet</a> for the code behind these patterns, the <a href="sql-server-cheatsheet.html">SQL Server</a>, <a href="docker-kubernetes-cheatsheet.html">Docker &amp; Kubernetes</a>, <a href="react-javascript-cheatsheet.html">React &amp; JavaScript</a> and <a href="angular-cheatsheet.html">Angular</a> cheatsheets, and <a href="failure-modes-and-fixes.html">Failure Modes &amp; Fixes</a> for production bugs.</p>
     </footer>
   </main>
@@ -1137,6 +1138,23 @@ window.SDI_TERMS = [
     { t: 'Pre-signed URL', a: ['presigned URL', 'SAS'], m: 'A short-lived URL signed by your server that lets a client upload or download one object directly. Azure calls it a SAS.', s: 'pat-blob' },
     { t: 'PCI', x: 'PCI DSS, the card industry’s security standard', m: 'Rules for anyone who handles card numbers. Letting the provider collect them keeps you mostly out of scope.', s: 'txn-pay' },
     { t: 'FIX', x: 'Financial Information eXchange', m: 'The standard protocol brokers and exchanges use to send orders and receive execution reports.', s: 'txn-broker' }
+  ] },
+  { id: 'fe', rows: [
+    { t: 'Micro-frontend', a: ['MFE'], tip: false, m: 'A part of a web app that one team builds, tests and deploys on its own; an app shell joins the parts into one page.', s: 'mfe-when' },
+    { t: 'App shell', a: ['host app'], m: 'The small app that loads first: it owns sign-in, top-level routes and layout, and loads each team’s micro-frontend.', s: 'mfe-split' },
+    { t: 'Conway’s law', m: 'Systems end up shaped like the teams that build them, so draw the frontend split along team lines.', s: 'mfe-when' },
+    { t: 'Module Federation', m: 'A bundler feature (webpack, Rspack, Vite) that loads code another team deployed, at run time, and shares one copy of libraries such as React.', s: 'mfe-mf' },
+    { t: 'Native Federation', m: 'The Module Federation model built on browser standards, ES modules and import maps. The usual choice for Angular.', s: 'mfe-nf' },
+    { t: 'Shared singleton', a: ['singleton'], m: 'A library loaded once for the whole page, such as React or Angular. Two copies would break hooks, dependency injection and shared state.', s: 'mfe-share' },
+    { t: 'Version map', m: 'A small JSON file that maps each micro-frontend to the URL of its live version. Move an entry to release or roll back.', s: 'mfe-deploy' },
+    { t: 'Import map', m: 'A `<script type="importmap">` block that tells the browser which URL to load for a bare module name such as `react`.', s: 'mfe-compose' },
+    { t: 'single-spa', m: 'A small router that mounts and unmounts whole apps, in any framework, as the URL changes.', s: 'mfe-compose' },
+    { t: 'ESI', x: 'Edge Side Includes', a: ['SSI'], m: 'A tag in HTML that a CDN or proxy replaces with another fragment’s HTML before the page leaves. SSI (server side includes) does the same in a web server such as NGINX.', s: 'mfe-compose' },
+    { t: 'Multi-Zones', m: 'Next.js’s way to split one domain by path into separate apps. Moving between zones reloads the page.', s: 'mfe-compose' },
+    { t: 'Web Component', a: ['custom element'], m: 'A browser-native custom HTML tag, such as `<product-reviews>`, that any framework can render; it talks through attributes and events.', s: 'mfe-compose' },
+    { t: 'Shadow DOM', m: 'A private part of a custom element’s page structure: outside styles don’t reach in, and its own styles don’t leak out.', s: 'mfe-share' },
+    { t: 'Error boundary', m: 'A React component that catches an error while its children load or render, and shows a fallback instead of a blank page.', s: 'mfe-fail' },
+    { t: 'Core Web Vitals', a: ['LCP', 'INP', 'CLS'], m: 'Google’s three page-experience measures: LCP (main content shown), INP (response to input) and CLS (layout shift).', s: 'mfe-run' }
   ] },
   { id: 'edge', rows: [
     { t: 'CDN', x: 'content delivery network', m: 'Caches close to users that serve static and cacheable content.', s: 'blk-parts' },
@@ -2990,7 +3008,7 @@ window.SDI.push({
       ['Strangler fig', 'Replacing a legacy system safely', 'Route one feature at a time to the new code'],
       ['Anti-corruption layer', 'A legacy model leaking into new code', 'Translate at the boundary'],
       ['Sidecar or service mesh', 'mTLS, retries and telemetry in every service', 'Platform concern, not app code'],
-      ['Micro-frontends', 'Many teams owning one UI', 'Each team ships its part of the page']
+      ['Micro-frontends', 'Many teams owning one UI', 'Each team ships its part of the page ([[mfe-when|when it pays]])']
     ] },
 
     { k: 'call', kind: 'key', text: 'Microservices trade in-process calls for network calls: each hop adds latency, a failure mode and a deploy. Name the team or scaling problem a split solves before you draw it.' },
@@ -3054,6 +3072,296 @@ window.SDI.push({
       ['Warehouse (OLAP)', 'Columns, modeled', 'Big scans and aggregates', 'Snowflake, BigQuery, Redshift, Fabric'],
       ['Data lake', 'Raw files in object storage', 'Anything; schema on read', 'S3 or ADLS with Parquet'],
       ['Lakehouse', 'Open table formats on the lake', 'Warehouse-style SQL over ACID tables', 'Delta Lake, Apache Iceberg']
+    ] }
+  ]
+});
+
+window.SDI.push({
+  id: 'mfe', code: 'MFE', grp: 'Patterns', name: 'Micro-frontends',
+  blurb: 'Split one web app by business area, so each team builds, tests and ships its part alone, and a small app shell joins the parts into one page. It is microservices for the frontend, with the same deal: team independence, paid for with more moving parts. Reach for it when teams block each other, not for speed.',
+  blocks: [
+    { k: 'sub', t: 'Decide and split', d: 'Whether to split the frontend at all, and where the lines go.' },
+
+    { k: 'table', id: 'mfe-when', t: 'One app, a modular monolith or micro-frontends?', v: 'Must know',
+      lead: 'Micro-frontends fix a people problem: many teams queuing behind one release. They rarely make a site faster.',
+      cols: ['Option', 'Fits when', 'Costs'], rows: [
+      ['One app', 'One or two teams; shipping everything together is fine', 'Builds and tests slow down as it grows; every change waits for the same release'],
+      ['Modular monolith', 'Several teams, and one release a day is enough. One repo (Nx, Turborepo) with lint rules on imports between modules', 'Still one build and one deploy; the boundaries hold only while the lint rules do'],
+      ['Micro-frontends', 'Many teams, each owning a business area end to end, need to ship on their own schedule', 'An app shell and a team to own it, rules for shared library versions, more JavaScript, harder debugging and testing'],
+      ['Micro-frontends for a migration', 'Replacing a legacy frontend one route at a time: the [[style-patterns|strangler fig]]', 'Two stacks run side by side until the last route moves']
+    ], note: 'Weak reasons: “it’s modern”, letting each team pick a framework, or page speed. Split where the teams split: Conway’s law holds for frontends too.' },
+
+    { k: 'dg', id: 'mfe-split', t: 'Split by page or within a page', v: 'Must know', seg: ['By page', 'Within a page'], neutral: true,
+      kw: 'micro-frontends vertical split horizontal split page fragment app shell route team ownership one app at a time',
+      capB: '**Vertical: one micro-frontend per page or URL prefix.** The app shell reads the URL and loads one team’s app, so a page never mixes two teams’ deploys. It feels like an ordinary single-page app, so start here.',
+      capF: '**Horizontal: several micro-frontends on one page.** The shell lays out boxes that five teams own. Ownership is finer, but the page now depends on five deploys, and the boxes must agree on events, styles and load order. Keep the boxes few and large.',
+      b: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 84, minw: 540,
+        nodes: [
+          { id: 'br', x: 0, y: 1, l: 'shop.com/cart', sub: 'the URL decides', s: 'browser', w: 132 },
+          { id: 'sh', x: 1, y: 1, l: 'App shell', sub: 'sign-in, routes, layout', k: 'a', w: 132 },
+          { id: 'cat', x: 3, y: 0, l: 'Catalog app', sub: '/ and /products/*', k: 'm', w: 150 },
+          { id: 'chk', x: 3, y: 1, l: 'Checkout app', sub: '/cart, /checkout/*', k: 'g', w: 150 },
+          { id: 'acc', x: 3, y: 2, l: 'Account app', sub: '/account/*', k: 'm', w: 150 }
+        ],
+        edges: [{ f: 'br', t: 'sh' }, { f: 'sh', t: 'chk', l: 'loads only this one', k: 'g' }, { f: 'sh', t: 'cat', d: true, k: 'm' }, { f: 'sh', t: 'acc', d: true, k: 'm' }] },
+      f: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 80, minw: 540,
+        groups: [{ n: ['hdr', 'pd', 'buy', 'rev', 'rec'], l: 'App shell lays out /products/42', k: 'a' }],
+        nodes: [
+          { id: 'hdr', x: 1, y: 0, l: 'Header, search, mini cart', sub: 'platform team', w: 626 },
+          { id: 'pd', x: 0, y: 1, l: 'Product details', sub: 'catalog team', w: 186 },
+          { id: 'buy', x: 1, y: 1, l: 'Buy box', sub: 'checkout team', k: 'g', w: 186 },
+          { id: 'rev', x: 0.5, y: 2, l: 'Reviews', sub: 'reviews team', w: 406 },
+          { id: 'rec', x: 2, y: 1.5, l: 'Recommendations', sub: 'discovery team', w: 186, h: 126 }
+        ],
+        edges: [{ f: 'buy', t: 'hdr', l: 'event: item added', k: 'w', d: true, lx: 68, lw: 130 }] } },
+
+    { k: 'gb', id: 'mfe-answer', t: 'Answering “should we use micro-frontends?”', v: 'Common', lang: 'text', bad: `
+"Yes: micro-frontends with Module Federation.               ✗
+ Each team picks its own framework, deploys become
+ independent, and the site gets faster."`,
+      badNote: 'A tool before the problem, a speed claim that federation usually reverses, and three frameworks on one page.',
+      good: `
+1. Ask: how many teams, how often each must ship,           ✓
+   and what blocks them today?
+2. One or two teams: one app with enforced module
+   boundaries. Stop there.
+3. Many teams, each owning a business area: split by
+   URL first (catalog, checkout, account).
+4. One app shell (sign-in, routes, layout), one framework
+   version, one design system, events between teams.
+5. Versioned files and a version map, so each team
+   releases and rolls back alone.
+6. Costs I accept: more JavaScript, a platform team,
+   harder end-to-end tests.`,
+      goodNote: 'Problem first, then the smallest split that solves it, then the costs: the order that scores ([[flow-score|how it is scored]]).' },
+
+    { k: 'sub', t: 'Join the parts', d: 'Where the parts come together: at build time, on the server or edge, or in the browser.' },
+
+    { k: 'table', id: 'mfe-compose', t: 'Where the parts are joined', v: 'Must know',
+      lead: 'Decide by the first page view. If it must be fast and found by search engines, join on the server or at the edge. If the app sits behind a sign-in, joining in the browser is simpler.',
+      cols: ['Join at', 'How', 'Good for', 'Costs'], rows: [
+      ['Build time', 'Each team publishes an npm package; the shell installs them and ships one bundle', 'Simple and fast; one version of everything', 'Not independent: a change ships only when the shell rebuilds and deploys'],
+      ['Server or edge', 'The server or CDN fetches each team’s HTML and stitches the page: SSI in NGINX, ESI in Varnish or Akamai, or a composition service. Next.js Multi-Zones send whole paths to separate apps', 'Fast first paint and SEO; content shows before JavaScript runs', 'A composition layer to run; interactive parts still need client code; moving between zones reloads the page'],
+      ['Browser, at run time', 'The shell downloads each team’s code by URL: Module Federation (webpack, Rspack, Vite), Native Federation (Angular), or import maps with single-spa', 'Independent deploys; one shared copy of React or Angular; smooth navigation', 'More JavaScript, a chain of downloads, version rules for shared libraries'],
+      ['Web Components', 'Each team ships a custom element, such as `<product-reviews sku="42">`, loaded in any of the ways above', 'A contract any framework can use: attributes in, events out', 'Server rendering is harder; each framework inside an element adds weight'],
+      ['iframes', 'Each part is a separate page inside a frame', 'Full isolation of code, styles and crashes; untrusted or legacy parts', 'Heavy; awkward sizing, focus and deep links; poor for SEO and accessibility']
+    ] },
+
+    { k: 'dg', id: 'mfe-load', t: 'What loads, in order, when a remote opens', v: 'Common',
+      kw: 'micro-frontend loading waterfall remoteEntry mf-manifest version map preload preloadRemote shared react singleton performance',
+      cap: '**Four downloads in a row before the cart’s code runs:** the page, the version map, the remote’s manifest, then its code, each waiting for the one before. Shorten the chain: write the version map into the HTML, preload the likely next app (`preloadRemote` in Module Federation 2.0), share React so it downloads once, and render the first page on the server or at the edge.',
+      d: { type: 'seq', w: 680, minw: 540,
+        actors: [{ l: 'Browser', s: 'browser' }, { l: 'Version map', k: 'w' }, { l: 'CDN', k: 'a' }, { l: 'Checkout API' }],
+        steps: [
+          { div: '1 · The page and the app shell' },
+          { f: 0, t: 2, l: 'GET /cart' }, { f: 2, t: 0, l: 'index.html, shell.js with React', d: true },
+          { div: '2 · Which version of checkout is live?' },
+          { f: 0, t: 1, l: 'GET /mfe-versions.json' }, { f: 1, t: 0, l: 'checkout: 1.8.0', d: true },
+          { div: '3 · The remote: its manifest, then its code' },
+          { f: 0, t: 2, l: 'GET /checkout/1.8.0/mf-manifest.json' }, { f: 2, t: 0, l: 'file list; React comes from the shell', d: true },
+          { f: 0, t: 2, l: 'GET CartPage.3f9a1c.js' }, { f: 2, t: 0, l: 'the cart page’s code', d: true },
+          { div: '4 · Data, from the checkout team’s own API' },
+          { f: 0, t: 3, l: 'GET /api/checkout/cart' }, { f: 3, t: 0, l: '200 OK {…}', d: true, k: 'g' }
+        ] } },
+
+    { k: 'snip', id: 'mfe-mf', t: 'Module Federation 2.0: expose a page, load the live version', v: 'Common', lang: 'js', code: `
+// checkout/rspack.config.mjs: the remote exposes its cart page
+import { ModuleFederationPlugin } from '@module-federation/enhanced/rspack';
+
+export default {
+  plugins: [new ModuleFederationPlugin({
+    name: 'checkout',
+    exposes: { './CartPage': './src/CartPage.tsx' },
+    manifest: true,                        // also writes mf-manifest.json
+    shared: {
+      react: { singleton: true, requiredVersion: '^19.0.0' },
+      'react-dom': { singleton: true, requiredVersion: '^19.0.0' },
+    },
+  })],
+};
+// shell/rspack.config.mjs: the same plugin, name: 'shell', the same shared
+
+// shell/src/main.ts: register the live versions, then start the app
+import { registerRemotes } from '@module-federation/enhanced/runtime';
+
+fetch('/mfe-versions.json')
+  .then((res) => res.json())
+  .then((live) => {
+    // { "checkout": "https://cdn.shop.com/checkout/1.8.0/mf-manifest.json" }
+    registerRemotes(Object.entries(live)
+      .map(([name, entry]) => ({ name, entry })));
+    return import('./bootstrap');          // the app starts only now
+  });
+
+// shell/src/routes.tsx: downloaded on the first visit to /cart
+import { loadRemote } from '@module-federation/enhanced/runtime';
+const CartPage = lazy(() => loadRemote('checkout/CartPage'));`,
+      note: 'A remote fixed in the config (`checkout@https://…/mf-manifest.json`) changes only when the shell rebuilds; registering at start lets the version map decide. An entry can be `remoteEntry.js` or `mf-manifest.json`; the manifest adds preloading and type hints. With webpack, import the plugin from `@module-federation/enhanced/webpack`; Vite has `@module-federation/vite`. The Next.js plugin is in maintenance mode and has no App Router support, so Next.js sites split with Multi-Zones.' },
+
+    { k: 'snip', id: 'mfe-nf', t: 'Native Federation for Angular: expose routes, load them in the shell', v: 'Common', lang: 'ts', code: `
+// projects/checkout/federation.config.mjs: the remote
+import { withNativeFederation, shareAll }
+  from '@angular-architects/native-federation/config';
+
+export default withNativeFederation({
+  name: 'checkout',
+  exposes: {
+    './routes': './projects/checkout/src/app/checkout.routes.ts',
+  },
+  shared: {
+    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+  },
+});
+
+// projects/shell/src/main.ts: read the version map, then start Angular
+import { initFederation } from '@angular-architects/native-federation';
+
+// federation.manifest.json, written by the release pipeline:
+// { "checkout": "https://cdn.shop.com/checkout/2.4.0/remoteEntry.json" }
+initFederation('/federation.manifest.json')
+  .then(() => import('./bootstrap'))
+  .catch((err) => console.error(err));
+
+// projects/shell/src/app/app.routes.ts
+import { loadRemoteModule } from '@angular-architects/native-federation';
+
+export const routes: Routes = [
+  {
+    path: 'checkout',
+    loadChildren: () => loadRemoteModule('checkout', './routes')
+      .then((m) => m.CHECKOUT_ROUTES),
+  },
+];`,
+      note: 'Native Federation is built on browser standards, ES modules and import maps, and plugs into Angular’s esbuild builder; its major version follows Angular’s. Nx no longer supports Angular Module Federation and points to this package instead.' },
+
+    { k: 'sub', t: 'Contracts between teams', d: 'What each part may assume about the others: events, shared libraries, styles, routes and sign-in.' },
+
+    { k: 'gb', id: 'mfe-talk', t: 'Talk through events, not through each other’s code', v: 'Must know', lang: 'ts', bad: `
+// header (platform team) reads checkout's store    ✗
+import { cartStore } from 'checkout/store';
+const count = cartStore.getState().items.length;`,
+      badNote: 'Checkout can no longer rename a field or swap its state library without breaking the header. The two teams are back to releasing together: a distributed monolith.',
+      good: `
+// the contract: a versioned event name, a small payload  ✓
+type ItemAdded = {
+  sku: string; qty: number; cartCount: number;
+};
+
+// buy box (checkout team), after its own API call succeeds
+window.dispatchEvent(new CustomEvent<ItemAdded>(
+  'checkout:item-added:v1',
+  { detail: { sku: '42', qty: 1, cartCount: 3 } }));
+
+// header (platform team): no import from checkout at all
+window.addEventListener('checkout:item-added:v1', (e) => {
+  const { detail } = e as CustomEvent<ItemAdded>;
+  setCount(detail.cartCount);
+});`,
+      goodNote: 'Events carry facts and IDs, never objects or functions. State that must survive a reload goes in the URL. Each team keeps its own store and calls its own API for data.' },
+
+    { k: 'table', id: 'mfe-share', t: 'What to share, and who owns it', v: 'Must know',
+      cols: ['Concern', 'Owner', 'How the other parts use it'], rows: [
+      ['Framework (React, Angular)', 'Platform team picks one major version', 'Loaded once for the page as a shared singleton; an app on another major can’t join until it upgrades'],
+      ['Design system', 'Design system team', 'A versioned package of components, plus CSS variables for colors and spacing; each app upgrades on its own schedule within one major'],
+      ['Styles', 'Each team, for its own part', 'Scoped with CSS Modules, a class prefix such as `ck-`, or Shadow DOM. Only design tokens and the reset are global'],
+      ['Routes', 'The app shell owns the top level', 'Each app owns the paths under its prefix, such as `/checkout/*`, and leaves it through the shell’s router or a plain link'],
+      ['Sign-in and tokens', 'The app shell', 'Signs the user in once. Apps call their own [[sec-oauth|backend for frontend]] with the session cookie, or ask the shell through `getToken()`; no tokens in `localStorage`'],
+      ['App state', 'Each team keeps its own', 'Nothing shared: IDs travel in the URL and in [[mfe-talk|events]]'],
+      ['Logs, errors, feature flags', 'Platform team', 'One client from the shell, so every error carries the app’s name and version']
+    ] },
+
+    { k: 'call', kind: 'trap', text: '**Too many, too small.** A micro-frontend per component multiplies contracts, downloads and deploys. Split by business area: a view that loads twenty of them has reinvented components the hard way.' },
+
+    { k: 'sub', t: 'Ship and run', d: 'Independent releases, failures that stay contained, and a page that stays fast.' },
+
+    { k: 'dg', id: 'mfe-deploy', t: 'Ship one team’s change without the others', v: 'Must know', seg: ['One release train', 'Independent releases'],
+      kw: 'micro-frontend deployment independent deploy release train version map manifest canary rollback immutable CDN folder discovery',
+      capB: '**One release train:** every team’s change waits for the same build, the same tests and the same deploy. A bug anywhere rolls back everyone.',
+      capF: '**Independent releases:** a team uploads a new versioned folder and moves one entry in the version map. Releasing and rolling back become a change to a small JSON file, and no other team ships.',
+      walk: {
+        b: [
+          ['1', 'One repo', 'Three teams merge into one main branch. A finished checkout fix waits for the next train.', 'days'],
+          ['2', 'One build', 'Every app builds and every test runs, so a flaky reviews test holds back checkout.', '~40 min'],
+          ['3', 'One deploy', 'Everything ships together, at a fixed time, after a joint sign-off.', ''],
+          ['↩', 'Roll back', 'A bug in reviews rolls back catalog’s and checkout’s changes too.', '']
+        ],
+        f: [
+          ['1', 'Checkout pipeline', 'The checkout team merges. Only checkout builds and runs its unit and [[mfe-run|contract tests]].', '~10 min'],
+          ['2', 'Versioned folder', 'The build goes to `/checkout/1.8.0/` on the CDN. File names carry a content hash and never change, so they cache for a year; 1.7.3 stays where it was.', ''],
+          ['3', 'Version map', 'The pipeline points `checkout` at 1.8.0 for 5% of sessions, watches load errors, then moves to 100%. The catalog and reviews entries don’t change.', 'minutes'],
+          ['4', '[[mfe-load|App shell]]', 'On the next page load the shell reads the map and loads checkout 1.8.0. Pages already open keep 1.7.3 until they reload.', ''],
+          ['↩', 'Roll back', 'Point `checkout` back to 1.7.3. The next page load uses it: no rebuild, and no other team involved.', 'seconds']
+        ] },
+      b: { type: 'flow', w: 720, cols: 5, rows: 3, ch: 84, minw: 600,
+        nodes: [
+          { id: 't1', x: 0, y: 0, l: 'Catalog team', s: 'pill', w: 116 },
+          { id: 't2', x: 0, y: 1, l: 'Checkout team', s: 'pill', w: 116 },
+          { id: 't3', x: 0, y: 2, l: 'Reviews team', s: 'pill', w: 116 },
+          { id: 'main', x: 1, y: 1, l: 'One repo', sub: 'fixes wait for the train', badge: '1', bk: 'a', w: 124 },
+          { id: 'bld', x: 2, y: 1, l: 'One build', sub: 'every app, every test', badge: '2', bk: 'a', w: 124 },
+          { id: 'dep', x: 3, y: 1, l: 'One deploy', sub: 'Tuesday 10:00', badge: '3', bk: 'a', k: 'w', w: 124 },
+          { id: 'site', x: 4, y: 1, l: 'shop.com', sub: 'all three change at once', s: 'browser', w: 124 }
+        ],
+        edges: [{ f: 't1', t: 'main' }, { f: 't2', t: 'main' }, { f: 't3', t: 'main' }, { f: 'main', t: 'bld' }, { f: 'bld', t: 'dep' }, { f: 'dep', t: 'site' }] },
+      f: { type: 'flow', w: 720, cols: 5, rows: 3, ch: 84, minw: 600,
+        nodes: [
+          { id: 't2', x: 0, y: 1, l: 'Checkout team', s: 'pill', w: 116 },
+          { id: 'pipe', x: 1, y: 1, l: 'Checkout pipeline', sub: 'checkout only', badge: '1', bk: 'a', w: 124 },
+          { id: 'cat', x: 2, y: 0, l: 'catalog/4.2.0', sub: 'unchanged', k: 'm', w: 124 },
+          { id: 'files', x: 2, y: 1, l: 'checkout/1.8.0', sub: 'new folder on the CDN', badge: '2', bk: 'a', k: 'g', w: 124 },
+          { id: 'rev', x: 2, y: 2, l: 'reviews/2.7.1', sub: 'unchanged', k: 'm', w: 124 },
+          { id: 'map', x: 3, y: 1, l: 'Version map', sub: 'checkout → 1.8.0', badge: '3', bk: 'a', k: 'w', w: 124 },
+          { id: 'shell', x: 4, y: 1, l: 'App shell', sub: 'in each browser', s: 'browser', badge: '4', bk: 'a', w: 124 }
+        ],
+        edges: [{ f: 't2', t: 'pipe' }, { f: 'pipe', t: 'files' }, { f: 'files', t: 'map' }, { f: 'cat', t: 'map', d: true, k: 'm' }, { f: 'rev', t: 'map', d: true, k: 'm' }, { f: 'map', t: 'shell' }] } },
+
+    { k: 'snip', id: 'mfe-fail', t: 'Contain a remote that fails to load', v: 'Common', lang: 'ts', code: `
+// shell/src/ReviewsSlot.tsx: one bad release can't blank the product page
+import { lazy, Suspense, type ComponentType } from 'react';
+import { ErrorBoundary } from 'react-error-boundary';
+import { loadRemote } from '@module-federation/enhanced/runtime';
+
+type Panel = { default: ComponentType<{ sku: string }> };
+const giveUp = (ms: number) => new Promise<never>((_, reject) =>
+  setTimeout(() => reject(new Error('reviews timed out')), ms));
+
+const Reviews = lazy(async () => {
+  const mod = await Promise.race([loadRemote<Panel>('reviews/Panel'), giveUp(3000)]);
+  if (!mod) throw new Error('reviews/Panel not found');
+  return mod;
+});
+
+export function ReviewsSlot({ sku }: { sku: string }) {
+  return (
+    <ErrorBoundary
+      fallback={<p>Reviews are unavailable right now.</p>}
+      onError={(err) => report(err, { app: 'reviews' })}>
+      <Suspense fallback={<Skeleton height={320} />}>  {/* keeps the space */}
+        <Reviews sku={sku} />
+      </Suspense>
+    </ErrorBoundary>
+  );
+}`,
+      note: 'The boundary catches both a failed download and a crash while rendering. The fixed-height skeleton keeps the page from jumping when the box arrives. Report the app’s name and version with every error, so on-call knows whose release broke.' },
+
+    { k: 'table', id: 'mfe-run', t: 'Running micro-frontends in production', v: 'Common', first: 'nowrap',
+      cols: ['Concern', 'Do this'], rows: [
+      ['Speed', 'Share the framework once, give each app a bundle budget that fails CI, preload the likely next app, and reserve each box’s space so nothing jumps. Track Core Web Vitals per app'],
+      ['Caching', 'Hashed file names cached for a year; the version map cached for a minute at most, or revalidated with an ETag'],
+      ['Releases', 'An immutable folder per version, a canary by moving the map for a share of sessions, rollback by moving it back'],
+      ['Failures', 'An error boundary, a timeout and a fallback around every remote; the shell still works with any one app down'],
+      ['Testing', 'Each app tested alone against a stub shell; contract tests pin event names and payloads; a short end-to-end run on the joined site before the map moves'],
+      ['Observability', 'Every log, error and trace tagged with app name and version; a dashboard of load failures per app'],
+      ['Security', 'A Content Security Policy that allows scripts only from your own CDN origins. A remote runs with full access to the page, so review it like your own code'],
+      ['Consistency', 'One design system, shared lint rules, and a platform team that owns the shell, the version map and the build templates']
+    ] },
+
+    { k: 'table', id: 'mfe-real', t: 'How four companies did it', v: 'Common',
+      cols: ['System', 'What they did', 'What it teaches', 'Source'], rows: [
+      ['**IKEA: pages and fragments** (2018)', 'Each team owns pages and fragments, each with its own CSS and JavaScript. Edge Side Includes pull other teams’ fragments, such as product thumbnails, into a page.', 'Joining on the server or edge gives fast pages with no shared client framework ([[mfe-compose|where to join]]).', '[InfoQ](https://www.infoq.com/news/2018/08/experiences-micro-frontends)'],
+      ['**DAZN: one app at a time** (2020)', 'A vertical split: a small shell loads one micro-frontend per business area and offers an API for shared concerns. New versions start as canaries through Lambda@Edge on CloudFront.', 'Start vertical, and release each team’s app gradually at the edge ([[mfe-split|how to split]]).', '[InfoQ](https://www.infoq.com/podcasts/micro-frontends-dazn/)'],
+      ['**Zalando: from fragments to a platform** (2021)', 'Project Mosaic let each team build page fragments with its own stack. Different stacks, bundling and deploys made the site inconsistent, so a shared Interface Framework with one stack took over: about 90% of traffic by 2021.', 'Full autonomy costs consistency; a shared platform wins it back ([[mfe-share|what to share]]).', '[Zalando](https://engineering.zalando.com/posts/2021/03/micro-frontends-part1.html)'],
+      ['**Spotify: iframes, then one codebase** (2019–2021)', 'The desktop app isolated each view in an iframe with its own JavaScript and CSS, and the old web player copied that design. On the web it meant downloads at every navigation and long load times. The web player was rewritten in React and Redux, and desktop later moved onto its codebase.', 'Isolation per view costs downloads and duplicated work ([[mfe-when|split only when it pays]]).', '[Spotify 2019](https://engineering.atspotify.com/2019/3/building-spotifys-new-web-player), [2021](https://engineering.atspotify.com/2021/4/building-the-future-of-our-desktop-apps)']
     ] }
   ]
 });
@@ -5500,6 +5808,8 @@ window.SDI.push({
 
     { k: 'terms', id: 'terms-api', g: 'api', t: 'APIs and security', v: 'Common' },
 
+    { k: 'terms', id: 'terms-fe', g: 'fe', t: 'Frontend and micro-frontends', v: 'Common' },
+
     { k: 'terms', id: 'terms-edge', g: 'edge', t: 'Network, maps and media', v: 'Common' },
 
     { k: 'terms', id: 'terms-ai', g: 'ai', t: 'LLM systems', v: 'Common' }
@@ -5532,7 +5842,8 @@ window.SDI_FINDER = [
     ['Model the data', 'entities, queries, keys, graphs and trees', ['db-model', 'db-shapes', 'db-key']],
     ['Pick a database', 'by access pattern and consistency', ['db-choose', 'db-families', 'tech-map', 'style-data']],
     ['Know a technology’s limits', 'Kafka, Redis, DynamoDB, Cosmos DB, PostgreSQL', ['tech-map', 'tech-kafka', 'tech-redis', 'tech-nosql', 'tech-pg']],
-    ['Upload big files', 'pre-signed URLs, SAS, multipart', ['pat-blob', 'pat-sas', 'media-video']]
+    ['Upload big files', 'pre-signed URLs, SAS, multipart', ['pat-blob', 'pat-sas', 'media-video']],
+    ['Split a frontend between teams', 'micro-frontends: when, where to split, where to join', ['mfe-when', 'mfe-split', 'mfe-compose', 'mfe-answer']]
   ] },
   { g: 'Scale the data', rows: [
     ['Speed up reads', 'indexes, caches, replicas, precomputing', ['pat-reads', 'cache-aside', 'db-repl', 'db-cover']],
@@ -5549,7 +5860,8 @@ window.SDI_FINDER = [
     ['Run a workflow across services', 'sagas, durable execution, 2PC', ['pat-steps', 'msg-saga', 'pat-durable', 'dist-2pc']],
     ['Make retries safe', 'idempotency keys and dedupe', ['rel-idem', 'msg-inbox-code', 'rel-retry', 'txn-pay']],
     ['Process data in batch or stream', 'Lambda, Kappa, CDC, windows', ['style-batch', 'style-lk', 'style-cdc', 'style-windows']],
-    ['Call customers back', 'signed webhooks, retries, isolation', ['inf-hooks', 'msg-dlq', 'rel-retry']]
+    ['Call customers back', 'signed webhooks, retries, isolation', ['inf-hooks', 'msg-dlq', 'rel-retry']],
+    ['Make micro-frontends work together', 'events, shared libraries, loading code at run time', ['mfe-talk', 'mfe-share', 'mfe-mf', 'mfe-nf']]
   ] },
   { g: 'Keep it running', rows: [
     ['Survive a slow dependency', 'timeouts, breakers, load shedding', ['rel-patterns', 'rel-cb', 'rel-polly', 'ops-shed']],
@@ -5557,6 +5869,7 @@ window.SDI_FINDER = [
     ['Secure it', 'sign-in, tokens, object-level checks, tenants', ['sec-defaults', 'sec-oauth', 'sec-bola', 'sec-tenancy']],
     ['Monitor it and set SLOs', 'signals, RED and USE, tail latency', ['obs-signals', 'obs-methods', 'obs-slo', 'obs-tail']],
     ['Ship without downtime', 'canaries, flags, expand and contract', ['ops-release', 'ops-migrate', 'api-habits']],
+    ['Release one frontend team alone', 'version map, canary, rollback, fallbacks', ['mfe-deploy', 'mfe-fail', 'mfe-run', 'mfe-load']],
     ['Run in several regions', 'home regions, active-active, recovery', ['ops-region', 'rel-dr', 'dist-clocks']],
     ['Learn from real outages', 'what broke at GitHub, Meta, Roblox and AWS', ['real-ops', 'ops-shed', 'rel-retry']]
   ] },
@@ -5589,7 +5902,7 @@ window.SDI_FINDER = [
   'use strict';
   var SECS = window.SDI || [], esc = DG.esc;
   var GROUPS = ['Start here', 'Numbers', 'Building blocks', 'Patterns', 'Production', 'Case studies', 'Wrap-up'];
-  var LANG = { cs: 'C#', bash: 'Shell', json: 'JSON', xml: 'XML', sql: 'SQL', yaml: 'YAML', docker: 'Dockerfile', js: 'JavaScript', proto: 'Protobuf', text: 'Text', http: 'HTTP', md: 'Markdown', lua: 'Lua', redis: 'Redis', promql: 'PromQL', cypher: 'Cypher', jsonc: 'JSON' };
+  var LANG = { cs: 'C#', bash: 'Shell', json: 'JSON', xml: 'XML', sql: 'SQL', yaml: 'YAML', docker: 'Dockerfile', js: 'JavaScript', proto: 'Protobuf', text: 'Text', http: 'HTTP', md: 'Markdown', lua: 'Lua', redis: 'Redis', promql: 'PromQL', cypher: 'Cypher', jsonc: 'JSON', ts: 'TypeScript' };
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var COPY = {};
@@ -5679,7 +5992,8 @@ window.SDI_FINDER = [
     redis: 'set get del incr decr expire zadd zrevrange zrange zincrby zrevrank zscore zcard zremrangebyscore hset hget hmget pexpire ex px nx xx withscores geoadd geosearch fromlonlat byradius asc count mget',
     promql: 'sum by without rate irate increase histogram_quantile avg max min count on ignoring offset and or unless',
     cypher: 'match where return order by limit not as create merge set delete with optional desc asc count and or',
-    jsonc: 'true false null'
+    jsonc: 'true false null',
+    ts: 'import export from const let var function return if else for of in new await async default true false null undefined typeof type interface as satisfies extends implements class this readonly enum keyof void never unknown any string number boolean try catch throw finally switch case break continue while'
   };
   var KWS = {}; Object.keys(KW).forEach(function (k) { KWS[k] = {}; KW[k].split(' ').forEach(function (w) { if (w) KWS[k][w] = 1; }); });
 
