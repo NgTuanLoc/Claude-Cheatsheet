@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <title>System Design Interview Cheatsheet</title>
-<meta name="claude:search" content="A system design interview cheatsheet: one long reference page of cards in sections, from the 45-minute framework, latency numbers and estimation to building blocks, patterns such as caching, messaging and micro-frontends, production concerns and more than 50 worked case studies. Readers search, filter by depth, use a task finder or reading paths, toggle two-state diagrams and step-by-step walkthroughs, and copy code samples. A study guide and quick reference for engineers preparing for design rounds.">
+<meta name="claude:search" content="A system design interview cheatsheet: one long reference page of cards in sections, from the 45-minute framework, latency numbers and estimation to building blocks, patterns such as caching, messaging, domain-driven design and micro-frontends, production concerns and more than 50 worked case studies. Readers search, filter by depth, use a task finder or reading paths, toggle two-state diagrams and step-by-step walkthroughs, and copy code samples. A study guide and quick reference for engineers preparing for design rounds.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1138,6 +1138,26 @@ window.SDI_TERMS = [
     { t: 'Pre-signed URL', a: ['presigned URL', 'SAS'], m: 'A short-lived URL signed by your server that lets a client upload or download one object directly. Azure calls it a SAS.', s: 'pat-blob' },
     { t: 'PCI', x: 'PCI DSS, the card industry’s security standard', m: 'Rules for anyone who handles card numbers. Letting the provider collect them keeps you mostly out of scope.', s: 'txn-pay' },
     { t: 'FIX', x: 'Financial Information eXchange', m: 'The standard protocol brokers and exchanges use to send orders and receive execution reports.', s: 'txn-broker' }
+  ] },
+  { id: 'ddd', rows: [
+    { t: 'Domain-driven design', a: ['DDD'], tip: false, m: 'Designing software around the business: boundaries where its language changes, and models that keep its rules.', s: 'ddd-two' },
+    { t: 'Subdomain', a: ['core domain'], m: 'One area of what the business does: core (sets it apart), supporting (needed, specific) or generic (solved everywhere).', s: 'ddd-sub' },
+    { t: 'Bounded context', m: 'The boundary inside which one model and its words mean one thing; usually one team, one deployable and one database.', s: 'ddd-bc' },
+    { t: 'Ubiquitous language', m: 'The shared words developers and domain experts use in talk, documents and code within one bounded context.', s: 'ddd-lang' },
+    { t: 'Context map', m: 'A drawing of the bounded contexts and how each pair relates: partnership, customer–supplier, conformist, anti-corruption layer and so on.', s: 'ddd-map' },
+    { t: 'Anti-corruption layer', a: ['anticorruption layer'], m: 'A translator at the edge of a context that turns another system’s model into yours, so its quirks don’t leak in.', s: 'ddd-acl' },
+    { t: 'Open host service', m: 'One public, well-defined API that a context offers to every consumer, usually with a published language.', s: 'ddd-map' },
+    { t: 'Published language', m: 'A documented shared format for crossing contexts, such as a versioned event schema or an OpenAPI contract.', s: 'ddd-map' },
+    { t: 'Aggregate', tip: false, m: 'Entities and value objects that change together in one transaction, reached only through the aggregate root.', s: 'ddd-agg' },
+    { t: 'Aggregate root', m: 'The one entity of an aggregate that outside code may hold and call; it checks the aggregate’s rules.', s: 'ddd-code' },
+    { t: 'Value object', m: 'An immutable object defined only by its values and equal when they are equal, such as Money or an address.', s: 'ddd-blocks' },
+    { t: 'Invariant', m: 'A business rule that must hold after every change, such as “a placed order has at least one line”.', s: 'ddd-agg' },
+    { t: 'Domain event', m: 'A fact the business cares about, named in the past tense (OrderPlaced) and raised by an aggregate.', s: 'ddd-events' },
+    { t: 'Integration event', m: 'A saved domain fact published to other contexts or services: always asynchronous, with a versioned schema.', s: 'ddd-events' },
+    { t: 'Repository', m: 'Loads and saves whole aggregates behind an interface that looks like a collection.', s: 'ddd-blocks' },
+    { t: 'Anemic domain model', m: 'Domain objects that hold data but no behavior, with the rules in service classes; Fowler calls it an anti-pattern.', s: 'ddd-lang' },
+    { t: 'EventStorming', a: ['event storming'], m: 'A workshop that puts the business’s domain events on a wall in time order to find boundaries and models.', s: 'ddd-storm' },
+    { t: 'Pivotal event', m: 'An event where work passes to another part of the business, such as “Order placed”; contexts often split there.', s: 'ddd-storm' }
   ] },
   { id: 'fe', rows: [
     { t: 'Micro-frontend', a: ['MFE'], tip: false, m: 'A part of a web app that one team builds, tests and deploys on its own; an app shell joins the parts into one page.', s: 'mfe-when' },
@@ -2995,7 +3015,7 @@ window.SDI.push({
 
     { k: 'table', id: 'style-styles', t: 'Monolith, microservices, events or serverless?', v: 'Must know', cols: ['Style', 'Fits when', 'Costs'], rows: [
       ['Modular monolith', 'A small team, a new product, boundaries still moving', 'Module boundaries must be enforced, or it decays'],
-      ['Microservices', 'Many teams, independent deploys and scaling, clear bounded contexts', 'Network failures, distributed data, heavier operations'],
+      ['Microservices', 'Many teams, independent deploys and scaling, [[ddd-bc|clear bounded contexts]]', 'Network failures, distributed data, heavier operations'],
       ['Event-driven', 'Decoupled workflows, audit trails, fan-out', 'Eventual consistency, harder debugging, schema evolution'],
       ['Serverless', 'Spiky or low traffic, glue code', 'Cold starts, time limits, lock-in'],
       ['Cell-based', 'Very large scale, limiting the blast radius', 'A routing layer, rebalancing cells']
@@ -3006,7 +3026,7 @@ window.SDI.push({
       ['Backend for frontend', 'Each app needs a differently shaped API', 'One small service per client app'],
       ['Database per service', 'Services coupled through shared tables', 'Share data through APIs and events'],
       ['Strangler fig', 'Replacing a legacy system safely', 'Route one feature at a time to the new code'],
-      ['Anti-corruption layer', 'A legacy model leaking into new code', 'Translate at the boundary'],
+      ['Anti-corruption layer', 'A legacy model leaking into new code', 'Translate at the boundary ([[ddd-acl|example]])'],
       ['Sidecar or service mesh', 'mTLS, retries and telemetry in every service', 'Platform concern, not app code'],
       ['Micro-frontends', 'Many teams owning one UI', 'Each team ships its part of the page ([[mfe-when|when it pays]])']
     ] },
@@ -3073,6 +3093,333 @@ window.SDI.push({
       ['Data lake', 'Raw files in object storage', 'Anything; schema on read', 'S3 or ADLS with Parquet'],
       ['Lakehouse', 'Open table formats on the lake', 'Warehouse-style SQL over ACID tables', 'Delta Lake, Apache Iceberg']
     ] }
+  ]
+});
+
+window.SDI.push({
+  id: 'ddd', code: 'DDD', grp: 'Patterns', name: 'Domain-driven design',
+  blurb: 'Domain-driven design (DDD) shapes software around the business. Strategic design splits the business where its language changes, so each part gets its own model, words and team: these are the service boundaries an interviewer asks about. Tactical design keeps the business rules inside the objects that own them. Use the strategic half everywhere, the tactical half where the rules are rich.',
+  blocks: [
+    { k: 'sub', t: 'Strategic design: find the boundaries', d: 'Split the business into parts that each have their own language, model and team.' },
+
+    { k: 'dg', id: 'ddd-two', t: 'DDD in one picture', v: 'Must know', seg: ['Between contexts', 'Inside one context'], neutral: true,
+      kw: 'domain-driven design ddd strategic tactical bounded context context map subdomain core supporting generic aggregate root value object repository domain event',
+      capB: '**Between contexts (strategic design):** the store splits into bounded contexts, each with its own model, words and team, and every arrow names how two of them relate. The best people go to the core: pricing and ordering.',
+      capF: '**Inside one context (tactical design):** a use case loads one aggregate, calls a method named in the business’s words, and saves the whole aggregate in one transaction. The root checks every rule; other contexts hear about the change through an event.',
+      b: { type: 'flow', w: 720, cols: 4, rows: 3, ch: 86, minw: 600,
+        nodes: [
+          { id: 'cat', x: 0, y: 0, l: 'Catalog', sub: 'supporting', w: 130 },
+          { id: 'price', x: 0, y: 2, l: 'Pricing', sub: 'core: promotions', k: 'a', w: 130 },
+          { id: 'ord', x: 1, y: 1, l: 'Ordering', sub: 'core: cart, checkout', k: 'a', w: 140 },
+          { id: 'pay', x: 2, y: 0, l: 'Payment provider', sub: 'generic: bought', s: 'ext', w: 140 },
+          { id: 'ship', x: 2, y: 2, l: 'Shipping', sub: 'supporting', w: 130 },
+          { id: 'car', x: 3, y: 2, l: 'Carrier API', sub: 'outside the company', s: 'ext', w: 124 }
+        ],
+        edges: [
+          { f: 'cat', t: 'ord', l: 'product IDs' },
+          { f: 'price', t: 'ord', l: 'price quotes' },
+          { f: 'ord', t: 'pay', l: 'conformist' },
+          { f: 'ord', t: 'ship', l: 'OrderPlaced event', k: 'w', d: true },
+          { f: 'ship', t: 'car', l: 'anti-corruption layer' }
+        ] },
+      f: { type: 'flow', w: 720, cols: 5, rows: 3, ch: 86, minw: 600,
+        groups: [{ n: ['line', 'root', 'vo'], l: 'Order aggregate', k: 'a' }],
+        nodes: [
+          { id: 'cmd', x: 0, y: 1, l: 'PlaceOrder', sub: 'command', s: 'pill', k: 's', w: 112 },
+          { id: 'app', x: 1, y: 1, l: 'Use case', sub: 'load, call, save', w: 118 },
+          { id: 'line', x: 2, y: 0, l: 'OrderLine', sub: 'product, qty, price', w: 124 },
+          { id: 'root', x: 2, y: 1, l: 'Order', sub: 'root: checks the rules', k: 'a', w: 124 },
+          { id: 'vo', x: 2, y: 2, l: 'Money', sub: 'value object', w: 124 },
+          { id: 'repo', x: 3, y: 1, l: 'Repository', sub: 'saves it whole', w: 118 },
+          { id: 'db', x: 4, y: 1, l: 'Orders DB', sub: 'order + outbox row', s: 'db', w: 118 },
+          { id: 'evt', x: 4, y: 0, l: 'OrderPlaced', sub: 'to other contexts', k: 'w', w: 118 }
+        ],
+        edges: [{ f: 'cmd', t: 'app' }, { f: 'app', t: 'root' }, { f: 'root', t: 'repo' }, { f: 'repo', t: 'db' }, { f: 'db', t: 'evt', l: 'outbox relay', k: 'w', d: true, lx: -58 }] } },
+
+    { k: 'table', id: 'ddd-sub', t: 'Core, supporting and generic subdomains', v: 'Must know',
+      lead: 'A subdomain is one area of what the business does. Sort them by how much they set the business apart, and spend effort to match.',
+      cols: ['Type', 'What it is', 'In an online store', 'How to build it'], rows: [
+      ['Core', 'Why customers pick you; the rules are complex and change often', 'Pricing and promotions, recommendations', 'In-house, with the best engineers and the full tactical toolkit: aggregates, events, tests on rules'],
+      ['Supporting', 'Needed and specific to the business, but no edge over competitors', 'Catalog management, returns', 'Simple in-house code; plain CRUD is often fine'],
+      ['Generic', 'A problem every business has and the industry has solved', 'Sign-in, payments, email', 'Buy it or use a service, behind your own small interface']
+    ], note: 'Microsoft’s drone-delivery example sorts the same way: shipping and drone management are core, invoicing is supporting, user accounts are generic ([domain analysis](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis)).' },
+
+    { k: 'dg', id: 'ddd-bc', t: 'One model per bounded context', v: 'Must know', seg: ['One shared model', 'Bounded contexts'],
+      kw: 'bounded context shared model product polyseme ubiquitous language team boundary microservice boundary',
+      capB: '**One shared model:** catalog, pricing and shipping all edit one Product that holds every field any of them needs. Each change needs three teams to agree, and the word means three things.',
+      capF: '**Bounded contexts:** each context keeps only the fields its job needs, in its own words, and the contexts share just the product’s ID. Each team changes its model without asking the others.',
+      b: { type: 'flow', w: 720, cols: 4, rows: 3, ch: 80, minw: 560,
+        nodes: [
+          { id: 't1', x: 0, y: 0, l: 'Catalog team', s: 'pill', w: 124 },
+          { id: 't2', x: 0, y: 1, l: 'Pricing team', s: 'pill', w: 124 },
+          { id: 't3', x: 0, y: 2, l: 'Shipping team', s: 'pill', w: 124 },
+          { id: 'prod', x: 2, y: 1, l: 'Product', sub: 'title, images, price, promotions, weight, size, customs code… 40 fields', k: 'b', w: 210, h: 120 },
+          { id: 'tbl', x: 3.2, y: 1, l: 'products', sub: 'one table for all', s: 'db', w: 120 }
+        ],
+        edges: [{ f: 't1', t: 'prod' }, { f: 't2', t: 'prod' }, { f: 't3', t: 'prod' }, { f: 'prod', t: 'tbl' }] },
+      f: { type: 'flow', w: 720, cols: 4, rows: 3, ch: 80, minw: 560,
+        nodes: [
+          { id: 'sku', x: 0, y: 1, l: 'SKU 42', sub: 'the only shared thing', s: 'pill', k: 'g', w: 140 },
+          { id: 'cp', x: 2, y: 0, l: 'Catalog: Product', sub: 'title, description, images', w: 250 },
+          { id: 'pp', x: 2, y: 1, l: 'Pricing: PricedItem', sub: 'list price, promotions', k: 'a', w: 250 },
+          { id: 'sp', x: 2, y: 2, l: 'Shipping: ParcelItem', sub: 'weight, size, customs code', w: 250 }
+        ],
+        edges: [{ f: 'sku', t: 'cp' }, { f: 'sku', t: 'pp' }, { f: 'sku', t: 'sp' }] } },
+
+    { k: 'dg', id: 'ddd-storm', t: 'Find the boundaries with EventStorming', v: 'Common',
+      kw: 'eventstorming event storming domain events timeline pivotal event command policy hotspot workshop bounded context discovery',
+      cap: '**Events in time order, then boundaries where the language and the owner change.** Orange notes are facts that happened, blue ones the commands behind them, lilac a policy (“when this happens, do that”), pink a hotspot nobody can answer yet. A pivotal event such as “Order placed” hands the work to another part of the business, and contexts emerge between those events.',
+      d: { type: 'flow', w: 920, cols: 6, rows: 3, ch: 80, minw: 760,
+        groups: [
+          { n: ['c1', 'e1'], l: 'Catalog', k: 'n' },
+          { n: ['c2', 'e2', 'c3', 'e3'], l: 'Ordering', k: 'a' },
+          { n: ['p4', 'e4', 'h4'], l: 'Payments', k: 'n' },
+          { n: ['c5', 'e5', 'e6'], l: 'Shipping', k: 'n' }
+        ],
+        nodes: [
+          { id: 'c1', x: 0, y: 0, l: 'Publish', sub: 'catalog editor', k: 's', w: 116 },
+          { id: 'e1', x: 0, y: 1, l: 'Product published', k: 'w', w: 116 },
+          { id: 'c2', x: 1, y: 0, l: 'Add to cart', sub: 'shopper', k: 's', w: 116 },
+          { id: 'e2', x: 1, y: 1, l: 'Item added to cart', k: 'w', w: 116 },
+          { id: 'c3', x: 2, y: 0, l: 'Place order', sub: 'shopper', k: 's', w: 116 },
+          { id: 'e3', x: 2, y: 1, l: 'Order placed', sub: 'pivotal event', k: 'w', w: 116 },
+          { id: 'p4', x: 3, y: 0, l: 'When placed, capture', sub: 'policy', k: 'a', w: 116 },
+          { id: 'e4', x: 3, y: 1, l: 'Payment captured', k: 'w', w: 116 },
+          { id: 'h4', x: 3, y: 2, l: 'Who refunds a canceled order?', sub: 'hotspot', k: 'b', w: 116 },
+          { id: 'c5', x: 4, y: 0, l: 'Ship', sub: 'warehouse', k: 's', w: 116 },
+          { id: 'e5', x: 4, y: 1, l: 'Parcel shipped', k: 'w', w: 116 },
+          { id: 'e6', x: 5, y: 1, l: 'Parcel delivered', k: 'w', w: 116 }
+        ],
+        edges: [{ f: 'c1', t: 'e1' }, { f: 'c2', t: 'e2' }, { f: 'c3', t: 'e3' }, { f: 'e3', t: 'p4', k: 'a', d: true }, { f: 'p4', t: 'e4' }, { f: 'c5', t: 'e5' }] },
+      note: 'Run it with the people who know the business: each writes the events they know, the group sorts them into one timeline, marks conflicts as hotspots, and only then adds commands, actors and policies ([EventStorming glossary](https://github.com/ddd-crew/eventstorming-glossary-cheat-sheet)). In an interview, say the events out loud to find the same cuts.' },
+
+    { k: 'table', id: 'ddd-map', t: 'Context map: how two contexts relate', v: 'Common',
+      lead: 'Upstream is the side whose changes flow down to the other. Name the relationship on every arrow of the map: it tells the teams who adapts to whom.',
+      cols: ['Pattern', 'What it means', 'Use when'], rows: [
+      ['Partnership', 'Two teams plan and ship together, and succeed or fail together', 'Two contexts change in step for the same goal'],
+      ['Shared kernel', 'A small part of the model that both teams share and change only by agreement', 'Rarely: two close teams and a tiny, stable shared part'],
+      ['Customer–supplier', 'The upstream team plans in the downstream team’s needs', 'Both teams are in one company with aligned priorities'],
+      ['Conformist', 'Downstream adopts the upstream model as it is', 'You can’t influence upstream, and its model is good enough (a payment provider’s API)'],
+      ['Anti-corruption layer', 'Downstream translates the upstream model into its own at the boundary', 'Upstream is legacy, messy or external, and your core must stay clean ([[ddd-acl|example]])'],
+      ['Open host service', 'Upstream offers one well-defined API to every consumer', 'Many consumers would otherwise each need a custom integration'],
+      ['Published language', 'A documented shared format, such as a versioned event schema', 'Usually together with an open host service: OpenAPI, Protobuf, an event catalog'],
+      ['Separate ways', 'No integration at all; each context solves the problem alone', 'Integrating costs more than duplicating']
+    ], note: 'The names come from Evans’ [DDD Reference](https://www.domainlanguage.com/ddd/reference/); the DDD Crew keeps a free [context mapping cheat sheet](https://github.com/ddd-crew/context-mapping).' },
+
+    { k: 'sub', t: 'Tactical design: model inside one context', d: 'Objects that keep the business rules true, named in the business’s own words.' },
+
+    { k: 'table', id: 'ddd-blocks', t: 'The building blocks', v: 'Must know',
+      cols: ['Block', 'What it is', 'In Ordering'], rows: [
+      ['Entity', 'Has an identity that lasts while its data changes', '`Order` (ID 7781), `Customer`'],
+      ['Value object', 'Defined only by its values; immutable; equal when the values are equal', '`Money(19.90, "EUR")`, `Address`'],
+      ['Aggregate', 'Entities and values that change together in one transaction, reached only through the root', '`Order` with its lines and total'],
+      ['Domain event', 'A fact the business cares about, named in the past tense', '`OrderPlaced`, `OrderCanceled`'],
+      ['Domain service', 'A rule that spans several aggregates and belongs to none', 'Price a cart with promotions across products'],
+      ['Repository', 'Loads and saves whole aggregates, like a collection', '`orders.GetAsync(id)`, `orders.SaveAsync(order)`'],
+      ['Factory', 'Builds a complex aggregate in a valid state', '`Order.FromCart(cart, customer)`'],
+      ['Application service', 'Runs one use case: load, call the model, save. No business rules', '`PlaceOrderHandler`']
+    ], note: 'Definitions follow Microsoft’s [tactical DDD guide](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design).' },
+
+    { k: 'dg', id: 'ddd-agg', t: 'Keep aggregates small', v: 'Must know', seg: ['One big aggregate', 'Small aggregates'],
+      kw: 'aggregate design small aggregates invariant consistency boundary reference by id eventual consistency lock contention vernon rules',
+      capB: '**One big aggregate:** a customer with every order, line and product inside it. Every save locks all of it, two checkouts collide on the same version, and loading one order loads hundreds.',
+      capF: '**Small aggregates, referenced by ID:** an order holds only what must be consistent in one transaction, its lines and total. It points to the customer and products by ID, and everything else catches up through events.',
+      b: { type: 'flow', w: 720, cols: 4, rows: 2, ch: 92, minw: 560,
+        groups: [{ n: ['cust', 'ords', 'lines', 'prods'], l: 'Customer aggregate: one transaction, one lock', k: 'b' }],
+        nodes: [
+          { id: 'cust', x: 0, y: 0, l: 'Customer', sub: 'the root', w: 130 },
+          { id: 'ords', x: 1, y: 0, l: 'Orders', sub: '300 of them', w: 130 },
+          { id: 'lines', x: 2, y: 0, l: 'Order lines', sub: '2,000 rows', w: 130 },
+          { id: 'prods', x: 3, y: 0, l: 'Products', sub: 'price, stock', w: 130 },
+          { id: 'ad', x: 0, y: 1, l: 'Address change', s: 'pill', w: 130 },
+          { id: 'ck', x: 1, y: 1, l: 'Checkout', s: 'pill', w: 130 },
+          { id: 'pc', x: 3, y: 1, l: 'Price change', s: 'pill', w: 130 }
+        ],
+        edges: [{ f: 'cust', t: 'ords' }, { f: 'ords', t: 'lines' }, { f: 'lines', t: 'prods' }, { f: 'ad', t: 'cust', k: 'b' }, { f: 'ck', t: 'ords', k: 'b' }, { f: 'pc', t: 'prods', k: 'b' }] },
+      f: { type: 'flow', w: 720, cols: 4, rows: 2, ch: 92, minw: 560,
+        groups: [{ n: ['ord', 'line'], l: 'Order aggregate', k: 'a' }],
+        nodes: [
+          { id: 'cust', x: 0, y: 0, l: 'Customer', sub: 'its own aggregate', w: 116 },
+          { id: 'ord', x: 1, y: 0, l: 'Order', sub: 'root: status, total', k: 'a', w: 116 },
+          { id: 'line', x: 2, y: 0, l: 'Order line', sub: 'product ID, qty, price', w: 116 },
+          { id: 'prod', x: 3, y: 0, l: 'Product', sub: 'Catalog’s aggregate', w: 116 },
+          { id: 'pts', x: 1, y: 1, l: 'Loyalty points', sub: 'from OrderPlaced, later', k: 'w', w: 116 }
+        ],
+        edges: [
+          { f: 'ord', t: 'cust', l: 'by ID', d: true, lx: -6 },
+          { f: 'line', t: 'prod', l: 'by ID', d: true, lx: 6 },
+          { f: 'ord', t: 'pts', k: 'w', d: true }
+        ] },
+      note: 'Vernon’s four rules: model true invariants in consistency boundaries, design small aggregates, reference other aggregates by identity, and use eventual consistency outside the boundary ([Effective Aggregate Design](https://www.dddcommunity.org/wp-content/uploads/files/pdf_articles/Vernon_2011_1.pdf)). In practice: change one aggregate per transaction.' },
+
+    { k: 'snip', id: 'ddd-code', t: 'An aggregate in C#: rules inside, events out', v: 'Common', lang: 'cs', code: `
+// Ordering context: the Order aggregate and its value objects
+public readonly record struct OrderId(Guid Value);
+public readonly record struct CustomerId(Guid Value);
+public readonly record struct ProductId(Guid Value);
+
+public sealed record Money(decimal Amount, string Currency)
+{
+    public static Money Zero(string currency) => new(0m, currency);
+    public Money Times(int n) => this with { Amount = Amount * n };
+    public Money Plus(Money other) => other.Currency == Currency
+        ? this with { Amount = Amount + other.Amount }
+        : throw new DomainException("Currencies differ.");
+}
+
+public sealed class Order                     // the aggregate root
+{
+    private readonly List<OrderLine> _lines = [];
+    private readonly List<IDomainEvent> _events = [];
+
+    public Order(CustomerId customerId, string currency)
+    {
+        CustomerId = customerId;              // another aggregate: by ID only
+        Total = Money.Zero(currency);
+    }
+
+    public OrderId Id { get; } = new(Guid.CreateVersion7());
+    public CustomerId CustomerId { get; }
+    public OrderStatus Status { get; private set; } = OrderStatus.Draft;
+    public Money Total { get; private set; }
+    public IReadOnlyList<OrderLine> Lines => _lines;
+    public IReadOnlyList<IDomainEvent> Events => _events;
+
+    public void AddLine(ProductId product, int quantity, Money unitPrice)
+    {
+        if (Status != OrderStatus.Draft)
+            throw new DomainException("Only a draft order can change.");
+        if (quantity is < 1 or > 99)
+            throw new DomainException("Quantity must be 1 to 99.");
+
+        var total = Total.Plus(unitPrice.Times(quantity));  // check first
+        _lines.Add(new OrderLine(product, quantity, unitPrice));
+        Total = total;
+    }
+
+    public void Place()
+    {
+        if (Status != OrderStatus.Draft)
+            throw new DomainException("This order was already placed.");
+        if (_lines.Count == 0)
+            throw new DomainException("An order needs at least one line.");
+
+        Status = OrderStatus.Placed;
+        _events.Add(new OrderPlaced(Id, CustomerId, Total));
+    }
+}
+
+public sealed record OrderLine(ProductId Product, int Quantity, Money UnitPrice);
+public enum OrderStatus { Draft, Placed, Canceled }
+public interface IDomainEvent { }
+public sealed record OrderPlaced(OrderId Order, CustomerId Customer, Money Total)
+    : IDomainEvent;
+public sealed class DomainException(string message) : Exception(message) { }`,
+      note: 'Every change goes through a method named in the business’s words, and each method checks before it changes anything, so a broken rule never reaches the database. Events wait in `Events` until the repository saves the order and writes them to the [[msg-outbox|outbox]] in the same transaction. Compiled and run on .NET 10.' },
+
+    { k: 'gb', id: 'ddd-lang', t: 'A rich model, not a bag of setters', v: 'Common', lang: 'cs', bad: `
+// CheckoutService.cs: the rules live outside      ✗
+order.Status = OrderStatus.Placed;
+order.Total = order.Lines.Sum(l => l.Price * l.Qty);
+await db.SaveChangesAsync(ct);
+
+// AdminController.cs: same change, other checks
+order.Status = OrderStatus.Placed;    // no lines? fine`,
+      badNote: 'An anemic domain model: data with setters, and rules spread over services. Two places that place orders check different things, and nobody can say which is right.',
+      good: `
+// PlaceOrderHandler.cs: load, ask, save              ✓
+var order = await orders.GetAsync(cmd.OrderId, ct);
+order.Place();                // every rule lives in Place()
+await orders.SaveAsync(order, ct);`,
+      goodNote: 'Methods say what the business says: `Place`, `Cancel`, `ChangeAddress`. Use the same words in code, tests, events and meetings; that shared vocabulary is the ubiquitous language.' },
+
+    { k: 'sub', t: 'Between contexts, and in the architecture', d: 'How contexts talk to each other, and where DDD shows up in services and databases.' },
+
+    { k: 'dg', id: 'ddd-events', t: 'Domain events and integration events', v: 'Common', seg: ['Domain event', 'Integration event'], neutral: true,
+      kw: 'domain event integration event in-process dispatcher same transaction outbox broker topic asynchronous versioned schema published language',
+      capB: '**Domain event:** raised by an aggregate and handled inside the same context, in process and usually in the same transaction, so the placed order and the closed cart are saved together.',
+      capF: '**Integration event:** a committed fact published to other contexts through the [[msg-outbox|outbox]]. Always asynchronous, sent only after the save succeeded, with a versioned schema the consumers rely on.',
+      b: { type: 'flow', w: 720, cols: 5, rows: 1, ch: 96, minw: 600,
+        groups: [{ n: ['app', 'agg', 'disp', 'h', 'db'], l: 'Ordering context: one process, one transaction', k: 'a' }],
+        nodes: [
+          { id: 'app', x: 0, y: 0, l: 'PlaceOrder', sub: 'use case', w: 118 },
+          { id: 'agg', x: 1, y: 0, l: 'Order.Place()', sub: 'raises OrderPlaced', k: 'a', w: 118 },
+          { id: 'disp', x: 2, y: 0, l: 'Dispatcher', sub: 'just before commit', w: 118 },
+          { id: 'h', x: 3, y: 0, l: 'Close the cart', sub: 'handler', w: 118 },
+          { id: 'db', x: 4, y: 0, l: 'Orders DB', sub: 'order + cart, one commit', s: 'db', w: 118 }
+        ],
+        edges: [{ f: 'app', t: 'agg' }, { f: 'agg', t: 'disp' }, { f: 'disp', t: 'h' }, { f: 'h', t: 'db' }] },
+      f: { type: 'flow', w: 720, cols: 4, rows: 3, ch: 80, minw: 560,
+        nodes: [
+          { id: 'db', x: 0, y: 1, l: 'Orders DB', sub: 'order + outbox row', s: 'db', w: 130 },
+          { id: 'relay', x: 1, y: 1, l: 'Outbox relay', sub: 'after the commit', w: 130 },
+          { id: 'bus', x: 2, y: 1, l: 'OrderPlaced v1', sub: 'topic on the broker', s: 'queue', k: 'w', w: 130 },
+          { id: 'ship', x: 3, y: 0, l: 'Shipping', sub: 'creates a shipment', w: 130 },
+          { id: 'pay', x: 3, y: 2, l: 'Payments', sub: 'captures the payment', w: 130 }
+        ],
+        edges: [{ f: 'db', t: 'relay' }, { f: 'relay', t: 'bus' }, { f: 'bus', t: 'ship' }, { f: 'bus', t: 'pay' }] },
+      note: 'Microsoft’s .NET guidance: collect domain events in the aggregate and dispatch them just before or just after the commit; integration events go out only for changes that were saved ([domain events](https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/domain-events-design-implementation)).' },
+
+    { k: 'snip', id: 'ddd-acl', t: 'An anti-corruption layer in C#', v: 'Common', lang: 'cs', code: `
+// Shipping context: the carrier's model stops at this class
+public sealed class CarrierRates(ICarrierClient carrier) : IShippingRates
+{
+    public async Task<ShippingQuote> QuoteAsync(Parcel parcel, CancellationToken ct)
+    {
+        // Out: the carrier's codes and units
+        var request = new CarrierRateRequest(
+            WeightGrams: (int)Math.Ceiling(parcel.Weight.Kilograms * 1000),
+            ServiceCode: parcel.Express ? "EXP-24" : "STD-72",
+            DestinationZip: parcel.To.PostalCode);
+
+        CarrierRateDto rate = await carrier.GetRateAsync(request, ct);
+
+        // In: our value objects, in our words
+        return new ShippingQuote(
+            Price: new Money(rate.AmountCents / 100m, rate.CurrencyIso),
+            DeliverBy: DateOnly.ParseExact(rate.EtaYyyyMmDd, "yyyyMMdd"),
+            Carrier: rate.CarrierId switch
+            {
+                "DHLX" => Carrier.Dhl,
+                "UPSN" => Carrier.Ups,
+                _ => Carrier.Other
+            });
+    }
+}`,
+      note: 'Only this class knows the carrier’s field names, units and codes. When the carrier changes its API, or you switch carriers, one class changes and the Shipping model doesn’t. The same idea wraps a legacy system during a [[style-patterns|strangler fig]] migration. Compiled and run on .NET 10.' },
+
+    { k: 'table', id: 'ddd-arch', t: 'Where DDD lands in the architecture', v: 'Common',
+      cols: ['DDD idea', 'In the system', 'Rule of thumb'], rows: [
+      ['Bounded context', 'A module in a modular monolith, or one or more services with their own database', 'A service never spans two contexts; when in doubt, start coarse and split later'],
+      ['Aggregate', 'The unit of one transaction and one lock; its ID makes a natural partition key', 'Never split one aggregate across services or databases'],
+      ['Context map', 'The integration on each arrow: an API, events, or a translator', 'Draw it before the services: it shows who must coordinate releases'],
+      ['Domain event', 'Integration events on a broker through an outbox; [[msg-saga|sagas]] for work across contexts', 'Past-tense names and versioned schemas'],
+      ['Repository', 'EF Core or a document store behind an interface, one per aggregate', 'Loads and saves whole aggregates; no `IQueryable` leaks out'],
+      ['Queries across aggregates', 'Read models built from events (CQRS)', 'Keep reports and searches off the write model'],
+      ['Layers', 'Domain (no framework code), application (use cases), infrastructure (database, broker), API', 'The domain project references nothing else: hexagonal or clean architecture']
+    ], note: 'Microsoft’s [boundary guidance](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries): a microservice shouldn’t span more than one bounded context, aggregates are often good candidates for services, and when in doubt, start with coarser services.' },
+
+    { k: 'gb', id: 'ddd-answer', t: 'Answering “how would you split this into services?”', v: 'Must know', lang: 'text', bad: `
+"One service per table: ProductService,            ✗
+ OrderService, CustomerService, PaymentService.
+ They call each other's CRUD APIs."`,
+      badNote: 'Entity services: placing one order calls four services in a row, every change crosses team lines, and the rules end up in whichever service calls the others.',
+      good: `
+1. Walk the events: product published, order       ✓
+   placed, payment captured, parcel shipped.
+2. Cut where the language and the owner change:
+   Catalog, Ordering, Payments, Shipping.
+3. Core or not? Pricing and ordering get the care;
+   payments and sign-in are bought.
+4. Inside Ordering, the Order aggregate keeps the
+   rules (lines, total, status), saved in one go.
+5. Between contexts: OrderPlaced via an outbox, and
+   an anti-corruption layer in front of the carrier.
+6. Start as modules of one deployable; move a
+   context out when its team or load needs it.`,
+      goodNote: 'Business first, then boundaries, then the model inside, then the wiring: the order that [[flow-score|scores well]].' },
+
+    { k: 'call', kind: 'trap', text: '**DDD everywhere.** Aggregates, repositories and events cost code and ceremony. Use them where the rules are rich and change often, in the core; a supporting admin screen is fine as a table and a form.' }
   ]
 });
 
@@ -5808,6 +6155,8 @@ window.SDI.push({
 
     { k: 'terms', id: 'terms-api', g: 'api', t: 'APIs and security', v: 'Common' },
 
+    { k: 'terms', id: 'terms-ddd', g: 'ddd', t: 'Domain-driven design', v: 'Common' },
+
     { k: 'terms', id: 'terms-fe', g: 'fe', t: 'Frontend and micro-frontends', v: 'Common' },
 
     { k: 'terms', id: 'terms-edge', g: 'edge', t: 'Network, maps and media', v: 'Common' },
@@ -5840,6 +6189,8 @@ window.SDI_FINDER = [
     ['Design the API', 'styles, resources, pagination, status codes', ['api-styles', 'api-rest', 'api-page', 'api-status']],
     ['Push updates to clients', 'WebSockets, SSE, mobile push', ['api-rt', 'rtm-live', 'rtm-chat', 'rtm-notify']],
     ['Model the data', 'entities, queries, keys, graphs and trees', ['db-model', 'db-shapes', 'db-key']],
+    ['Find service boundaries', 'domain events, bounded contexts, core or not', ['ddd-storm', 'ddd-bc', 'ddd-sub', 'ddd-answer']],
+    ['Model business rules in code', 'aggregates, value objects, invariants', ['ddd-agg', 'ddd-code', 'ddd-lang', 'ddd-blocks']],
     ['Pick a database', 'by access pattern and consistency', ['db-choose', 'db-families', 'tech-map', 'style-data']],
     ['Know a technology’s limits', 'Kafka, Redis, DynamoDB, Cosmos DB, PostgreSQL', ['tech-map', 'tech-kafka', 'tech-redis', 'tech-nosql', 'tech-pg']],
     ['Upload big files', 'pre-signed URLs, SAS, multipart', ['pat-blob', 'pat-sas', 'media-video']],
@@ -5861,6 +6212,7 @@ window.SDI_FINDER = [
     ['Make retries safe', 'idempotency keys and dedupe', ['rel-idem', 'msg-inbox-code', 'rel-retry', 'txn-pay']],
     ['Process data in batch or stream', 'Lambda, Kappa, CDC, windows', ['style-batch', 'style-lk', 'style-cdc', 'style-windows']],
     ['Call customers back', 'signed webhooks, retries, isolation', ['inf-hooks', 'msg-dlq', 'rel-retry']],
+    ['Connect bounded contexts', 'context map, domain and integration events, translators', ['ddd-map', 'ddd-events', 'ddd-acl']],
     ['Make micro-frontends work together', 'events, shared libraries, loading code at run time', ['mfe-talk', 'mfe-share', 'mfe-mf', 'mfe-nf']]
   ] },
   { g: 'Keep it running', rows: [
