@@ -975,12 +975,12 @@ window.NCS_META = {
   lede: 'Copy-paste C#, ASP.NET Core and data-access patterns for **.NET 10 LTS**. Start just below with the order a request passes through the middleware, then `shop.cs`: one file that touches every group, with each line linked to the section that explains it. Or pick a section or a task from the map, or search for an API, a concept or an error.',
   now: { label: 'Release status, November 2026', items: [
     { tone: 'g', t: '.NET 10 LTS, C# 14', d: 'What this sheet targets. Supported until November 14, 2028.' },
-    { tone: 'a', t: '.NET 11, C# 15', d: 'Released November 10, 2026. STS, supported until November 14, 2028.' },
+    { tone: 'a', t: '.NET 11, C# 15', d: 'Released November 10, 2026. STS, supported until November 14, 2028. What changed: the NET11 section.' },
     { tone: 'b', t: '.NET 8 and .NET 9', d: 'Out of support since November 10, 2026. Move to .NET 10.' }
   ] },
   map: 'The middleware order first, then six groups in the order you would build a service.',
   badges: [
-    { match: 'C# 15|\\.NET 11', tone: 'next', eg: 'C# 15', d: 'newest release, needs .NET 11' },
+    { match: 'C# 15|\\.NET 11|EF 11', tone: 'next', eg: 'C# 15', d: 'newest release, needs .NET 11' },
     { match: 'C# 14|\\.NET 10|EF 10', tone: 'new', eg: 'C# 14', d: 'the current LTS, .NET 10' },
     { eg: 'C# 12', d: 'older, on every supported version' }
   ],
@@ -991,7 +991,7 @@ window.NCS_META = {
     empty: 'Try an API (“ExecuteUpdate”), a concept (“captive”) or a number (“2100”).'
   },
   foot: [
-    'The .NET Cheatsheet: {count}. Written for .NET 10 LTS and C# 14; cards marked C# 15 or .NET 11 need the release that shipped on November 10, 2026. Release dates and support windows checked on November 13, 2026.',
+    'The .NET Cheatsheet: {count}. Written for .NET 10 LTS and C# 14; cards marked C# 15, .NET 11 or EF 11 need the release that shipped on November 10, 2026. Release dates and support windows checked on November 13, 2026; the What\'s new in .NET 11 section against Microsoft Learn on December 12, 2026.',
     'Companions in this library: [Failure Modes & Fixes](https://ngtuanloc.github.io/Claude-Cheatsheet/failure-modes-and-fixes.html) for the production bugs, and the .NET Memory & Performance and Multithreading manuals for depth on the concurrency and performance sections.'
   ],
   /* shop.cs, line by line: [section id or '', code, language?]. With no group it sits at the top of the page. */
@@ -1127,7 +1127,7 @@ window.NCS_GROUPS = [
   { id: 'app', name: 'App foundations', q: 'How is an application wired together?', secs: ['di', 'cfg', 'log', 'host'] },
   { id: 'web', name: 'Web APIs', q: 'How do I serve HTTP requests?', secs: ['mw', 'api', 'ctr', 'sec'] },
   { id: 'data', name: 'Data and integration', q: 'How do I talk to databases and other services?', secs: ['ef', 'dap', 'cache', 'http', 'msg'] },
-  { id: 'ship', name: 'Test and ship', q: 'How do I prove it works and get it to production?', secs: ['tst', 'cli', 'dep', 'ver'] }
+  { id: 'ship', name: 'Test and ship', q: 'How do I prove it works and get it to production?', secs: ['tst', 'cli', 'dep', 'ver', 'net11'] }
 ];
 
 /* "I want to…" rows: [task, hint, [card ids]]. The first card is where the task link lands,
@@ -1178,7 +1178,9 @@ window.NCS_TASKS = [
   ['Load-test an API', 'k6 scripts, thresholds, test types', ['tst-k6', 'tst-k6-kinds', 'tst-k6-run']],
   ['Set up a solution and shared build settings', 'solution files, packages, SDK version', ['cli-cmds', 'cli-props', 'cli-cpm', 'cli-file']],
   ['Run the whole system locally', 'Aspire AppHost and dashboard', ['dep-graph', 'dep-apphost', 'dep-defaults', 'dep-cli']],
-  ['Ship to containers or Kubernetes', 'images, probes, proxies', ['dep-container', 'dep-k8s', 'dep-dockerfile', 'dep-proxy']]
+  ['Ship to containers or Kubernetes', 'images, probes, proxies', ['dep-container', 'dep-k8s', 'dep-dockerfile', 'dep-proxy']],
+  ['See what\'s new in .NET 11 and C# 15', 'unions, async validation, EF Core 11, SDK', ['net11-union', 'net11-asyncval', 'net11-ef-linq', 'net11-libs']],
+  ['Move an app from .NET 10 to .NET 11', 'SDK, target, packages, breaking changes', ['net11-upgrade', 'net11-ef-break', 'ver-table']]
 ];
 /*@@FILE sheet/05-widget-data.js@@*/
 /* ===== [05-widget-data.js] Data for the picker, steps and configuration widgets ===== */
@@ -4718,6 +4720,191 @@ dotnet --list-sdks
 dotnet --list-runtimes
 dotnet list package --outdated   # dependencies that also need a bump
 grep -r "<TargetFramework" --include=*.csproj --include=*.props .` }
+  ]
+});
+/*@@FILE sheet/26-data-net11.js@@*/
+/* ===== [26-data-net11.js] Test and ship: What's new in .NET 11 (NET11) ===== */
+window.NCS = window.NCS || [];
+
+window.NCS.push({
+  id: 'net11', code: 'NET11', name: 'What\'s new in .NET 11',
+  blurb: '.NET 11 shipped on November 10, 2026 with C# 15. It is a Standard Term Support release, supported until November 14, 2028: the same day as .NET 10 LTS, so you move for the features, not for longer support. Every card in this section needs .NET 11; the rest of the sheet stays on .NET 10.',
+  short: [
+    'Target `net11.0` and C# 15 comes with it: unions, `closed` hierarchies, `with(...)` arguments and labeled `break` / `continue`.',
+    'EF Core 11 runs only on .NET 11. Read its breaking changes first: SqlClient 7 moves Entra ID sign-in to a separate package.',
+    'Runtime async and the new memory-safety rules are still previews: opt in only to try them.'
+  ],
+  blocks: [
+    { k: 'sub', t: 'C# 15' },
+    { k: 'snip', id: 'net11-union', t: 'Union types: a value that is one of a fixed set of types', v: 'C# 15', code: `
+public record class Shipped(string Tracking);
+public record class Cancelled(string Reason);
+public union Delivery(Shipped, Cancelled);           // exactly one of these, nothing else
+
+Delivery d = new Shipped("1Z999AA1");                 // converts from either case
+string label = d switch
+{
+    Shipped s   => $"shipped, tracking {s.Tracking}",
+    Cancelled c => $"cancelled: {c.Reason}",          // exhaustive: no _ arm, no warning
+};
+
+public union Reading(int, string);                   // any types, even int and string
+Reading r = 42;`,
+      note: 'Add a case later and every `switch` that misses it gets a warning, so the compiler finds the code to update. Unions serialize as their active case (see the JSON card below).' },
+
+    { k: 'snip', id: 'net11-closed', t: '`closed` hierarchies: subtypes only in your assembly', v: 'C# 15', code: `
+[JsonPolymorphic(InferClosedTypePolymorphism = true)]   // JSON finds the subtypes on its own
+public closed record class Payment;                      // implicitly abstract
+public record class Card(string Last4) : Payment;
+public record class Invoice(int DueDays) : Payment;
+
+decimal Fee(Payment p) => p switch
+{
+    Card    => 0.30m,
+    Invoice => 0m,                                       // every subtype handled: no _ arm
+};`,
+      note: 'Only the declaring assembly can derive from a `closed` class. A subtype that is not itself `closed` can be extended elsewhere, so mark it `closed` too if the check should go deeper.',
+      call: { kind: 'tip', text: '**Union or `closed`?** A union joins types that already exist, even `int` and `string`. A `closed` hierarchy is your own base type with a fixed list of subtypes that share its members.' } },
+
+    { k: 'snip', id: 'net11-syntax', t: '`with(...)` arguments, labeled `break`, extension indexers', v: 'C# 15', code: `
+List<NewOrder> batch = [with(capacity: 500), .. pending];   // constructor arguments come first
+HashSet<string> skus = [with(StringComparer.OrdinalIgnoreCase), "ab-1", "AB-1"];   // 1 item
+
+orders: foreach (var order in pending)
+{
+    foreach (var line in order.Lines)
+    {
+        if (line.Qty == 0) continue orders;       // go to the next order
+        if (line.Price < 0) break orders;         // leave both loops: no flag, no goto
+    }
+}
+
+public static class SequenceIndexer
+{
+    extension(IEnumerable<int> sequence)          // indexers now work in extension blocks
+    {
+        public int this[int index] => sequence.ElementAt(index);
+    }
+}
+IEnumerable<int> numbers = Enumerable.Range(1, 10);
+int third = numbers[2];                           // 3`,
+      note: 'The IDE0410 rule points out flag variables and `goto` that a labeled `break` or `continue` can replace.' },
+
+    { k: 'sub', t: 'ASP.NET Core 11' },
+    { k: 'snip', id: 'net11-asyncval', t: 'Async validation: check the database before the handler runs', v: '.NET 11', code: `
+builder.Services.AddValidation();
+
+public sealed class UniqueEmailAttribute : AsyncValidationAttribute
+{
+    protected override ValidationResult? IsValid(object? value, ValidationContext context) =>
+        throw new InvalidOperationException("Use IsValidAsync.");        // async only
+
+    protected override async Task<ValidationResult?> IsValidAsync(
+        object? value, ValidationContext context, CancellationToken ct)
+    {
+        var users = context.GetRequiredService<IUserService>();          // DI works here
+        return value is string email && await users.EmailExistsAsync(email, ct)
+            ? new ValidationResult("That email is already registered.")
+            : ValidationResult.Success;
+    }
+}
+
+public record SignUp([Required, UniqueEmail] string Email);
+app.MapPost("/signup", (SignUp body) => Results.Ok());   // taken email: 400 before this runs`,
+      note: 'For a rule across several properties, implement `IAsyncValidatableObject` and `yield return` the failures from `ValidateAsync`. No thread is blocked while the check waits.' },
+
+    { k: 'snip', id: 'net11-api', t: 'Endpoints: unions, `[ShortCircuit]`, OpenAPI 3.2, zstd', v: '.NET 11', code: `
+public union StockLevel(int, string);         // in JSON bodies only, not route or query values
+app.MapGet("/stock/{sku}", (string sku) => new StockLevel(12));     // body: 12
+
+app.MapGet("/health", [ShortCircuit] () => "Healthy");   // runs right after routing, skips the rest
+
+builder.Services.AddOpenApi();               // documents are OpenAPI 3.2 by default now
+// a client generator that can't read 3.2? keep 3.1:
+// builder.Services.AddOpenApi(o => o.OpenApiVersion = OpenApiSpecVersion.OpenApi3_1);
+
+builder.Services.AddResponseCompression();   // zstd is on by default, next to br and gzip`,
+      note: '`[ShortCircuit(404)]` sets the status code too, and the attribute also works on controllers. OpenAPI 3.2 also describes `TypedResults.ServerSentEvents` streams and HTTP `QUERY`.' },
+
+    { k: 'table', id: 'net11-aspnet-more', t: 'Also new in ASP.NET Core 11', cols: ['Area', 'What changed'], rows: [
+      ['SignalR', 'Clients swap an expiring token without reconnecting: `EnableAuthenticationRefresh = true` in `MapHub`, `.WithAuthenticationRefresh()` on the client. A client can also cancel a running hub call.'],
+      ['Endpoint filters', 'They run even when binding fails, so a filter can shape the 400 response.'],
+      ['Identity', 'It uses `TimeProvider`, so tests can fake the clock, and passkeys get a name from the authenticator.'],
+      ['Rate limiting', 'Fixed-window `Retry-After` values now match the start of the next window.'],
+      ['Kestrel', 'HTTP/3 answers the first request sooner, and a malformed HTTP/1.1 request no longer costs an exception.'],
+      ['Templates and tools', '`dotnet new mcpserver` ships with the SDK, and `dotnet user-jwts create --file app.cs` works for file-based apps.']
+    ] },
+
+    { k: 'sub', t: 'EF Core 11' },
+    { k: 'snip', id: 'net11-ef-linq', t: '`FullJoin` and `MaxByAsync` in queries', v: 'EF 11', code: `
+var reconcile = await db.Orders
+    .FullJoin(db.Payments, o => o.Id, p => p.OrderId,
+              (o, p) => new { Order = o, Payment = p })   // FULL JOIN: unmatched rows from both
+    .Where(x => x.Order == null || x.Payment == null)     // orders never paid, payments with no order
+    .ToListAsync(ct);
+
+var biggest = await db.Orders.MaxByAsync(o => o.Total);   // SELECT TOP(1) ... ORDER BY Total DESC`,
+      note: 'Without any code change, queries get leaner SQL: split queries stop joining navigations they don\'t use and drop redundant `ORDER BY` columns (Microsoft measured 22 to 29% faster). On SQL Server 2025 (compatibility level 170), `Contains` on a JSON-stored list becomes `JSON_CONTAINS`.' },
+
+    { k: 'snip', id: 'net11-ef-tools', t: '`dotnet ef`: one-step migrations and a config file', v: 'EF 11', lang: 'bash', code: `
+dotnet ef database update AddLoyalty --add     # create the migration and apply it in one step
+dotnet ef migrations list --context "*"         # every DbContext in the project
+dotnet ef migrations remove --offline           # no database connection needed
+# .config/dotnet-ef.json holds the options you used to type every time:
+#   { "project": "src/Shop.Data", "startupProject": "src/Shop.Api", "context": "AppDb" }`,
+      note: '`--add` still writes the migration files to disk, so they go into source control as before.' },
+
+    { k: 'table', id: 'net11-ef-break', t: 'Check before you upgrade to EF Core 11', cols: ['Change', 'What to do'], rows: [
+      ['`Microsoft.Data.SqlClient` 7.0 moved Entra ID sign-in (managed identity, `Active Directory Default`) out of the main package', 'Add the `Microsoft.Data.SqlClient.Extensions.Azure` package, or those connections can\'t sign in'],
+      ['The default SQL Server compatibility level is now 160 (SQL Server 2022), up from 150', 'On an older server, pass `o => o.UseCompatibilityLevel(150)` to `UseSqlServer`'],
+      ['`Migrate()` throws when the project has no migrations', 'Remove the call, or ignore `RelationalEventId.MigrationsNotFound`'],
+      ['`Microsoft.EntityFrameworkCore.Tools` no longer brings in `Microsoft.EntityFrameworkCore.Design`', 'Reference `.Design` yourself, with `PrivateAssets="all"`'],
+      ['The `<EFOptimizeContext>` property is gone', 'Set `EFScaffoldModelStage` and `EFPrecompileQueriesStage` to `publish`'],
+      ['Split queries throw `DbQueryConcurrencyException` when data changes between their queries', 'Retry, use a snapshot transaction, or switch that query to `AsSingleQuery()`']
+    ], call: { kind: 'trap', text: '**EF Core 11 runs only on .NET 11.** An app that stays on .NET 10 LTS stays on EF Core 10.' } },
+
+    { k: 'sub', t: 'Runtime, libraries and SDK' },
+    { k: 'snip', id: 'net11-libs', t: 'Library additions you will use', v: '.NET 11', code: `
+ProcessTextOutput git = await Process.RunAndCaptureTextAsync("git", ["rev-parse", "HEAD"]);
+Console.WriteLine($"{git.StandardOutput.Trim()} (exit {git.ExitStatus.ExitCode})");   // one call
+
+foreach (var (order, payment) in orders.LeftJoin(payments, o => o.Id, p => p.OrderId))
+    Console.WriteLine($"{order.Id}: {payment?.Amount.ToString() ?? "unpaid"}");   // tuples back
+var both = orders.FullJoin(payments, o => o.Id, p => p.OrderId);     // rows from both sides
+
+var bySku = EqualityComparer<Line>.Create(l => l.Sku);              // a comparer from a key
+using Stream body = new StringStream(yaml, Encoding.UTF8);           // a string as a Stream
+using var zstd = new ZstandardStream(file, CompressionLevel.Fastest);   // in System.IO.Compression`,
+      note: '`LeftJoin`, `RightJoin` and `FullJoin` now return tuples when you leave out the result selector. The THR section\'s `RunAsync` helper still adds what the one-call version doesn\'t show here: a timeout that kills the whole process tree.' },
+
+    { k: 'snip', id: 'net11-json', t: 'System.Text.Json: unions and JSON Lines', v: '.NET 11', code: `
+public union Reading(int, string);
+string a = JsonSerializer.Serialize<Reading>(21);           // 21
+string b = JsonSerializer.Serialize<Reading>("warm");       // "warm": the active case, no $type
+
+await JsonSerializer.SerializeAsyncEnumerable(pipe, ReadOrdersAsync(ct),
+    topLevelValues: true);                                  // JSON Lines: one value per line
+
+JsonTypeInfo<OrderDto> info = options.GetTypeInfo<OrderDto>();   // no cast any more`,
+      note: 'A union whose cases are objects can pick its case from the payload\'s property names with `[JsonUnion(TypeClassifier = typeof(JsonUnionTypeStructuralClassifier))]`.' },
+
+    { k: 'snip', id: 'net11-sdk', t: 'SDK and tooling', v: '.NET 11', lang: 'bash', code: `
+dotnet test --timeout 90s --maximum-failed-tests 5   # stop a stuck or failing run early
+dotnet new xunit --xunit-version v3                   # xUnit v3 on Microsoft.Testing.Platform
+dotnet new mcpserver -o Shop.Mcp                      # MCP server template, now in the SDK
+dotnet publish -t:PublishContainer -p:SOURCE_DATE_EPOCH="$(git log -1 --pretty=%ct)"   # same digest
+# file-based apps can split into files: put  #:include helpers.cs  at the top of app.cs`,
+      note: 'The two `dotnet test` options need Microsoft.Testing.Platform, the default runner for xUnit v3. The `dotnet` CLI itself now starts as Native AOT and keeps an MSBuild server warm, so repeated commands start faster.' },
+
+    { k: 'table', id: 'net11-upgrade', t: 'Move a .NET 10 app to .NET 11', cols: ['Step', 'What to do'], rows: [
+      ['SDK', 'Install the .NET 11 SDK, and update `global.json` if the repo pins one.'],
+      ['Target', '`<TargetFramework>net11.0</TargetFramework>`. C# 15 becomes the default language version.'],
+      ['Packages', 'Move the `Microsoft.*` packages to 11.x. For EF Core 11, work through the table above first.'],
+      ['OpenAPI', 'Documents are now OpenAPI 3.2. Set `OpenApi3_1` if a client generator can\'t read 3.2.'],
+      ['Servers', 'x64 machines need `x86-64-v2` (SSE4.2, POPCNT). An older CPU stops at startup with "missing one or more of the baseline instruction sets".'],
+      ['Previews', 'Runtime async (`<Features>runtime-async=on</Features>`) and the memory-safety rules (`<LangVersion>preview</LangVersion>`) are opt-in previews. Leave them off in production.'],
+      ['Check', 'Run the tests and a load test, and read the .NET 11 breaking-changes list.']
+    ] }
   ]
 });
 /*@@FILE sheet/80-widgets.js@@*/
