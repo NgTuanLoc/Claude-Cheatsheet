@@ -60,6 +60,9 @@ LIGHT_IN_DARK_JS = r'''
   return Object.entries(out).map(([k, n]) => k + ' x' + n);
 }
 '''
+WIDE_JS = '''() => [...document.querySelectorAll('.blk, .call, .gcard')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 2 && !e.querySelector('.src, .tbl-wrap, .dg-scroll, .pmap, .wdg-code')).map(e => e.id || e.className).slice(0, 10)'''
+# the reader's text size: body text and code, as rendered
+FSZ_JS = "() => [document.querySelector('.sec-blurb') || document.body, document.querySelector('.blks .src') || document.body].map(e => parseFloat(getComputedStyle(e).fontSize))"
 FLIP_JS = "s => document.querySelectorAll('.blk[data-state]').forEach(c => c.setAttribute('data-state', s))"
 
 def listen(pg, errs):
@@ -93,7 +96,7 @@ def run():
                     seen = pg.evaluate(OVERLAP_JS); pg.evaluate(FLIP_JS, 'f')        # every diagram, both states
                     seen += pg.evaluate(OVERLAP_JS); pg.evaluate(FLIP_JS, 'b')
                     for o in seen: problems.append((where, o))
-                    wide = pg.evaluate('''() => [...document.querySelectorAll('.blk, .call, .gcard')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 2 && !e.querySelector('.src, .tbl-wrap, .dg-scroll, .pmap, .wdg-code')).map(e => e.id || e.className).slice(0, 10)''')
+                    wide = pg.evaluate(WIDE_JS)
                     if wide: problems.append((where, 'content wider than its card', wide))
                     long_code = pg.evaluate('''() => document.body.classList.contains('wrap') ? [] : [...document.querySelectorAll('.blks .src')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 2).map(e => e.closest('[data-id]').dataset.id)''')
                     if long_code: problems.append((where, 'code lines too long for their card (shorten or break them)', sorted(set(long_code))[:20]))
@@ -184,6 +187,26 @@ def run():
         visible = pg.evaluate("() => [...document.querySelectorAll('.sec .short, .sec .jump, .sec .blks')].filter(e => e.getClientRects().length).length")
         if shut != st['sections'] or visible: problems.append(('collapse', f'{shut} of {st["sections"]} sections closed, {visible} parts still visible'))
         pg.click('#collapse-all')
+
+        # text size: A+ up to 135% grows prose and code, nothing spills sideways, and a click on the % resets it
+        f0 = pg.evaluate(FSZ_JS)
+        for _ in range(6):
+            if pg.get_attribute('#fs-up', 'aria-disabled') == 'true': break
+            pg.click('#fs-up')
+        pg.wait_for_timeout(150)
+        f1 = pg.evaluate(FSZ_JS); pct = pg.inner_text('#fs-val').strip()
+        report['text size'] = f'{pct}: text {f0[0]:g}px -> {f1[0]:g}px, code {f0[1]:g}px -> {f1[1]:g}px'
+        if pct != '135%' or f1[0] < f0[0] * 1.3 or f1[1] < f0[1] * 1.3: problems.append(('text size', 'A+ should reach 135% and grow prose and code', [pct, f0, f1]))
+        ov = pg.evaluate('() => [document.documentElement.scrollWidth, window.innerWidth]')
+        if ov[0] > ov[1] + 1: problems.append(('text size', 'at 135% the page scrolls sideways', ov))
+        wide = pg.evaluate(WIDE_JS)
+        if wide: problems.append(('text size', 'at 135% content is wider than its card', wide))
+        tight = pg.evaluate("() => [...document.querySelectorAll('.nav-i .c, .grow .c, .pg, .sec-h .code, .tbtn, .gchip, .jchip')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 1).map(e => e.textContent.trim()).slice(0, 10)")
+        if tight: problems.append(('text size', 'at 135% a label is wider than its box', tight))
+        pg.evaluate("() => { const c = document.querySelectorAll('.blks > .blk'); if (c.length) { c[Math.floor(c.length / 2)].scrollIntoView(); scrollBy(0, -80); } }"); pg.wait_for_timeout(120)
+        path = f'{SHOTS}/light-desk-135.png'; pg.screenshot(path=path); made.append(path)
+        pg.click('#fs-val'); pg.wait_for_timeout(100)
+        if pg.inner_text('#fs-val').strip() != '100%' or abs(pg.evaluate(FSZ_JS)[0] - f0[0]) > 0.1: problems.append(('text size', 'clicking the % does not reset the text to 100%'))
         if errs: problems.append(('interactions', 'console', errs[:5]))
         ctx.close()
 
@@ -198,6 +221,17 @@ def run():
         if not (30 <= t <= 130): problems.append(('phone', f'menu jump to #{target} landed at top = {t}'))
         ov = pg.evaluate('() => [document.documentElement.scrollWidth, window.innerWidth]')
         if ov[0] > ov[1] + 1 or pg.evaluate("() => document.body.classList.contains('nav-open')"): problems.append(('phone', 'the menu left the page scrolled sideways or open', ov))
+        bar = pg.evaluate("() => { const t = document.querySelector('.top'); return [t.scrollWidth, t.clientWidth]; }")
+        if bar[0] > bar[1] + 1: problems.append(('phone', 'the toolbar does not fit the screen', bar))
+        for _ in range(6):
+            if pg.get_attribute('#fs-up', 'aria-disabled') == 'true': break
+            pg.click('#fs-up')
+        pg.wait_for_timeout(150)
+        ov = pg.evaluate('() => [document.documentElement.scrollWidth, window.innerWidth]')
+        if ov[0] > ov[1] + 1: problems.append(('phone', 'at 135% the page scrolls sideways', ov))
+        pg.evaluate("() => { const c = document.querySelectorAll('.blks > .blk'); if (c.length) { c[Math.floor(c.length / 2)].scrollIntoView(); scrollBy(0, -80); } }"); pg.wait_for_timeout(120)
+        path = f'{SHOTS}/light-mob-135.png'; pg.screenshot(path=path); made.append(path)
+        pg.evaluate("() => document.getElementById('fs-val').click()")     # the % is hidden on narrow phones
         report['first section starts at (phone)'] = str(pg.evaluate("() => Math.round((document.querySelector('.sec').getBoundingClientRect().top + scrollY) / innerHeight * 10) / 10")) + ' screens'
         if errs: problems.append(('phone', 'console', errs[:5]))
         ctx.close()

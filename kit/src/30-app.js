@@ -429,6 +429,29 @@
   setWrap(wrap);
   wrapBtn.addEventListener('click', function () { setWrap(!wrap); try { localStorage.setItem('ncs-wrap', wrap ? '1' : '0'); } catch (e) { } });
 
+  /* text size: A− / A+ in five steps, remembered like the theme. Every font size in the page is calc(size*var(--fs,1)),
+     and diagrams grow with it up to their card's width. The reader keeps their place while the text changes size. */
+  var FS = [0.9, 1, 1.1, 1.2, 1.35], fsI = 1, fsDn = $('#fs-dn'), fsUp = $('#fs-up'), fsVal = $('#fs-val');
+  try { var fs0 = FS.indexOf(parseFloat(localStorage.getItem('ncs-font'))); if (fs0 >= 0) fsI = fs0; } catch (e) { }
+  function fsAnchor() {
+    var y = $('.top').getBoundingClientRect().bottom, els = $$('#hero, #prog, #map, .gband, .sec-h, .blks > [data-id], .blks > .sub');
+    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.height && r.bottom > y + 4) return { el: els[i], top: r.top }; }
+    return null;
+  }
+  function setFs(i, keep) {
+    fsI = Math.max(0, Math.min(FS.length - 1, i));
+    var a = keep && window.scrollY > 0 ? fsAnchor() : null, pct = Math.round(FS[fsI] * 100) + '%';
+    document.documentElement.style.setProperty('--fs', String(FS[fsI]));
+    fsVal.textContent = pct; fsVal.setAttribute('aria-label', 'Text size ' + pct + (fsI === 1 ? '' : ', click to reset to 100%'));
+    fsDn.setAttribute('aria-disabled', String(fsI === 0)); fsUp.setAttribute('aria-disabled', String(fsI === FS.length - 1));
+    if (a) window.scrollBy(0, a.el.getBoundingClientRect().top - a.top);
+  }
+  function stepFs(i) { if (i < 0 || i >= FS.length || i === fsI) return; setFs(i, true); try { localStorage.setItem('ncs-font', String(FS[fsI])); } catch (e) { } }
+  setFs(fsI, false);
+  fsDn.addEventListener('click', function () { stepFs(fsI - 1); });
+  fsUp.addEventListener('click', function () { stepFs(fsI + 1); });
+  fsVal.addEventListener('click', function () { stepFs(1); });
+
   /* mobile nav */
   mb.addEventListener('click', function () { document.body.classList.contains('nav-open') ? closeNav() : openNav(); });
   scrim.addEventListener('click', closeNav);

@@ -3,7 +3,8 @@
 One cheatsheet = the kit's engine (`kit/src`, never edited per sheet) + one **sheet** folder you write.
 `kit/starter/` is a small complete sheet that uses every feature except top groups. Copy it and replace the content.
 
-Kit version 1.2: a group can sit at the top of the page (`top: true`), right under the hero.
+Kit version 1.3: every page has a text-size control in its toolbar (A− / A+, 90% to 135%), remembered per browser.
+Kit 1.2 added a group that sits at the top of the page (`top: true`), right under the hero.
 Kit 1.1 added the annotated file at the top of the page (`prog` without `group`).
 
 Contents: [Files](#files) · [Commands](#commands) · [Meta](#meta) · [Sections](#sections) · [Cards](#cards) · [Inline markup](#inline-markup) · [Diagrams](#diagrams) · [Widgets](#widgets) · [Languages](#languages) · [Styling rules](#styling-rules) · [Changing the kit](#changing-the-kit)
@@ -24,7 +25,7 @@ sheet/sheet.css           optional: styles for your own widgets
 
 ```bash
 python3 kit/build.py sheet -o <name>.html      # validate + assemble; writes nothing if a check fails
-python3 kit/shot.py <name>.html --shots shots  # headless checks in light/dark at 1440, 1024, 390 + screenshots
+python3 kit/shot.py <name>.html --shots shots  # headless checks in light/dark at 1440, 1024, 390, and at 135% text + screenshots
 python3 kit/split.py page.html sheet           # recover a sheet's sources from a published page
 ```
 
@@ -204,6 +205,13 @@ window.NCS_LANGS = { kt: { n: 'Kotlin', com: 'c', str: 'q', num: 'c', attr: 'at'
 - Never build a surface by swapping text and page colours (`background: var(--ink)`): it becomes a white slab in
   dark mode. `shot.py` fails on any light surface in dark mode.
 - Jumps use `data-to="<id>"` buttons, never `href="#…"` (hash links misbehave inside an artifact).
+- Text size: the toolbar's A− / A+ sets `--fs` on the page (0.9, 1, 1.1, 1.2 or 1.35, saved as `ncs-font` in
+  localStorage, like `ncs-theme`), and every font size is `calc(size*var(--fs,1))`. Write plain sizes in `sheet.css`:
+  the build rewrites its px, rem and `clamp()` font sizes the same way (toolbar rules keep theirs). A size written
+  inline by a widget's JavaScript does not follow the setting, so give that text a class in `sheet.css`. A box with a
+  fixed width that holds a label needs `em` or `calc(Npx*var(--fs,1))` so it grows with its text. Diagrams grow with
+  the setting up to their card's width. `shot.py` steps the page to 135% and fails on sideways scrolling, a card
+  wider than its column, or a label wider than its box.
 - The page is one self-contained file: no external scripts, images or fetches. Fonts come from Google Fonts with fallbacks.
 
 ## Changing the kit

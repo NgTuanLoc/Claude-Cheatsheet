@@ -6,7 +6,7 @@ self-contained HTML file, and runs the structural checks first. Nothing is writt
 import argparse, glob, html, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 
-KIT_VERSION = '1.2'
+KIT_VERSION = '1.3'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 
@@ -19,6 +19,24 @@ SHEET = os.path.abspath(args.sheet)
 def read(path):
     with open(path, encoding='utf-8') as f:
         return f.read()
+
+# The reader's text size (A− / A+ in the toolbar) multiplies every font size by var(--fs). kit/src/style.css is written
+# that way; a sheet's own sheet.css is rewritten here, so it can keep plain sizes. Toolbar rules keep theirs.
+FS_SKIP = re.compile(r'(^|[\s,>+~(])(\.top|\.tbtn|\.search|\.hits|\.fs-ctl)(?![\w-])')
+FS_SIZE = r'(?:clamp\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)|[\d.]+(?:px|rem))'
+
+def scale_fonts(css):
+    """Npx, Nrem and clamp() font sizes become calc(size*var(--fs,1)); idempotent, so a recovered sheet.css builds the same"""
+    def body(m):
+        sel, decls = m.group(1), m.group(2)
+        bare = re.sub(r'/\*[\s\S]*?\*/', '', sel).strip()
+        if bare.startswith('@') or FS_SKIP.search(bare):
+            return m.group(0)
+        wrap = lambda k: k.group(1) + 'calc(' + k.group(2) + '*var(--fs,1))'
+        decls = re.sub(r'(font-size\s*:\s*)(' + FS_SIZE + r')(?=\s*(?:!important\s*)?(?:;|$))', wrap, decls)
+        decls = re.sub(r'(\bfont\s*:\s*(?:(?:italic|oblique|normal|bold|bolder|lighter|small-caps|\d{3})\s+)*)(' + FS_SIZE + r')(?=[\s/])', wrap, decls)
+        return sel + '{' + decls + '}'
+    return re.sub(r'([^{}]*)\{([^{}]*)\}', body, css)
 
 def tagged(name, text):
     """every embedded file starts with a marker line, so split.py can take a page apart again"""
@@ -61,7 +79,7 @@ if os.path.exists(sheet_css) and '</style' in read(sheet_css).lower():
 # 3. assemble
 style = tagged('kit/style.css', read(os.path.join(SRC, 'style.css')))
 if os.path.exists(sheet_css):
-    style += tagged('sheet/sheet.css', read(sheet_css))
+    style += tagged('sheet/sheet.css', scale_fonts(read(sheet_css)))
 parts = {
     '/*@@STYLE@@*/': style.rstrip('\n'),
     '/*@@RENDER@@*/': (tagged('kit/10-render.js', read(os.path.join(SRC, '10-render.js'))) + tagged('kit/15-setup.js', read(os.path.join(SRC, '15-setup.js')))).rstrip('\n'),

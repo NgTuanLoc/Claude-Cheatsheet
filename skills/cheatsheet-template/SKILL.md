@@ -6,8 +6,9 @@ description: "Build or update an interactive HTML cheatsheet in the CheatSheet p
 # Cheatsheet template
 
 Loc keeps a library of cheatsheets that all look and work the same: one self-contained HTML page per topic, with
-groups, sections and cards, a task map, search, diagrams, widgets, and light and dark themes. Each page is built
-from a shared **kit** (the engine and tools) plus a **sheet** (the content you write), and published as an artifact.
+groups, sections and cards, a task map, search, diagrams, widgets, a text-size control, and light and dark themes.
+Each page is built from a shared **kit** (the engine and tools) plus a **sheet** (the content you write), and
+published as an artifact.
 
 Your job is the content. Do not rebuild the engine, restyle the page or write the HTML by hand: the kit already
 does that, and using it is what keeps every sheet consistent.
@@ -131,9 +132,10 @@ python3 kit/shot.py <name>-cheatsheet.html --shots shots # must end with "no pro
 ```
 
 Fix every reported problem in the sheet, not in the kit. Then Read four or five of the screenshots it lists (at
-least one light, one dark, one phone, and one of the top of the page with the annotated file) and look at them
-properly: is a diagram cramped, a label cut, a card mostly empty, a widget confusing, a file line cut off? The
-checks cannot judge that. Notes printed by the build are suggestions worth following.
+least one light, one dark, one phone, one of the top of the page with the annotated file, and `light-desk-135` or
+`light-mob-135`, the page at its largest text size) and look at them properly: is a diagram cramped, a label cut,
+a card mostly empty, a widget confusing, a file line cut off? The checks cannot judge that. Notes printed by the
+build are suggestions worth following.
 
 When you update an existing sheet, also confirm that cards you did not touch are unchanged (compare the old and new
 `sheet/` files).
@@ -143,6 +145,9 @@ When you update an existing sheet, also confirm that cards you did not touch are
 - Publish the HTML file with the Artifact tool. Follow that tool's own instructions for loading its design
   guidance first; the kit's page already meets the page contract, so do not restructure it.
 - New sheet: no `url`, a one-word `icon`, a one-sentence `description`. Existing sheet: pass its `url`.
+- The artifact server asks every page for a `<meta name="claude:search" content="...">` right after `<title>`: two to
+  four plain sentences, under 600 characters, on what the page is and how it is used. The kit does not write it, so
+  add it to the built file before publishing, and keep its text in the sheet's notes doc (a rebuild drops it).
 - Add or update the sheet's row in `claude/cheatsheet-library.md` (read it, change it, write the whole doc back).
 
 ## 6. Update the GitHub repo
@@ -180,6 +185,12 @@ next. He prefers short, direct answers with concrete evidence over long explanat
   it. This was a real bug Loc reported.
 - **Losing sources.** Nothing needs saving outside the artifact: the published page carries the sheet's files, and
   `split.py` gets them back. The working folder does not survive the session.
+- **Text that ignores the text-size setting.** Since kit 1.3 every page has A− / A+ in its toolbar (90% to 135%,
+  remembered per browser), and every font size is `calc(size*var(--fs,1))`. Write plain sizes in `sheet.css` (the
+  build rewrites them), never set a font size inline from a widget's JavaScript, and give a fixed-width box that
+  holds a label an `em` width. `shot.py` fails on sideways scrolling, a card wider than its column or a label wider
+  than its box at 135%. The pages not built from the kit (System Design Interview, Failure Modes & Fixes, the older
+  System Design page) carry their own copy of the control: change them by hand to match.
 - **Wanting a feature the kit lacks.** A custom widget goes in the sheet (`80-widgets.js`, `sheet.css`; see
   KIT.md). Change the kit itself only when every sheet should get the change, and follow "Changing the kit" in
   KIT.md, because it affects all published sheets.

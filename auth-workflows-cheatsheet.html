@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.1">
+<meta name="generator" content="cheatsheet-kit 1.3">
 <title>Auth Workflows Cheatsheet</title>
+<meta name="claude:search" content="Auth Workflows Cheatsheet: an interactive quick reference to how web apps and APIs prove who is calling, from Basic auth, cookies and passkeys to JWTs, OAuth 2 with PKCE, OpenID Connect, single sign-on and SAML. You read one picture of an OAuth sign-in, see why each method fits its case, hover dotted words for plain definitions, step through flow diagrams and search cards of ASP.NET Core, TypeScript and raw HTTP code. A long page of cards with a sidebar, a Must know filter and light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
-<script>(function(){try{var t=localStorage.getItem('ncs-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<script>(function(){try{var t=localStorage.getItem('ncs-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}var f=parseFloat(localStorage.getItem('ncs-font'));if(f>=0.5&&f<=2){document.documentElement.style.setProperty('--fs',String(f));}}catch(e){}})();</script>
 <style>
 /*@@FILE kit/style.css@@*/
 :root{
   color-scheme: light;
+  --fs:1; /* the reader's text size (A− / A+); every font size is calc(size*var(--fs,1)) */
   --bg:#ffffff; --surface:#faf8f4; --surface-2:#f3efe7;
   --ink:#1d1a16; --ink-2:#4f4940; --ink-3:#81796d;
   --line:#ebe5da; --line-2:#d8d0c1;
@@ -64,7 +66,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
 html{background:var(--bg);-webkit-text-size-adjust:100%;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-sans);font-feature-settings:"ss01"}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fs,1))/1.6 var(--f-sans);font-feature-settings:"ss01"}
 [hidden]{display:none!important}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent-fill);outline-offset:2px;border-radius:5px}
@@ -74,10 +76,10 @@ svg{flex:none}
 /* ---------- layout ---------- */
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-inline:clamp(16px,2.4vw,36px);max-width:1400px;margin:0 auto}
 .side{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100dvh;overflow-y:auto;padding-block:22px 48px;padding-right:14px;border-right:1px solid var(--line);scrollbar-width:thin}
-.side-brand{font:600 1.12rem/1.15 var(--f-serif);letter-spacing:-.01em;margin:0 0 4px 6px}
-.side-meta{margin:0 0 12px 6px;font:500 11px/1.4 var(--f-mono);color:var(--ink-3)}
+.side-brand{font:600 calc(1.12rem*var(--fs,1))/1.15 var(--f-serif);letter-spacing:-.01em;margin:0 0 4px 6px}
+.side-meta{margin:0 0 12px 6px;font:500 calc(11px*var(--fs,1))/1.4 var(--f-mono);color:var(--ink-3)}
 .nav-g{margin-top:12px}
-.nav-gh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px;cursor:pointer;text-align:left;border-radius:6px;font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.nav-gh{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:6px;cursor:pointer;text-align:left;border-radius:6px;font:600 calc(11px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .nav-gh:hover{background:var(--surface-2);color:var(--ink)}
 .nav-g.cur .nav-gh{color:var(--ink)}
 .nav-gh.on{background:var(--accent-soft);color:var(--ink)}
@@ -85,10 +87,10 @@ svg{flex:none}
 .nav-g.shut .chev{transform:rotate(-90deg)}
 .nav-list{list-style:none;margin:2px 0 0 6px;padding:0 0 0 6px;border-left:1px solid var(--line)}
 .nav-g.shut .nav-list{display:none}
-.nav-i{display:flex;gap:6px;width:100%;background:none;border:0;padding:4px 8px;font-size:13.5px;color:var(--ink-2);text-align:left;cursor:pointer;border-radius:5px;line-height:1.35;align-items:baseline}
-.nav-i .c{font:600 10.5px/1.7 var(--f-mono);color:var(--accent);flex:none;width:40px;letter-spacing:.04em}
-.nav-i .n{flex:1;min-width:0}
-.nav-i .ct{font:500 10.5px var(--f-mono);color:var(--ink-3)}
+.nav-i{display:flex;gap:6px;width:100%;background:none;border:0;padding:4px 8px;font-size:calc(13.5px*var(--fs,1));color:var(--ink-2);text-align:left;cursor:pointer;border-radius:5px;line-height:1.35;align-items:baseline}
+.nav-i .c{font:600 calc(10.5px*var(--fs,1))/1.7 var(--f-mono);color:var(--accent);flex:none;width:3.85em;letter-spacing:.04em}
+.nav-i .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.nav-i .ct{font:500 calc(10.5px*var(--fs,1)) var(--f-mono);color:var(--ink-3)}
 .nav-i:hover{background:var(--surface-2);color:var(--ink)}
 .nav-i.on{background:var(--accent-soft);color:var(--ink);box-shadow:inset 2px 0 0 var(--accent-fill)}
 .nav-i.nav-top{font-weight:600;color:var(--ink)}
@@ -108,6 +110,14 @@ svg{flex:none}
 .search input::placeholder{color:var(--ink-3)}
 .search kbd{font-size:11px;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;color:var(--ink-3)}
 .hits{font:500 12px var(--f-mono);color:var(--ink-3);white-space:nowrap}
+.fs-ctl{display:inline-flex;flex:none}
+.fs-ctl .tbtn{border-radius:0;margin-left:-1px;padding:6px 9px;font-weight:600}
+.fs-ctl .tbtn:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.fs-ctl .tbtn:last-child{border-radius:0 8px 8px 0}
+.fs-ctl .tbtn:hover,.fs-ctl .tbtn:focus-visible{position:relative;z-index:1}
+.fs-ctl .fs-v{min-width:50px;justify-content:center;font:500 12px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.fs-ctl .tbtn[aria-disabled="true"]{color:var(--ink-3);opacity:.5;cursor:default}
+.fs-ctl .tbtn[aria-disabled="true"]:hover{border-color:var(--line-2)}
 .theme-btn .moon{display:none}
 :root[data-theme="dark"] .theme-btn .sun{display:none}
 :root[data-theme="dark"] .theme-btn .moon{display:block}
@@ -118,37 +128,37 @@ svg{flex:none}
 
 /* ---------- hero ---------- */
 .hero{padding-block:34px 4px;max-width:820px}
-.eyebrow{font:600 11px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
-.hero h1{font:600 clamp(2.3rem,5.2vw,3.6rem)/1.02 var(--f-serif);font-variation-settings:"opsz" 144;letter-spacing:-.025em;margin:.28em 0 .3em;text-wrap:balance}
-.lede{font-size:1.06rem;line-height:1.6;color:var(--ink-2);max-width:64ch;margin:0}
+.eyebrow{font:600 calc(11px*var(--fs,1))/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
+.hero h1{font:600 calc(clamp(2.3rem,5.2vw,3.6rem)*var(--fs,1))/1.02 var(--f-serif);font-variation-settings:"opsz" 144;letter-spacing:-.025em;margin:.28em 0 .3em;text-wrap:balance}
+.lede{font-size:calc(1.06rem*var(--fs,1));line-height:1.6;color:var(--ink-2);max-width:64ch;margin:0}
 .now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:820px}
-.now-i{border-left:3px solid var(--c);background:var(--surface);border-radius:0 9px 9px 0;padding:8px 12px 9px;font-size:13px;line-height:1.45;color:var(--ink-2);min-width:0}
-.now-i b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:1px}
+.now-i{border-left:3px solid var(--c);background:var(--surface);border-radius:0 9px 9px 0;padding:8px 12px 9px;font-size:calc(13px*var(--fs,1));line-height:1.45;color:var(--ink-2);min-width:0}
+.now-i b{display:block;font-size:calc(14px*var(--fs,1));color:var(--ink);font-weight:600;margin-bottom:1px}
 .now-g{--c:var(--teal)} .now-b{--c:var(--rose)} .now-a{--c:var(--violet)}
 @media (min-width:761px){ .now[data-n="1"]{grid-template-columns:minmax(0,1fr);max-width:420px} .now[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px} }
 
 .legend{margin-top:22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 18px 16px;scroll-margin-top:76px}
-.legend h2{font:600 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:2px 0 12px}
-.howto{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;font-size:13.8px;line-height:1.5;color:var(--ink-2)}
+.legend h2{font:600 calc(11px*var(--fs,1))/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:2px 0 12px}
+.howto{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px;font-size:calc(13.8px*var(--fs,1));line-height:1.5;color:var(--ink-2)}
 .howto li{min-width:0}
-.howto .k{display:block;font:600 10.5px/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
+.howto .k{display:block;font:600 calc(10.5px*var(--fs,1))/1.5 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:2px}
 .vkey{display:flex;flex-wrap:wrap;gap:6px}
 
 /* program map */
-.pmap{background:var(--code-bg);overflow-x:auto;padding:8px 0;font-size:12.6px;line-height:1.62;min-width:0}
-.pl{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:stretch;min-width:max-content}
+.pmap{background:var(--code-bg);overflow-x:auto;padding:8px 0;font-size:calc(12.6px*var(--fs,1));line-height:1.62;min-width:0}
+.pl{display:grid;grid-template-columns:calc(52px*var(--fs,1)) minmax(0,1fr);align-items:stretch;min-width:max-content}
 .pl.to{cursor:pointer}
 .pl.to:hover,.pl.to.hot{background:var(--accent-soft)}
 .pl code{white-space:pre;padding:0 16px 0 4px;color:var(--ink);font-size:inherit}
-.pg{display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 0;border:0;background:none;font:600 10px/1 var(--f-mono);letter-spacing:.05em;color:var(--accent);cursor:pointer;border-right:1px solid var(--line)}
+.pg{display:flex;align-items:center;justify-content:flex-end;padding:0 8px 0 0;border:0;background:none;font:600 calc(10px*var(--fs,1))/1 var(--f-mono);letter-spacing:.05em;color:var(--accent);cursor:pointer;border-right:1px solid var(--line)}
 .pg:empty{cursor:default}
 .pl.to:hover .pg{color:var(--ink)}
 
 /* ---------- section headers ---------- */
 .sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.sec-h .code{font:600 12px var(--f-mono);letter-spacing:.1em;color:var(--accent)}
-.sec-h h2{font:600 clamp(1.5rem,3vw,2.05rem)/1.12 var(--f-serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
-.sec-h .ct{margin-left:auto;font:500 12px var(--f-mono);color:var(--ink-3)}
+.sec-h .code{font:600 calc(12px*var(--fs,1)) var(--f-mono);letter-spacing:.1em;color:var(--accent)}
+.sec-h h2{font:600 calc(clamp(1.5rem,3vw,2.05rem)*var(--fs,1))/1.12 var(--f-serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.sec-h .ct{margin-left:auto;font:500 calc(12px*var(--fs,1)) var(--f-mono);color:var(--ink-3)}
 .sec-tg{align-self:center;flex:none;width:28px;height:28px;border:1px solid var(--line-2);border-radius:7px;background:var(--bg);cursor:pointer;display:grid;place-items:center;color:var(--ink-3)}
 .sec-tg:hover{color:var(--ink);border-color:var(--ink-3)}
 .sec-tg svg{transition:transform .15s}
@@ -162,16 +172,16 @@ svg{flex:none}
 .blk{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0;scroll-margin-top:76px;overflow:hidden}
 .blk.flash{box-shadow:0 0 0 3px var(--accent-soft),var(--shadow);border-color:var(--accent-fill)}
 .blk-h{display:flex;align-items:center;gap:8px 10px;padding:10px 10px 9px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.blk-h .bt{font:600 15px/1.35 var(--f-sans);margin:0;flex:1 1 14rem;min-width:0;letter-spacing:-.003em}
+.blk-h .bt{font:600 calc(15px*var(--fs,1))/1.35 var(--f-sans);margin:0;flex:1 1 14rem;min-width:0;letter-spacing:-.003em}
 .blk-h .bt code,.note code,.tbl code,.call code,.sec-blurb code,.lede code,.legend code,.wdg code,.short code,.sub code,.gcard code,.prog-cap code{font-size:.86em;background:var(--surface-2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
 .blk-h .tools{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto}
-.ver{display:inline-flex;align-items:center;font:600 10.5px/1 var(--f-mono);padding:4px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;letter-spacing:.02em}
+.ver{display:inline-flex;align-items:center;font:600 calc(10.5px*var(--fs,1))/1 var(--f-mono);padding:4px 7px;border-radius:999px;background:var(--surface-2);color:var(--ink-2);white-space:nowrap;letter-spacing:.02em}
 .ver.v-new{background:var(--teal-soft);color:var(--teal)}
 .ver.v-next{background:var(--violet-soft);color:var(--violet)}
-.lang{font:600 10.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:3px 6px}
-.cp{border:1px solid var(--line-2);background:var(--bg);border-radius:6px;padding:4px 9px;font:600 11px var(--f-sans);letter-spacing:.02em;cursor:pointer;color:var(--ink-2)}
+.lang{font:600 calc(10.5px*var(--fs,1))/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:5px;padding:3px 6px}
+.cp{border:1px solid var(--line-2);background:var(--bg);border-radius:6px;padding:4px 9px;font:600 calc(11px*var(--fs,1)) var(--f-sans);letter-spacing:.02em;cursor:pointer;color:var(--ink-2)}
 .cp:hover{color:var(--ink);border-color:var(--ink-3)}
-.src{margin:0;padding:10px 0;overflow-x:auto;font-size:12.8px;line-height:1.6;tab-size:4;color:var(--ink);background:var(--code-bg)}
+.src{margin:0;padding:10px 0;overflow-x:auto;font-size:calc(12.8px*var(--fs,1));line-height:1.6;tab-size:4;color:var(--ink);background:var(--code-bg)}
 .src code{display:inline-block;min-width:100%;background:none;padding:0;font-size:inherit}
 .ln{display:block;padding:0 16px;min-height:1.6em;white-space:pre}
 .ln-b{background:color-mix(in srgb,var(--rose) 11%,transparent);box-shadow:inset 3px 0 0 var(--rose)}
@@ -180,14 +190,14 @@ svg{flex:none}
 .tk-num{color:var(--tk-num)} .tk-type{color:var(--tk-type)} .tk-fn{color:var(--tk-fn)} .tk-at{color:var(--tk-at)}
 body.wrap .ln{white-space:pre-wrap;overflow-wrap:anywhere}
 body.wrap .src code{display:block}
-.note{margin:0;padding:9px 16px 11px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);background:var(--bg)}
+.note{margin:0;padding:9px 16px 11px;font-size:calc(13.5px*var(--fs,1));color:var(--ink-2);border-top:1px solid var(--line);background:var(--bg)}
 
 /* good vs bad */
 .gb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gb-c{min-width:0;display:flex;flex-direction:column}
 .gb-c + .gb-c{border-left:1px solid var(--line)}
 .gb-h{display:flex;align-items:center;gap:8px;padding:7px 10px 7px 16px;border-bottom:1px solid var(--line)}
-.verdict{font:600 10.5px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+.verdict{font:600 calc(10.5px*var(--fs,1))/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:999px}
 .gb-b .verdict{background:var(--rose-soft);color:var(--rose)}
 .gb-g .verdict{background:var(--teal-soft);color:var(--teal)}
 .gb-h .cp{margin-left:auto}
@@ -196,18 +206,18 @@ body.wrap .src code{display:block}
 
 /* tables */
 .tbl-wrap{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
-.tbl th{text-align:left;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:9px 12px;border-bottom:1px solid var(--line-2);background:var(--surface);white-space:nowrap}
+.tbl{width:100%;border-collapse:collapse;font-size:calc(13.5px*var(--fs,1));line-height:1.45}
+.tbl th{text-align:left;font:600 calc(10.5px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:9px 12px;border-bottom:1px solid var(--line-2);background:var(--surface);white-space:nowrap}
 .tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-2);min-width:7rem}
 .tbl td:first-child{color:var(--ink);font-weight:600}
-.tbl.mono1 td:first-child{font:600 12.5px/1.5 var(--f-mono)}
+.tbl.mono1 td:first-child{font:600 calc(12.5px*var(--fs,1))/1.5 var(--f-mono)}
 .tbl tr:last-child td{border-bottom:0}
 .tbl tbody tr:hover td{background:var(--surface)}
 .tbl .y{color:var(--teal);font-weight:600} .tbl .n{color:var(--rose);font-weight:600}
 
 /* callouts */
-.call{margin:0;padding:10px 14px 11px;border-radius:10px;font-size:14px;color:var(--ink);border:0}
-.call .kl{font:600 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
+.call{margin:0;padding:10px 14px 11px;border-radius:10px;font-size:calc(14px*var(--fs,1));color:var(--ink);border:0}
+.call .kl{font:600 calc(10.5px*var(--fs,1)) var(--f-mono);letter-spacing:.1em;text-transform:uppercase;margin-right:8px}
 .call-trap{background:var(--amber-soft)} .call-trap .kl{color:var(--amber)}
 .call-tip{background:var(--teal-soft)} .call-tip .kl{color:var(--teal)}
 .call-key{background:var(--violet-soft)} .call-key .kl{color:var(--violet)}
@@ -215,14 +225,14 @@ body.wrap .src code{display:block}
 /* diagram frame */
 .dgf{margin:0}
 .dgf-top{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:var(--surface)}
-.dgf figcaption{font-size:13.5px;color:var(--ink-2);flex:1 1 16rem;min-width:0;line-height:1.45}
+.dgf figcaption{font-size:calc(13.5px*var(--fs,1));color:var(--ink-2);flex:1 1 16rem;min-width:0;line-height:1.45}
 .dgf figcaption b{font-weight:600;color:var(--ink)}
 .dg-scroll{overflow-x:auto;padding:12px 10px 10px;-webkit-overflow-scrolling:touch;background:var(--surface)}
 .dg-scroll svg{display:block;width:100%;height:auto;margin:0 auto}
-.dg-err{padding:12px;color:var(--rose);font:12px var(--f-mono)}
+.dg-err{padding:12px;color:var(--rose);font:calc(12px*var(--fs,1)) var(--f-mono)}
 .blk[data-state="b"] .st-f,.blk[data-state="f"] .st-b{display:none}
 .seg{display:inline-flex;border:1px solid var(--line-2);border-radius:9px;padding:2px;background:var(--bg);flex:none}
-.seg button{border:0;background:none;padding:4px 12px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--ink-3);cursor:pointer;line-height:1.5}
+.seg button{border:0;background:none;padding:4px 12px;border-radius:7px;font-size:calc(12.5px*var(--fs,1));font-weight:600;color:var(--ink-3);cursor:pointer;line-height:1.5}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
 .seg button[data-s="b"][aria-pressed="true"]{background:var(--rose-soft);color:var(--rose)}
@@ -231,41 +241,41 @@ body.wrap .src code{display:block}
 /* ---------- widgets ---------- */
 .wdg{padding:14px 16px 16px;display:grid;gap:14px;min-width:0}
 .wdg-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.wdg-lbl{font:500 13px/1.3 var(--f-sans);color:var(--ink-2);min-width:11.5rem}
-.wdg-code{font:500 12.5px/1.6 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:pre;color:var(--ink)}
-.verdict-line{padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+.wdg-lbl{font:500 calc(13px*var(--fs,1))/1.3 var(--f-sans);color:var(--ink-2);min-width:11.5rem}
+.wdg-code{font:500 calc(12.5px*var(--fs,1))/1.6 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;overflow-x:auto;white-space:pre;color:var(--ink)}
+.verdict-line{padding:10px 14px;border-radius:10px;font-size:calc(14px*var(--fs,1));line-height:1.5}
 .verdict-line.ok{background:var(--teal-soft)} .verdict-line.warn{background:var(--amber-soft)} .verdict-line.bad{background:var(--rose-soft)}
 .verdict-line b{font-weight:600}
 
 /* picker widget */
 .coll{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:14px;align-items:start}
 .coll-needs{display:grid;gap:4px}
-.coll-needs button{text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-size:13.5px;cursor:pointer;color:var(--ink-2);line-height:1.35}
+.coll-needs button{text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-size:calc(13.5px*var(--fs,1));cursor:pointer;color:var(--ink-2);line-height:1.35}
 .coll-needs button:hover{background:var(--surface-2);color:var(--ink)}
 .coll-needs button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-fill);color:var(--ink);font-weight:600}
 .coll-out{border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
-.coll-out .ty{padding:10px 14px;border-bottom:1px solid var(--line);font:600 15px/1.4 var(--f-mono);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:var(--surface)}
-.coll-out .ty small{font:500 12px var(--f-sans);color:var(--ink-3)}
-.coll-out p{margin:0;padding:9px 14px;font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line)}
+.coll-out .ty{padding:10px 14px;border-bottom:1px solid var(--line);font:600 calc(15px*var(--fs,1))/1.4 var(--f-mono);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;background:var(--surface)}
+.coll-out .ty small{font:500 calc(12px*var(--fs,1)) var(--f-sans);color:var(--ink-3)}
+.coll-out p{margin:0;padding:9px 14px;font-size:calc(13.5px*var(--fs,1));color:var(--ink-2);border-top:1px solid var(--line)}
 .coll-out p b{color:var(--ink)}
 
 /* steps widget */
 .mw{display:grid;grid-template-columns:22px minmax(0,1fr) 22px;gap:0 10px}
 .mw.mw-plain{grid-template-columns:minmax(0,1fr)}
-.rail{display:flex;flex-direction:column;align-items:center;font:600 10px/1.2 var(--f-mono);color:var(--ink-3);writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.08em;text-transform:uppercase;border-radius:11px;background:var(--surface-2);padding:10px 0;justify-content:space-between}
+.rail{display:flex;flex-direction:column;align-items:center;font:600 calc(10px*var(--fs,1))/1.2 var(--f-mono);color:var(--ink-3);writing-mode:vertical-rl;text-orientation:mixed;letter-spacing:.08em;text-transform:uppercase;border-radius:11px;background:var(--surface-2);padding:10px 0;justify-content:space-between}
 .rail.down{color:var(--sky)} .rail.up{color:var(--teal);transform:rotate(180deg)}
 .mw-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;min-width:0}
 .mw-i{display:grid;grid-template-columns:26px minmax(0,13.5rem) minmax(0,1fr);gap:4px 12px;align-items:baseline;border:1px solid var(--line);border-radius:9px;padding:8px 12px;background:var(--bg)}
-.mw-i .ix{font:600 11px var(--f-mono);color:var(--ink-3)}
-.mw-i code{font:600 12.5px/1.45 var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
-.mw-i .d{font-size:13.5px;color:var(--ink-2)}
+.mw-i .ix{font:600 calc(11px*var(--fs,1)) var(--f-mono);color:var(--ink-3)}
+.mw-i code{font:600 calc(12.5px*var(--fs,1))/1.45 var(--f-mono);color:var(--ink);overflow-wrap:anywhere}
+.mw-i .d{font-size:calc(13.5px*var(--fs,1));color:var(--ink-2)}
 .mw-i.bad{border-color:var(--rose);background:var(--rose-soft)}
 .mw-i.bad .d{color:var(--ink)}
 .mw-i.bad .d b{color:var(--rose)}
 .mw-i.term{border-style:dashed}
 
 .empty{margin-top:40px;padding:26px;border:1px dashed var(--line-2);border-radius:12px;text-align:center;color:var(--ink-3)}
-.foot{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:13px;max-width:78ch}
+.foot{margin-top:72px;padding-top:16px;border-top:1px solid var(--line);color:var(--ink-3);font-size:calc(13px*var(--fs,1));max-width:78ch}
 
 /* ---------- responsive ---------- */
 @media (min-width:1260px){
@@ -287,7 +297,7 @@ body.wrap .src code{display:block}
   .gb-c + .gb-c{border-left:0;border-top:1px solid var(--line)}
   .coll{grid-template-columns:minmax(0,1fr)}
   .coll-needs{display:flex;flex-wrap:wrap;gap:6px}
-  .coll-needs button{border-color:var(--line-2);border-radius:999px;padding:4px 11px;font-size:13px}
+  .coll-needs button{border-color:var(--line-2);border-radius:999px;padding:4px 11px;font-size:calc(13px*var(--fs,1))}
   .mw{grid-template-columns:minmax(0,1fr)}
   .rail{display:none}
   .mw-i{grid-template-columns:22px minmax(0,1fr)}
@@ -316,14 +326,19 @@ body.searching .sec.shut .blks{display:grid}
 .vk .ver{justify-self:start}
 .foot p{margin:.5em 0}
 .foot a{color:var(--accent);text-underline-offset:2px}
-.legend kbd{font:500 11px var(--f-mono);border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;background:var(--bg)}
+.legend kbd{font:500 calc(11px*var(--fs,1)) var(--f-mono);border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;background:var(--bg)}
 
 @media (max-width:760px){
   .top{flex-wrap:nowrap;gap:6px}
   .top .search{flex:1 1 110px}
   .top .search kbd{display:none}
   .top .tbtn{padding:6px 8px}
-  .pmap{font-size:11.5px}
+  .top .fs-ctl .tbtn{padding:6px 7px}
+  .top .fs-ctl .fs-v{min-width:0}
+  .pmap{font-size:calc(11.5px*var(--fs,1))}
+}
+@media (max-width:420px){
+  .top .fs-ctl .fs-v{display:none}
 }
 
 @media (max-width:1259px){
@@ -331,21 +346,21 @@ body.searching .sec.shut .blks{display:grid}
   .gb-c + .gb-c{border-left:0;border-top:1px solid var(--line)}
   .coll{grid-template-columns:minmax(0,1fr)}
   .coll-needs{display:flex;flex-wrap:wrap;gap:6px}
-  .coll-needs button{border-color:var(--line-2);padding:5px 10px;font-size:13px}
+  .coll-needs button{border-color:var(--line-2);padding:5px 10px;font-size:calc(13px*var(--fs,1))}
 }
 
 .coll-sel{display:none}
 @media (max-width:760px){
   .coll-needs{display:none}
-  .coll-sel{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-2)}
-  .coll-sel select{flex:1;min-width:0;font:500 14px var(--f-sans);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px}
+  .coll-sel{display:flex;align-items:center;gap:10px;font-size:calc(13px*var(--fs,1));color:var(--ink-2)}
+  .coll-sel select{flex:1;min-width:0;font:500 calc(14px*var(--fs,1)) var(--f-sans);color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:8px;padding:8px 10px}
   .tbl thead{display:none}
   .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto}
   .tbl tr{padding:9px 14px;border-bottom:1px solid var(--line)}
   .tbl tr:last-child{border-bottom:0}
   .tbl td{border:0;padding:1px 0;min-width:0}
   .tbl td:first-child{margin-bottom:2px}
-  .tbl td:not(:first-child)::before{content:attr(data-l) " ";font:600 10px/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
+  .tbl td:not(:first-child)::before{content:attr(data-l) " ";font:600 calc(10px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
   .tbl tbody tr:hover td{background:none}
 }
 
@@ -397,17 +412,17 @@ body.searching .sec.shut .blks{display:grid}
 .map-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px;margin-top:18px;align-items:start}
 .gcard{border:1px solid var(--line);border-radius:12px;background:var(--bg);min-width:0;overflow:hidden}
 .gcard header{padding:13px 16px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
-.gcard h3{margin:0;font:600 1.22rem/1.2 var(--f-serif);letter-spacing:-.005em}
+.gcard h3{margin:0;font:600 calc(1.22rem*var(--fs,1))/1.2 var(--f-serif);letter-spacing:-.005em}
 .gcard h3 button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;text-align:left}
 .gcard h3 button:hover{color:var(--accent)}
-.gcard .gq{margin:4px 0 0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
-.glabel,.gtasks summary{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px 2px;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.gcard .gq{margin:4px 0 0;font-size:calc(13.5px*var(--fs,1));line-height:1.4;color:var(--ink-2)}
+.glabel,.gtasks summary{display:flex;align-items:center;gap:8px;margin:0;padding:10px 16px 2px;font:600 calc(10.5px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .glabel .ct,.gtasks summary .ct{margin-left:auto;font-weight:500;letter-spacing:.02em;text-transform:none}
 .glist{list-style:none;margin:0;padding:2px 6px 8px}
-.grow{display:flex;gap:6px;align-items:baseline;width:100%;min-width:0;background:none;border:0;border-radius:6px;padding:4px 10px;font-size:13.5px;line-height:1.4;color:var(--ink);text-align:left;cursor:pointer}
-.grow .c{font:600 10.5px/1.7 var(--f-mono);color:var(--accent);flex:none;width:44px;letter-spacing:.04em}
-.grow .n{flex:1;min-width:0}
-.grow .ct{font:500 10.5px var(--f-mono);color:var(--ink-3)}
+.grow{display:flex;gap:6px;align-items:baseline;width:100%;min-width:0;background:none;border:0;border-radius:6px;padding:4px 10px;font-size:calc(13.5px*var(--fs,1));line-height:1.4;color:var(--ink);text-align:left;cursor:pointer}
+.grow .c{font:600 calc(10.5px*var(--fs,1))/1.7 var(--f-mono);color:var(--accent);flex:none;width:4.2em;letter-spacing:.04em}
+.grow .n{flex:1;min-width:0;overflow-wrap:anywhere}
+.grow .ct{font:500 calc(10.5px*var(--fs,1)) var(--f-mono);color:var(--ink-3)}
 .grow:hover{background:var(--accent-soft)}
 .gtasks{border-top:1px solid var(--line)}
 .gtasks summary{cursor:pointer;list-style:none;padding-bottom:4px}
@@ -418,37 +433,37 @@ body.searching .sec.shut .blks{display:grid}
 .gtasks:not([open]) summary{padding-bottom:11px}
 .trow{display:flex;align-items:baseline;gap:4px;padding-right:6px}
 .trow .grow{flex:1}
-.also{flex:none;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:0 7px;font:600 10px/1.75 var(--f-mono);letter-spacing:.04em;color:var(--ink-3);cursor:pointer}
+.also{flex:none;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:0 7px;font:600 calc(10px*var(--fs,1))/1.75 var(--f-mono);letter-spacing:.04em;color:var(--ink-3);cursor:pointer}
 .also::before{content:"+ "}
 .also:hover{border-color:var(--accent-fill);color:var(--ink);background:var(--accent-soft)}
 
 /* ---------- group band: the divider that starts each group ---------- */
 .gband{margin-top:76px;padding:18px 22px 20px;border-radius:14px;background:var(--band-bg);color:var(--band-ink);border:1px solid var(--band-edge);scroll-margin-top:70px}
-.gband .gk{margin:0;font:600 11px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-fill)}
-.gband h2{margin:.2em 0 .14em;font:600 clamp(1.7rem,3.6vw,2.4rem)/1.08 var(--f-serif);font-variation-settings:"opsz" 144;letter-spacing:-.018em;text-wrap:balance}
-.gband .gq{margin:0;font-size:1.03rem;line-height:1.5;color:var(--band-ink-2)}
+.gband .gk{margin:0;font:600 calc(11px*var(--fs,1))/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-fill)}
+.gband h2{margin:.2em 0 .14em;font:600 calc(clamp(1.7rem,3.6vw,2.4rem)*var(--fs,1))/1.08 var(--f-serif);font-variation-settings:"opsz" 144;letter-spacing:-.018em;text-wrap:balance}
+.gband .gq{margin:0;font-size:calc(1.03rem*var(--fs,1));line-height:1.5;color:var(--band-ink-2)}
 .gchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.gchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--band-line);background:none;border-radius:999px;padding:3px 11px 3px 9px;font-size:12.5px;line-height:1.5;color:var(--band-ink);cursor:pointer}
-.gchip .c{font:600 10px var(--f-mono);letter-spacing:.04em;color:var(--band-ink-3)}
+.gchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--band-line);background:none;border-radius:999px;padding:3px 11px 3px 9px;font-size:calc(12.5px*var(--fs,1));line-height:1.5;color:var(--band-ink);cursor:pointer}
+.gchip .c{font:600 calc(10px*var(--fs,1)) var(--f-mono);letter-spacing:.04em;color:var(--band-ink-3)}
 .gchip:hover{background:var(--band-hover)}
 .gband + .sec{margin-top:34px}
 
 /* ---------- section opening: takeaways and jump links ---------- */
 .short{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 16px 12px}
-.short-k,.jump-k{margin:0;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.short-k,.jump-k{margin:0;font:600 calc(10.5px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .short ul{list-style:none;margin:7px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 24px}
-.short li{position:relative;padding-left:15px;font-size:13.8px;line-height:1.45;color:var(--ink);min-width:0}
+.short li{position:relative;padding-left:15px;font-size:calc(13.8px*var(--fs,1));line-height:1.45;color:var(--ink);min-width:0}
 .short li::before{content:"";position:absolute;left:0;top:.52em;width:7px;height:7px;border-radius:2px;background:var(--accent-fill)}
 .jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .jump-k{margin-right:4px}
-.jchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:3px 10px 3px 11px;font-size:12.5px;line-height:1.5;color:var(--ink);cursor:pointer}
-.jchip .n{font:500 10.5px var(--f-mono);color:var(--ink-3)}
+.jchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-2);background:var(--bg);border-radius:999px;padding:3px 10px 3px 11px;font-size:calc(12.5px*var(--fs,1));line-height:1.5;color:var(--ink);cursor:pointer}
+.jchip .n{font:500 calc(10.5px*var(--fs,1)) var(--f-mono);color:var(--ink-3)}
 .jchip:hover{border-color:var(--accent-fill);background:var(--accent-soft)}
 
 /* sub-heading inside a long section */
-.sub{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:20px 0 0;font:600 1.18rem/1.25 var(--f-serif);letter-spacing:-.005em;color:var(--ink);scroll-margin-top:76px;min-width:0}
+.sub{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:20px 0 0;font:600 calc(1.18rem*var(--fs,1))/1.25 var(--f-serif);letter-spacing:-.005em;color:var(--ink);scroll-margin-top:76px;min-width:0}
 .sub::after{content:"";order:1;flex:1;align-self:center;height:1px;background:var(--line-2);min-width:12px}
-.sub .n{order:2;flex:none;font:500 11px var(--f-mono);letter-spacing:.02em;color:var(--ink-3)}
+.sub .n{order:2;flex:none;font:500 calc(11px*var(--fs,1)) var(--f-mono);letter-spacing:.02em;color:var(--ink-3)}
 .blks > .sub:first-child{margin-top:6px}
 .sub.flash > span:first-child{background:var(--accent-soft);box-shadow:0 0 0 4px var(--accent-soft);border-radius:3px}
 
@@ -459,7 +474,7 @@ body.searching .sec.shut .blks{display:grid}
 body.searching .short,body.searching .jump{display:none}
 
 /* legend chips and inline keys */
-.lk{display:inline-block;font:600 10px/1.5 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;padding:1px 7px;border-radius:5px;margin-right:3px}
+.lk{display:inline-block;font:600 calc(10px*var(--fs,1))/1.5 var(--f-mono);letter-spacing:.09em;text-transform:uppercase;padding:1px 7px;border-radius:5px;margin-right:3px}
 .lk-trap{background:var(--amber-soft);color:var(--amber)} .lk-tip{background:var(--teal-soft);color:var(--teal)} .lk-key{background:var(--violet-soft);color:var(--violet)}
 
 @media (max-width:860px){
@@ -469,7 +484,7 @@ body.searching .short,body.searching .jump{display:none}
   .gband{margin-top:56px;padding:16px 16px 18px}
   .short{padding:10px 14px 12px}
   .blk > .call{padding:10px 14px 11px}
-  .sub{font-size:1.1rem}
+  .sub{font-size:calc(1.1rem*var(--fs,1))}
 }
 @media print{
   .gband{background:none;color:var(--ink);border:2px solid var(--ink)}
@@ -479,7 +494,7 @@ body.searching .short,body.searching .jump{display:none}
 
 /* ---------- the annotated file that can open a group ---------- */
 .prog{margin-top:34px}
-.prog-cap{margin:0;padding:9px 16px 10px;font-size:13.5px;line-height:1.5;color:var(--ink-2);border-bottom:1px solid var(--line);background:var(--surface)}
+.prog-cap{margin:0;padding:9px 16px 10px;font-size:calc(13.5px*var(--fs,1));line-height:1.5;color:var(--ink-2);border-bottom:1px solid var(--line);background:var(--surface)}
 .prog-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17.5rem)}
 .prog-secs{list-style:none;margin:0;padding:8px 6px;border-left:1px solid var(--line);align-content:start}
 .prog-secs .glabel{padding:4px 10px 4px}
@@ -509,17 +524,17 @@ body.searching .short,body.searching .jump{display:none}
 .seg.ncs-wrap{flex-wrap:wrap;flex:1 1 auto;min-width:0;max-width:100%;row-gap:2px}
 
 /* JWT decoder */
-.jwt-raw{font:500 12.5px/1.6 var(--f-mono);overflow-wrap:anywhere;word-break:break-all;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-height:12.8em;overflow-y:auto}
+.jwt-raw{font:500 calc(12.5px*var(--fs,1))/1.6 var(--f-mono);overflow-wrap:anywhere;word-break:break-all;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-height:12.8em;overflow-y:auto}
 .jwt-p0{color:var(--rose)} .jwt-p1{color:var(--violet)} .jwt-p2{color:var(--sky)} .jwt-dot{color:var(--ink);font-weight:700}
-.jwt-in{display:block;width:100%;resize:vertical;font:500 12.5px/1.55 var(--f-mono);color:var(--ink);background:var(--bg);border:1px dashed var(--line-2);border-radius:8px;padding:8px 12px;word-break:break-all}
+.jwt-in{display:block;width:100%;resize:vertical;font:500 calc(12.5px*var(--fs,1))/1.55 var(--f-mono);color:var(--ink);background:var(--bg);border:1px dashed var(--line-2);border-radius:8px;padding:8px 12px;word-break:break-all}
 .jwt-in::placeholder{color:var(--ink-3);font-family:var(--f-sans)}
 .jwt-out{display:grid;gap:12px;min-width:0}
 .jwt-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.jwt-h{margin:0 0 6px;font:600 11.5px/1.3 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
-.jwt-times{width:auto;justify-self:start;border-collapse:collapse;font-size:13px;color:var(--ink-2)}
+.jwt-h{margin:0 0 6px;font:600 calc(11.5px*var(--fs,1))/1.3 var(--f-sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.jwt-times{width:auto;justify-self:start;border-collapse:collapse;font-size:calc(13px*var(--fs,1));color:var(--ink-2)}
 .jwt-times td{padding:2px 14px 2px 0;vertical-align:baseline}
 .jwt-times code{font-size:.92em;white-space:nowrap}
-.jwt-checks{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.jwt-checks{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:calc(13.5px*var(--fs,1));line-height:1.45;color:var(--ink-2)}
 .jwt-checks li{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:6px;align-items:baseline}
 .jwt-checks .i-ok{color:var(--teal);font-weight:700} .jwt-checks .i-bad{color:var(--rose);font-weight:700}
 .jwt-checks .i-warn{color:var(--amber);font-weight:700} .jwt-checks .i-n{color:var(--ink-3)}
@@ -527,18 +542,39 @@ body.searching .short,body.searching .jump{display:none}
 
 /* SameSite simulator */
 .ss-out{min-width:0}
-.ss-note{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.ss-note{margin:0;font-size:calc(13px*var(--fs,1));line-height:1.5;color:var(--ink-2)}
 
 /* Step-through diagrams */
 .walk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
 .walk-bar .wdg-row{flex:1 1 320px;min-width:0}
 .walk-nav{display:flex;gap:8px;flex:none}
-.walk-btn{font:600 13px/1 var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer}
+.walk-btn{font:600 calc(13px*var(--fs,1))/1 var(--f-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:999px;padding:8px 14px;cursor:pointer}
 .walk-btn:hover:not(:disabled){border-color:var(--accent)}
 .walk-btn:disabled{opacity:.45;cursor:default}
 .walk-x{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--violet-soft);border-radius:10px;padding:12px 14px;min-height:4.4em}
-.walk-x p{margin:0;font-size:14.5px;line-height:1.5;color:var(--ink)}
-.walk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font:700 13px/1 var(--f-sans)}
+.walk-x p{margin:0;font-size:calc(14.5px*var(--fs,1));line-height:1.5;color:var(--ink)}
+.walk-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);font:700 calc(13px*var(--fs,1))/1 var(--f-sans)}
+
+/* Dotted words (version 4): hover or tap shows the meaning */
+.tm{text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:var(--ink-3);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:help;border-radius:3px}
+.tm:hover,.tm.on{text-decoration-color:var(--accent);background:var(--accent-soft)}
+pre .tm,code .tm{text-decoration-color:color-mix(in srgb,currentColor 50%,transparent)}
+#tm-tip{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 16px));background:var(--surface);color:var(--ink);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;font:calc(14px*var(--fs,1))/1.45 var(--f-sans);pointer-events:none}
+#tm-tip[hidden]{display:none}
+#tm-tip b{display:block;font-weight:700;font-size:calc(13.5px*var(--fs,1));margin-bottom:3px}
+#tm-tip .tm-s{margin-left:8px;font:600 calc(10.5px*var(--fs,1))/1 var(--f-mono);letter-spacing:.04em;color:var(--ink-3)}
+
+/* Depth filter (version 4): Must know, + Common, Everything */
+.dep-pick{gap:4px;padding-top:3px;padding-bottom:3px}
+.dep-pick select{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:3px 0;margin:0;cursor:pointer;max-width:160px}
+.dep-pick select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+@media screen{ html:not(.ncs-q) .dep-off{display:none!important} }
+.dep-more{display:block;width:100%;margin:14px 0 0;padding:10px 14px;border:1px dashed var(--line-2);border-radius:10px;background:transparent;color:var(--ink-2);font:600 calc(13.5px*var(--fs,1))/1.3 var(--f-sans);cursor:pointer;text-align:center}
+.dep-more:hover{border-color:var(--accent);color:var(--ink)}
+.dep-more[hidden],html.ncs-q .dep-more,.sec.shut .dep-more{display:none}
+.dep-page{display:none}
+@media (max-width:760px){ .top .dep-bar{display:none} .dep-page{display:inline-flex;margin:0 0 16px} html.ncs-q .dep-page{display:none} }
+@media print{ .dep-more,.dep-pick{display:none} }
 </style>
 </head>
 <body>
@@ -570,6 +606,11 @@ body.searching .short,body.searching .jump{display:none}
       <button class="tbtn" id="collapse-all" type="button" aria-pressed="false">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" id="collapse-lbl">Collapse all</span>
       </button>
+      <div class="fs-ctl" role="group" aria-label="Text size">
+        <button class="tbtn fs-b" id="fs-dn" type="button" title="Smaller text" aria-label="Smaller text">A−</button>
+        <button class="tbtn fs-v" id="fs-val" type="button" title="Text size (click to reset)" aria-label="Text size 100%">100%</button>
+        <button class="tbtn fs-b" id="fs-up" type="button" title="Larger text" aria-label="Larger text">A+</button>
+      </div>
       <button class="tbtn icon theme-btn" id="theme-btn" type="button" aria-label="Switch light / dark theme" title="Switch light / dark theme">
         <svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         <svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
@@ -680,7 +721,7 @@ window.DG = (function () {
   }
   function svg(W, H, body, spec) {
     var minw = Math.min(W, spec.minw || 540);
-    return '<svg class="dg" viewBox="0 0 ' + r(W) + ' ' + r(H) + '" width="' + r(W) + '" height="' + r(H) + '" style="min-width:' + minw + 'px;max-width:' + r(W * 1.18) + 'px" role="img"' +
+    return '<svg class="dg" viewBox="0 0 ' + r(W) + ' ' + r(H) + '" width="' + r(W) + '" height="' + r(H) + '" style="min-width:calc(' + minw + 'px*var(--fs,1));max-width:calc(' + r(W * 1.18) + 'px*var(--fs,1))" role="img"' +
       (spec.alt ? ' aria-label="' + esc(spec.alt) + '"' : '') + '>' + body + '</svg>';
   }
 
@@ -960,19 +1001,19 @@ window.NCS_LANGDEFS = {
 window.NCS_META = {
   title: 'Auth Workflows Cheatsheet',
   lang: 'http',
-  lede: 'Every common way to prove who is calling, explained with pictures: Basic auth and API keys, sessions and cookies, passkeys, JWTs, OAuth 2, OpenID Connect, single sign-on and SAML. New to the words? **TERMS** explains each one in a line. `Program.cs` below puts it all to work, each line linked to its section.',
+  lede: 'Every common way to prove who is calling, in pictures and plain words: Basic auth and API keys, sessions and cookies, passkeys, JWTs, OAuth 2, OpenID Connect, single sign-on and SAML. Start with **the big picture** just below: one sign-in in 8 steps. Words with a dotted underline explain themselves when you hover or tap them, and the page shows the **Must know** cards first.',
   now: { label: 'What this sheet follows', items: [
     { tone: 'g', t: 'OAuth security best practice', d: 'RFC 9700 (2025) and RFC 10017 for browser apps (Aug 2026). OAuth 2.1 is still a draft; its rules apply today.' },
     { tone: 'a', t: '.NET 10 LTS and .NET 11', d: 'ASP.NET Core samples run on .NET 10. Cards marked `.NET 11` need the 10 Nov 2026 release.' },
     { tone: 'b', t: 'NIST SP 800-63B-4', d: 'Passwords: 15+ characters when used alone, no composition rules, no forced rotation.' }
   ] },
-  map: 'Six groups in learning order: the basic ideas and the glossary, signing users in, tokens and keys, OAuth 2, single sign-on, then fixing and hardening. Every section opens with a picture.',
+  map: 'The big picture first, then six groups in learning order: the basic ideas and the glossary, signing users in, tokens and keys, OAuth 2, single sign-on, then fixing and hardening. Every section opens with a picture.',
   badges: [
     { match: '\\.NET 11', tone: 'next', eg: '.NET 11', d: 'new in .NET 11 (STS, 10 Nov 2026)' },
     { match: '\\.NET (9|10)', tone: 'new', eg: '.NET 10', d: 'needs .NET 9 or 10 (10 is the LTS)' },
     { eg: 'RFC 7636', d: 'the standard the card follows' }
   ],
-  tryIt: 'Step-through diagrams explain a flow one arrow at a time: press **Next**. Diagrams with two buttons flip between the problem and the fix. The JWT decoder, the cookie simulator and the pickers react to what you choose.',
+  tryIt: 'Hover or tap a word with a dotted underline to see what it means. **Show** in the toolbar picks how much you see: **Must know** (the start), **+ Common**, or **Everything**; the button at the end of a section opens just that section. Step-through diagrams explain a flow one arrow at a time: press **Next**. Diagrams with two buttons flip between the problem and the fix.',
   search: {
     placeholder: 'Search flows, headers and errors: “PKCE”, “SameSite”, “invalid_grant”',
     hint: 'a flow, a header or an error: “refresh”, “WWW-Authenticate”, “redirect_uri”.',
@@ -1089,6 +1130,7 @@ window.NCS_LANGS = {
 
 /* Groups in learning order. Each answers one question. */
 window.NCS_GROUPS = [
+  { id: 'big', name: 'The big picture', q: 'How does an app sign you in and call an API for you?', secs: ['big'], top: true },
   { id: 'start', name: 'Start here', q: 'What are the moving parts, and which method fits my app?', secs: ['core', 'terms', 'http', 'pick'] },
   { id: 'signin', name: 'Sign users in', q: 'How do people prove who they are, and stay signed in?', secs: ['pwd', 'sess', 'mfa', 'passk'] },
   { id: 'tokens', name: 'Tokens and API keys', q: 'How does an API know who is calling?', secs: ['jwt', 'key', 'sig'] },
@@ -1099,7 +1141,10 @@ window.NCS_GROUPS = [
 
 /* "I want to…" rows on the map: [task, hint, [card ids]]. The first card decides the group. */
 window.NCS_TASKS = [
+  ['Understand client ID, client secret and PKCE', 'the words, plainly', ['big-words', 'big-flow']],
+  ['See a whole sign-in in one picture', '8 steps', ['big-flow', 'big-steps']],
   ['Choose an auth method for my app', 'decision tree, picker', ['pick-tree', 'pick-method']],
+  ['Know why a method is the right one', 'reasons and alternatives', ['pick-why', 'pick-compare']],
   ['Look up a technical term', 'glossary', ['terms-who', 'terms-tok', 'terms-flow', 'terms-sec']],
   ['Understand 401 vs 403', 'who you are vs what you may do', ['http-401-403', 'core-authz']],
   ['Decide between sessions and tokens', 'stateful or stateless', ['core-vs']],
@@ -1164,6 +1209,64 @@ window.NCS_TASKS = [
   ['Test endpoints as different users', 'test authentication handler', ['test-handler', 'test-factory']],
   ['Get a JWT for local testing', 'dotnet user-jwts', ['test-userjwts']]
 ];
+/*@@FILE sheet/05-big.js@@*/
+/* ===== [05-big.js] The big picture (version 4): one OAuth sign-in in 8 steps, the steps in words,
+   and the words themselves. It sits in a top: true group, right under the hero. ===== */
+window.NCS.push({
+  id: 'big', code: 'BIG', name: 'Sign-in in one picture',
+  blurb: 'Most of this page is one idea in different clothes: an app sends you to a **login server**, you sign in there, and the app gets a **token** it can show to an API. Here it is in 8 steps, with every word you meet on the way.',
+  short: [
+    'You type your password at the login server only, never in the app.',
+    'The **code** that comes back through the browser is useless without the **verifier**: that is PKCE.',
+    'The app shows the **access token** to the API on every call.'
+  ],
+  blocks: [
+    { k: 'dg', id: 'big-flow', t: 'Signing in with OAuth, in 8 steps',
+      cap: '**Dashed arrows travel through your browser**, in the address bar, where they can leak. Solid arrows are direct server calls; the secrets (the verifier and the client secret) only ever travel on those.',
+      d: { type: 'seq', w: 680, minw: 560,
+        actors: [{ l: 'You, in a browser', s: 'browser' }, { l: 'Shop app', k: 'a' }, { l: 'Login server', k: 's' }, { l: 'Orders API', k: 'g' }],
+        steps: [
+          { div: 'you click “Sign in”' },
+          { self: 1, l: '1 · make the verifier and the challenge' },
+          { f: 1, t: 2, l: '2 · client_id, code_challenge, scope, state', d: true },
+          { f: 0, t: 2, l: '3 · sign in: password, passkey, MFA' },
+          { f: 2, t: 1, l: '4 · a one-time code + the same state', d: true },
+          { f: 1, t: 2, l: '5 · code + code_verifier (+ client_secret)' },
+          { self: 2, l: '6 · SHA-256 of the verifier = the challenge?' },
+          { f: 2, t: 1, l: '7 · access, refresh and ID tokens', k: 'g' },
+          { f: 1, t: 3, l: '8 · Authorization: Bearer eyJ…' }
+        ] } },
+    { k: 'table', id: 'big-steps', t: 'The 8 steps in words',
+      cols: ['Step', 'What happens', 'More in'],
+      rows: [
+        ['1', 'You click **Sign in**. The app makes a long random **code verifier** and keeps it secret, then hashes it with SHA-256 into the **code challenge**.', '**CODE**'],
+        ['2', 'The app sends your browser to the login server. The address carries the app’s **client ID**, the **code challenge**, the **scopes** it wants and a random **state**.', '**OAUTH**'],
+        ['3', 'You sign in at the login server, never in the app, so the app never sees your password. You may also approve the scopes there.', '**MFA**, **PASSK**'],
+        ['4', 'The login server sends your browser back to the app’s **redirect URI** with a one-time **authorization code** and the same state. The app checks that the state matches.', '**CODE**'],
+        ['5', 'The app’s server calls the login server directly with the code, the **code verifier** and, if the app runs on a server, its **client secret**.', '**CODE**, **S2S**'],
+        ['6', 'The login server hashes the verifier and compares it with the challenge from step 2. Equal means it is the same app; a stolen code alone gets nothing.', '**CODE**'],
+        ['7', 'The app gets an **access token** for APIs, a **refresh token** to get new access tokens later, and an **ID token** that says who you are.', '**TOKEN**, **OIDC**'],
+        ['8', 'The app calls the API with the access token in the `Authorization` header. The API checks its signature, audience and expiry, then answers.', '**JWT**']
+      ] },
+    { k: 'table', id: 'big-words', t: 'The words in this picture',
+      cols: ['Word', 'What it is', 'Like…'],
+      rows: [
+        ['Client ID', 'Your app’s public name at the login server, such as `shop-web`, given when you register the app. Not a secret: it is in every sign-in URL.', 'a username'],
+        ['Client secret', 'A password for your app, known only to its server and the login server, and sent only in the direct token request. Browser and phone apps can’t hide one, so they don’t get one.', 'the app’s password'],
+        ['Authorization code', 'A one-time, short-lived code the login server sends back through the browser. The app swaps it for tokens.', 'a cloakroom ticket'],
+        ['PKCE', 'Proof Key for Code Exchange, said “pixie”: a fresh secret pair for each sign-in. It proves that the app swapping the code is the app that started the sign-in.', 'a padlock and its key'],
+        ['Code verifier', 'PKCE’s secret half: a long random string the app makes and keeps. It is sent only at the end, in step 5.', 'the key'],
+        ['Code challenge', 'PKCE’s public half: the SHA-256 hash of the verifier, sent at the start, in step 2. Nobody can work back from it to the verifier.', 'a padlock only that key opens'],
+        ['Redirect URI', 'The address the login server sends the browser back to. It must exactly match one you registered.', 'a return address'],
+        ['Scope', 'What the app asks to be allowed to do, such as `orders.read`.', 'the doors a visitor badge opens'],
+        ['State', 'A random value the app sends and checks when the browser comes back, so it accepts only the answer to its own request.', 'a ticket number'],
+        ['Access token', 'What the app sends to the API on every call. It expires after minutes to an hour.', 'a visitor badge'],
+        ['Refresh token', 'Gets a new access token without signing in again. It only ever goes to the login server.', 'a badge-renewal pass'],
+        ['ID token', 'Tells the app who signed in. The app reads it; it never goes to an API.', 'a name tag']
+      ],
+      call: { kind: 'key', text: 'Public, fine to be seen: the client ID, the code challenge, the state and the redirect URI. Secret: the client secret, the code verifier and every token; keep them out of URLs, logs and source code.' } }
+  ]
+});
 /*@@FILE sheet/10-start.js@@*/
 /* ===== [10-start.js] Group: Start here ===== */
 window.NCS.push({
@@ -1431,6 +1534,21 @@ window.NCS.push({
         ],
         edges: [{ f: 'q', t: 'p' }, { f: 'q', t: 'm' }, { f: 'p', t: 'web' }, { f: 'p', t: 'api' }, { f: 'p', t: 'tv' },
                 { f: 'm', t: 'cc' }, { f: 'm', t: 'key' }] } },
+    { k: 'table', id: 'pick-why', t: 'Why each method wins its case',
+      cols: ['Method', 'Why we choose it', 'Pick something else when'],
+      rows: [
+        ['OIDC + cookie', 'Your server keeps the tokens and the client secret; the browser only holds an `HttpOnly` cookie that scripts can’t read. The IdP handles passwords, MFA and SSO for you.', 'there is no server of your own (a pure SPA or a phone app)'],
+        ['BFF for a SPA', 'Browser JavaScript can’t keep a secret, and any XSS bug can read tokens it holds. A small backend keeps them on the server and gives the SPA the same safe cookie.', 'you can’t run a backend: then code + PKCE in the browser, short-lived tokens in memory'],
+        ['Code + PKCE', 'The only safe flow for apps that can’t keep a secret: the password goes only to the IdP, and a stolen code is useless without the verifier.', 'the app runs on a server: add the client secret too (PKCE stays on)'],
+        ['Device code', 'A TV or CLI has no good keyboard or browser; the user signs in on a phone, with MFA and passkeys, and the device never sees the password.', 'the device can open a browser: use code + PKCE'],
+        ['Client credentials or managed identity', 'No user is there to sign in, so the service proves who it is itself. A managed identity needs no secret at all; certificates beat secrets.', 'the call is for a user: exchange their token (on-behalf-of), never forward it'],
+        ['API key', 'The simplest thing a partner’s script can send: one header, no IdP, easy to issue and revoke per client.', 'you need expiry, scopes or user identity: use client credentials'],
+        ['Basic auth', 'Built into every HTTP client; fine for an internal tool behind HTTPS.', 'anything public, or anything for many users: the password travels on every request'],
+        ['Passkeys', 'Nothing to phish or leak: the device signs a challenge and the server stores only a public key.', 'you sign users in through an IdP: let the IdP offer passkeys'],
+        ['SAML', 'Many large companies’ IdPs speak it, and their IT asks for it.', 'the customer’s IdP offers OIDC: OIDC is simpler and also gives you API tokens'],
+        ['Mutual TLS', 'Both services prove themselves with certificates before any request, which fits zero-trust networks and banks’ APIs.', 'you can’t manage certificates and their renewal: client credentials is lighter']
+      ],
+      call: { kind: 'tip', text: 'The rule behind every row: keep secrets where they can be kept (a server, a device’s key store), and send people to the IdP to sign in, so your app never sees a password.' } },
     { k: 'widget', id: 'pick-method', w: 'picker', t: 'Pick the method for what you are building', prompt: 'I am building', label: 'What you are building',
       items: [
         { need: 'A server-rendered web app (MVC, Razor Pages, Blazor Server)', use: 'OpenID Connect code flow + a cookie session', hint: 'confidential client', lang: 'cs', code: `
@@ -2301,28 +2419,28 @@ window.NCS.push({
         { f: 1, t: 3, l: 'GET /orders, Bearer access token', x: 'The app calls the API with the access token in the `Authorization` header.' }
       ] },
     { k: 'snip', id: 'code-authorize', t: 'Step 1: the authorize request', code: `
-GET /authorize?response_type=code
-  &client_id=shop-web
-  &redirect_uri=https%3A%2F%2Fshop.example%2Fsignin-oidc
-  &scope=openid%20profile%20api%3A%2F%2Forders%2FOrders.Read%20offline_access
+GET /authorize?response_type=code                             # send back a one-time code
+  &client_id=shop-web                                         # which app is asking: public, like a username
+  &redirect_uri=https%3A%2F%2Fshop.example%2Fsignin-oidc      # where to send the browser back
+  &scope=openid%20profile%20api%3A%2F%2Forders%2FOrders.Read%20offline_access  # what the app wants to do
   &state=af0ifjsldkj                                          # random; checked on return
   &nonce=n-0S6_WzA2Mj                                         # OIDC: comes back inside the ID token
-  &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM # SHA-256 of the verifier
-  &code_challenge_method=S256 HTTP/1.1
+  &code_challenge=E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM # PKCE: SHA-256 of the secret verifier
+  &code_challenge_method=S256 HTTP/1.1                        # S256 means SHA-256
 Host: login.shop.example`,
-      note: 'One URL, split over lines to read; the `#` notes are not part of it.' },
+      note: 'One URL, split over lines to read; the `#` notes are not part of it. `offline_access` in the scope asks for a refresh token.' },
     { k: 'snip', id: 'code-token', t: 'Step 2: swap the code for tokens', code: `
 GET /signin-oidc?code=SplxlOBeZQQYbYS6WxSbIA&state=af0ifjsldkj HTTP/1.1       # the browser comes back
 Host: shop.example
 
 POST /token HTTP/1.1                                                          # the app calls the server itself
 Host: login.shop.example
-Authorization: Basic c2hvcC13ZWI6czNjcjN0                                     # confidential clients only
+Authorization: Basic c2hvcC13ZWI6czNjcjN0                                     # base64 of client_id:client_secret
 Content-Type: application/x-www-form-urlencoded
 
-grant_type=authorization_code&code=SplxlOBeZQQYbYS6WxSbIA
-&redirect_uri=https%3A%2F%2Fshop.example%2Fsignin-oidc
-&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk
+grant_type=authorization_code&code=SplxlOBeZQQYbYS6WxSbIA                     # swap this one-time code
+&redirect_uri=https%3A%2F%2Fshop.example%2Fsignin-oidc                        # must match step 1
+&code_verifier=dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk                    # PKCE: the secret verifier
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -2330,7 +2448,8 @@ Cache-Control: no-store
 
 { "access_token": "eyJhbGciOiJSUzI1NiIs...", "token_type": "Bearer", "expires_in": 3600,
   "refresh_token": "8xLOxBtZp8...", "id_token": "eyJhbGciOiJSUzI1NiIs...",
-  "scope": "openid profile Orders.Read" }` },
+  "scope": "openid profile Orders.Read" }`,
+      note: 'A server app proves who it is with its **client secret** (the `Basic` header). A SPA or phone app has no secret: it sends `client_id` in the body instead, and the verifier is its only proof.' },
     { k: 'snip', id: 'code-pkce-ts', half: true, lang: 'ts', t: 'Make the PKCE pair in the browser', code: `
 const b64url = (b: Uint8Array) =>
   btoa(String.fromCharCode(...b))
@@ -3636,6 +3755,315 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   window.NCS_WIDGETS.jwt = jwtWidget;
   window.NCS_WIDGETS.samesite = sameSiteWidget;
 })();
+/*@@FILE sheet/82-reader-widgets.js@@*/
+/* ===== [82-reader-widgets.js] Reading aids for the whole page (version 4)
+   1. Dotted words: the first use of a technical word in each card gets a dotted underline; hovering or
+      tapping it shows what it means. Code samples get it too, for protocol names such as client_id.
+   2. Depth filter in the toolbar: Must know (the start), + Common, Everything. Each section ends with a
+      button that opens just that section. Search and links always reach every card.
+   The build loads this file in Node: there it only defines data and stops before touching the page. ===== */
+(function () {
+  /* [word, what it means, section that shows it, words in prose (any case), names in code (exact case)] */
+  var GLOSS = [
+    /* who is involved */
+    ['Identity provider (IdP)', 'The service that checks who you are and hands out tokens: Entra ID, Okta, Keycloak or Google. The big picture calls it the login server.', 'CORE', ['identity provider', 'identity providers', 'IdP', 'IdPs'], ['IdP']],
+    ['Login server', 'Where you sign in: the identity provider. OAuth calls it the authorization server.', 'BIG', ['login server', 'login servers'], []],
+    ['Authorization server', 'OAuth’s name for the login server: it signs users in and issues tokens.', 'OAUTH', ['authorization server', 'authorization servers', 'auth server'], []],
+    ['Client ID', 'Your app’s public name at the login server, such as shop-web, given when you register the app. Not a secret. Like a username.', 'OAUTH', ['client ID', 'client IDs'], ['client_id', 'ClientId']],
+    ['Client secret', 'A password for your app, known only to its server and the login server, and sent only in direct server calls. Browser and phone apps can’t hide one, so they don’t get one.', 'S2S', ['client secret', 'client secrets'], ['client_secret', 'ClientSecret']],
+    ['Confidential client', 'An app that runs on a server, so it can keep a client secret.', 'OAUTH', ['confidential client', 'confidential clients'], []],
+    ['Public client', 'An app that runs on the user’s device: a SPA, a phone or desktop app, a CLI. It can’t keep a secret, so PKCE protects its sign-ins.', 'OAUTH', ['public client', 'public clients'], []],
+    ['Relying party (RP)', 'OpenID Connect’s name for your app: it relies on the identity provider to sign users in.', 'OIDC', ['relying party', 'relying parties'], []],
+    ['Service provider (SP)', 'SAML’s name for your app.', 'SAML', ['service provider', 'service providers'], []],
+    ['Resource server', 'OAuth’s name for the API that accepts access tokens.', 'OAUTH', ['resource server', 'resource servers'], []],
+    ['Tenant', 'One organisation’s own space in a shared identity provider, such as a company in Entra ID.', 'ENT', ['tenant', 'tenants'], []],
+    ['Entra ID', 'Microsoft’s cloud identity provider, formerly Azure Active Directory (Azure AD).', 'ENT', ['Entra ID', 'Azure AD'], []],
+    /* what gets sent */
+    ['Authorization header', 'The request header that carries proof of who you are: Authorization: Bearer <token>, or Authorization: Basic <base64>.', 'HTTP', ['Authorization header'], ['Authorization']],
+    ['Basic auth', 'A user name and password in the Authorization header, base64-encoded. Base64 is not encryption, so it needs HTTPS.', 'HTTP', ['Basic auth', 'Basic authentication'], ['Basic']],
+    ['Bearer token', 'A token that works for whoever holds it, like cash. It is sent as Authorization: Bearer <token>.', 'HTTP', ['bearer token', 'bearer tokens'], ['Bearer']],
+    ['WWW-Authenticate', 'The header on a 401 reply that tells the client how to sign in and, for tokens, what was wrong.', 'HTTP', ['WWW-Authenticate'], ['WWW-Authenticate']],
+    ['Access token', 'What the app sends to the API on every call. It expires after minutes to an hour. Like a visitor badge.', 'TOKEN', ['access token', 'access tokens'], ['access_token']],
+    ['Refresh token', 'Gets a new access token without signing in again. It only ever goes to the login server. Like a badge-renewal pass.', 'TOKEN', ['refresh token', 'refresh tokens'], ['refresh_token']],
+    ['ID token', 'Tells your app who signed in (OpenID Connect). The app reads it; it never goes to an API.', 'OIDC', ['ID token', 'ID tokens'], ['id_token']],
+    ['JWT', 'JSON Web Token, said “jot”: a header, claims and a signature, base64url-encoded and joined with dots. Anyone can read it; nobody can change it without breaking the signature.', 'JWT', ['JWT', 'JWTs', 'JSON Web Token', 'JSON Web Tokens'], ['JWT']],
+    ['Claim', 'One fact inside a token, such as sub (the user’s ID), exp (the expiry time) or roles.', 'JWT', ['claim', 'claims'], []],
+    ['Scope', 'A named permission the app asks for, such as orders.read. Like the doors a visitor badge opens.', 'OAUTH', ['scope', 'scopes'], ['scp']],
+    ['Audience (aud)', 'Who a token is meant for. An API must reject a token made for another API.', 'JWT', ['audience'], ['aud', 'Audience', 'ValidAudience']],
+    ['Issuer (iss)', 'Who made a token: the identity provider’s address. An API accepts only tokens from the issuer it trusts.', 'JWT', ['issuer'], ['iss', 'ValidIssuer']],
+    ['Authority', 'The ASP.NET Core setting for your identity provider’s address. From it the app reads the sign-in URLs and the signing keys.', 'JWT', [], ['Authority']],
+    ['exp', 'A token’s expiry time, in seconds since 1 January 1970. It is checked on every request.', 'JWT', [], ['exp']],
+    ['nbf', '“Not before”: the token is not valid before this time.', 'JWT', [], ['nbf']],
+    ['iat', '“Issued at”: when the token was made.', 'JWT', [], ['iat']],
+    ['sub', 'Subject: the user’s ID inside a token, unique and stable for that identity provider.', 'JWT', [], ['sub']],
+    ['jti', 'A unique ID for one token, used to spot a token that is sent twice.', 'JWT', [], ['jti']],
+    ['alg', 'The signing algorithm named in a JWT’s header, such as RS256. Never accept none.', 'JWT', [], ['alg']],
+    ['kid', 'Key ID: which of the identity provider’s keys signed this token.', 'JWT', [], ['kid']],
+    ['Signature', 'Proof of who made some data and that it did not change. It is checked with a public key (JWTs) or a shared secret (HMAC).', 'JWT', ['signature', 'signatures'], []],
+    ['JWKS', 'JSON Web Key Set: the identity provider’s public keys, at an address the API reads and caches.', 'JWT', ['JWKS', 'JSON Web Key Set'], ['JWKS', 'jwks_uri']],
+    ['Opaque token', 'A random string with nothing inside. The API asks the identity provider what it means (introspection).', 'TOKEN', ['opaque token', 'opaque tokens', 'reference token', 'reference tokens'], []],
+    ['Introspection', 'Asking the identity provider whether a token is still valid, and whose it is.', 'TOKEN', ['introspection', 'introspect'], []],
+    ['API key', 'A long random password for a program, sent in a header.', 'KEY', ['API key', 'API keys'], ['X-Api-Key']],
+    ['Base64', 'A way to write bytes as text. Not encryption: anyone can decode it.', 'JWT', ['base64', 'base64url'], []],
+    ['App roles', 'Roles you define for your app in the identity provider, such as Orders.Admin. They arrive in the roles claim.', 'ENT', ['app role', 'app roles'], ['roles']],
+    /* how it happens */
+    ['OAuth 2', 'A standard that lets an app call an API for you without your password, using tokens.', 'OAUTH', ['OAuth 2.0', 'OAuth 2.1', 'OAuth 2', 'OAuth'], []],
+    ['OpenID Connect (OIDC)', 'Sign-in built on OAuth 2. It adds the ID token, which tells the app who you are.', 'OIDC', ['OpenID Connect', 'OIDC'], ['OIDC', 'openid']],
+    ['SAML', 'An older, XML-based standard for company sign-in.', 'SAML', ['SAML 2.0', 'SAML'], ['SAML']],
+    ['Single sign-on (SSO)', 'Sign in once, then open other apps with no new prompt.', 'SSO', ['single sign-on', 'SSO'], []],
+    ['Federation', 'Trusting another organisation’s identity provider to sign its own people in.', 'SSO', ['federation', 'federated'], []],
+    ['Grant type', 'Which of OAuth’s ways to get a token is in use: authorization_code, client_credentials, refresh_token or the device code.', 'OAUTH', ['grant type', 'grant types'], ['grant_type']],
+    ['Authorization code', 'A one-time, short-lived code the login server sends back through the browser after sign-in. The app swaps it for tokens. Like a cloakroom ticket.', 'CODE', ['authorization code', 'authorization codes'], ['authorization_code']],
+    ['PKCE', 'Proof Key for Code Exchange, said “pixie”: a fresh secret pair for each sign-in, proving that the app swapping the code is the app that started the sign-in.', 'CODE', ['PKCE'], ['PKCE', 'UsePkce']],
+    ['Code verifier', 'PKCE’s secret half: a long random string the app makes and keeps, sent only in the final token request. Like your key.', 'CODE', ['code verifier', 'code verifiers', 'verifier'], ['code_verifier', 'verifier']],
+    ['Code challenge', 'PKCE’s public half: the SHA-256 hash of the verifier, sent at the start. Nobody can work back from it to the verifier. Like a padlock only your key opens.', 'CODE', ['code challenge'], ['code_challenge']],
+    ['code_challenge_method', 'How the challenge was made from the verifier. S256 means SHA-256; never use plain.', 'CODE', [], ['code_challenge_method', 'S256']],
+    ['response_type', 'What the app asks the login server to send back. code means an authorization code.', 'CODE', [], ['response_type']],
+    ['Redirect URI', 'The address the login server sends the browser back to. It must exactly match one you registered. Like a return address.', 'OAUTH', ['redirect URI', 'redirect URIs', 'callback URL'], ['redirect_uri', 'RedirectUri', 'CallbackPath']],
+    ['state', 'A random value the app sends with the sign-in and checks when the browser comes back, so it accepts only answers to its own requests.', 'CODE', [], ['state']],
+    ['nonce', 'A random value the app puts in the sign-in request. It comes back inside the ID token, proving the token was made for this sign-in.', 'OIDC', ['nonce'], ['nonce']],
+    ['Front channel, back channel', 'Front channel: messages your browser carries in redirects, which can leak. Back channel: direct server-to-server calls.', 'CODE', ['front channel', 'back channel', 'front-channel', 'back-channel'], []],
+    ['Consent', 'The screen where you approve what an app may do with your account.', 'OAUTH', ['consent'], []],
+    ['Discovery document', 'A JSON file at /.well-known/openid-configuration that lists an identity provider’s addresses and keys.', 'OIDC', ['discovery document', 'discovery'], ['openid-configuration']],
+    ['Client credentials', 'The OAuth grant where a service gets a token for itself, with no user involved.', 'S2S', ['client credentials'], ['client_credentials']],
+    ['Device code', 'Sign in on your phone for a TV or a CLI that shows a short code.', 'NATIVE', ['device code flow', 'device code', 'device flow'], ['device_code', 'user_code']],
+    ['On-behalf-of (token exchange)', 'An API swaps the user’s token for a new one meant for the next API, instead of forwarding it.', 'S2S', ['on-behalf-of', 'token exchange', 'OBO'], []],
+    ['BFF', 'Backend-for-frontend: a small server beside a SPA that holds the tokens and gives the browser only a cookie.', 'SPA', ['BFF', 'backend-for-frontend'], ['BFF']],
+    ['SPA', 'Single-page app: an app that runs fully in the browser, such as React or Angular. It can’t hide secrets.', 'SPA', ['SPA', 'SPAs', 'single-page app', 'single-page apps'], []],
+    ['Managed identity', 'An identity Azure gives a resource, so it can get tokens with no stored secret.', 'S2S', ['managed identity', 'managed identities'], ['ManagedIdentityCredential']],
+    ['Passkey', 'A key pair made by your device. The server keeps only the public key, so there is nothing to phish or leak.', 'PASSK', ['passkey', 'passkeys'], []],
+    ['WebAuthn', 'The browser standard for signing in with a key pair: the technology behind passkeys.', 'PASSK', ['WebAuthn'], []],
+    ['Kerberos', 'Windows network sign-in: staff on the company network are signed in silently.', 'ENT', ['Kerberos'], []],
+    ['NTLM', 'An older Windows sign-in protocol, now deprecated.', 'ENT', ['NTLM'], []],
+    ['LDAP', 'The protocol for reading a company directory such as Active Directory.', 'ENT', ['LDAP'], []],
+    ['SCIM', 'A standard API the identity provider calls to create, update and disable users in your app.', 'ENT', ['SCIM'], []],
+    ['prompt', 'Tells the login server whether to show a sign-in screen: login forces one, none never shows one.', 'SSO', [], ['prompt']],
+    /* attacks and protections */
+    ['Hash', 'A one-way fingerprint of some data: quick to make, impossible to turn back into the data.', 'PWD', ['hash', 'hashes', 'hashed', 'hashing'], []],
+    ['Salt', 'A random value mixed into each password before hashing, so the same password gives different hashes.', 'PWD', ['salt', 'salted'], []],
+    ['SHA-256', 'A fast hash function. Fine for random secrets such as API keys and PKCE verifiers; too fast for passwords.', 'PWD', ['SHA-256'], ['SHA256', 'SHA-256']],
+    ['Argon2id, PBKDF2', 'Password hashing made slow on purpose, so guessing millions of passwords costs too much.', 'PWD', ['Argon2id', 'PBKDF2', 'bcrypt', 'scrypt'], []],
+    ['HMAC', 'A hash made with a shared secret key. It proves who sent a message and that it did not change.', 'SIG', ['HMAC'], ['HMAC', 'HMACSHA256']],
+    ['MFA', 'Multi-factor authentication: signing in with two kinds of proof, such as a password and your phone.', 'MFA', ['MFA', 'multi-factor', 'two-factor', '2FA'], []],
+    ['TOTP', 'Time-based one-time password: the 6-digit code an authenticator app shows, new every 30 seconds.', 'MFA', ['TOTP'], []],
+    ['Phishing', 'A fake site that tricks people into typing their password or code.', 'PASSK', ['phishing', 'phished', 'phish'], []],
+    ['XSS', 'Cross-site scripting: an attacker’s script running inside your page, with your page’s access.', 'SPA', ['XSS', 'cross-site scripting'], []],
+    ['CSRF', 'Cross-site request forgery: another site making your browser send a request with your cookie.', 'SESS', ['CSRF', 'cross-site request forgery'], []],
+    ['CORS', 'The browser rules for which other sites may call your API from JavaScript.', 'SPA', ['CORS'], []],
+    ['HttpOnly', 'A cookie setting: scripts on the page can’t read the cookie, so an XSS bug can’t steal it.', 'SESS', ['HttpOnly'], ['HttpOnly']],
+    ['SameSite', 'A cookie setting that stops the browser sending the cookie on requests that start on other sites.', 'SESS', ['SameSite'], ['SameSite']],
+    ['Replay', 'Sending a captured request or token again.', 'SIG', ['replay', 'replayed', 'replays'], []],
+    ['Credential stuffing', 'Trying passwords leaked from other sites, at scale.', 'PWD', ['credential stuffing'], []],
+    ['mTLS', 'Mutual TLS: both sides of the connection show a certificate.', 'S2S', ['mTLS', 'mutual TLS'], []],
+    ['DPoP', 'Binding a token to a key the app holds, so a stolen token is useless without that key.', 'TOKEN', ['DPoP'], ['DPoP']],
+    ['401 Unauthorized', 'The server doesn’t know who you are: no credentials, or bad ones.', 'CORE', ['401'], ['401']],
+    ['403 Forbidden', 'The server knows who you are, but you are not allowed to do this.', 'CORE', ['403'], ['403']]
+  ];
+
+  /* Cards shown at each depth; a card in neither list shows only with Everything. */
+  var MUST = ('big-flow big-steps big-words core-checks core-vs http-challenge pick-tree pick-why pwd-store sess-walk sess-setcookie ' +
+    'mfa-totp pk-ceremony jwt-life jwt-decode jwt-check key-flow sig-flow oauth-roles oauth-clients code-walk code-authorize ' +
+    'code-token tok-three spa-bff native-walk s2s-flow oidc-walk sso-two saml-sp ent-map dbg-map atk-table test-flow').split(' ');
+  var COMMON = ('core-one-request core-authz terms-who terms-tok terms-flow terms-sec http-basic http-401-403 http-url ' +
+    'pick-method pick-compare pick-learn pwd-hash pwd-enum sess-aspnet sess-store sess-csrf sess-logout mfa-factors pk-phish ' +
+    'jwt-anatomy jwt-claims jwt-aspnet jwt-decode-gb key-frontend key-vs sig-verify oauth-grant oauth-scopes oauth-redirect ' +
+    'code-pkce-why code-aspnet tok-types tok-life tok-reuse spa-storage native-redirects native-webview s2s-cc s2s-creds s2s-mi ' +
+    's2s-obo oidc-idtoken oidc-discovery sso-sessions sso-logout saml-vs ent-entra ent-roles dbg-pick dbg-steps dbg-log ' +
+    'dbg-pipeline atk-checklist test-handler test-userjwts').split(' ');
+  var LEVELS = ['', 'Must know', '+ Common', 'Everything'];
+  var NO_WORDS = ['s-terms', 'c-big-words'];          /* these already are the definitions */
+
+  window.NCS_READER = { gloss: GLOSS, must: MUST, common: COMMON };
+  if (typeof document === 'undefined') return;        /* the build, in Node */
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------------- 1. dotted words ---------------- */
+  var proseMap = {}, codeMap = {}, prose = [], code = [];
+  GLOSS.forEach(function (g, i) {
+    g[3].forEach(function (w) { proseMap[w.toLowerCase()] = i; prose.push(w); });
+    g[4].forEach(function (w) { codeMap[w] = i; code.push(w); });
+  });
+  function rx(list, flags) {
+    var alt = list.slice().sort(function (a, b) { return b.length - a.length; })
+      .map(function (w) { return w.replace(/[.*+?^$()|[\]\\{}]/g, '\\$&'); }).join('|');
+    try { return new RegExp('(?<![A-Za-z0-9_])(' + alt + ')(?![A-Za-z0-9_])', flags); }
+    catch (e) { return new RegExp('\\b(' + alt + ')\\b', flags); }      /* browsers without lookbehind */
+  }
+  var RX_P = rx(prose, 'gi'), RX_C = rx(code, 'g');
+  var SKIP = 'svg, button, a, input, textarea, select, kbd, h1, h2, h3, h4, .tm, .sec-h, .jump, .lk, .seg, .walk-bar';
+
+  var CODES = null;                                   /* section codes such as **OAUTH** in a See column are links in words, not terms */
+  function isCode(p) {
+    if (!CODES) { CODES = {}; $$('.sec-h .code').forEach(function (c) { CODES[c.textContent.trim()] = 1; }); }
+    return /^(B|STRONG)$/.test(p.tagName) && CODES[p.textContent.trim()] === 1;
+  }
+  function decorate(roots) {
+    var seen = {};
+    roots.forEach(function (root) { $$('.tm', root).forEach(function (t) { seen[t.getAttribute('data-g')] = 1; }); });
+    roots.forEach(function (root) {
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+        var p = n.parentElement;
+        return n.nodeValue.length > 1 && p && !p.closest(SKIP) && !isCode(p) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      } });
+      var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (n) {
+        var inCode = !!n.parentElement.closest('pre, code'), re = inCode ? RX_C : RX_P, map = inCode ? codeMap : proseMap;
+        var txt = n.nodeValue, last = 0, m, frag = null;
+        re.lastIndex = 0;
+        while ((m = re.exec(txt))) {
+          var gi = map[inCode ? m[1] : m[1].toLowerCase()];
+          if (gi == null || seen[gi]) continue;
+          seen[gi] = 1;
+          frag = frag || document.createDocumentFragment();
+          frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          var s = document.createElement('span'); s.className = 'tm'; s.setAttribute('data-g', gi); s.textContent = m[1];
+          frag.appendChild(s); last = m.index + m[1].length;
+        }
+        if (frag) { frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag, n); }
+      });
+    });
+  }
+  function words(el) { return !NO_WORDS.some(function (id) { return el.id === id || el.closest('#' + id); }); }
+
+  /* the tooltip */
+  var tip = document.createElement('div'), cur = null, shownAt = 0;
+  tip.id = 'tm-tip'; tip.setAttribute('role', 'tooltip'); tip.hidden = true;
+  function show(el) {
+    var g = GLOSS[+el.getAttribute('data-g')]; if (!g) return;
+    if (cur && cur !== el) cur.classList.remove('on');
+    cur = el; el.classList.add('on'); shownAt = Date.now();
+    tip.textContent = '';
+    var h = document.createElement('b'); h.textContent = g[0];
+    var s = document.createElement('span'); s.className = 'tm-s'; s.textContent = g[2];
+    var p = document.createElement('span'); p.textContent = g[1];
+    h.appendChild(s); tip.appendChild(h); tip.appendChild(p); tip.hidden = false;
+    var r = el.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.max(8, Math.min(r.left + r.width / 2 - tw / 2, vw - tw - 8)), y = r.bottom + 8;
+    if (y + th > vh - 8 && r.top - th - 8 > 8) y = r.top - th - 8;
+    tip.style.left = Math.round(x) + 'px'; tip.style.top = Math.round(y) + 'px';
+  }
+  function hide() { if (cur) cur.classList.remove('on'); cur = null; tip.hidden = true; }
+  function tmOf(t) { return t && t.closest ? t.closest('.tm') : null; }
+
+  /* ---------------- 2. depth filter ---------------- */
+  var START = 1;                                      /* the depth a first visit opens with (the kit's checks build a copy with 3) */
+  var DEP = {}, level = START;
+  MUST.forEach(function (id) { DEP[id] = 1; }); COMMON.forEach(function (id) { DEP[id] = 2; });
+  try { level = +localStorage.getItem('ncs-auth-depth') || START; } catch (e) { level = START; }
+  if (!(level >= 1 && level <= 3)) level = START;
+  function cnt(n) { return n + (n === 1 ? ' card' : ' cards'); }
+
+  function apply() {
+    document.documentElement.setAttribute('data-depth', String(level));
+    $$('.sec').forEach(function (sec) {
+      var open = sec.classList.contains('dep-open'), total = 0, deeper = 0, hidden = 0, sub = null, any = false;
+      $$('.blks > *', sec).forEach(function (el) {
+        if (el.classList.contains('sub')) { if (sub) sub.classList.toggle('dep-off', !any); sub = el; any = false; return; }
+        var d = +el.getAttribute('data-dep') || 0;
+        if (!d) { any = true; return; }
+        total++; if (d > level) deeper++;
+        var off = !open && d > level;
+        el.classList.toggle('dep-off', off);
+        if (off) hidden++; else any = true;
+      });
+      if (sub) sub.classList.toggle('dep-off', !any);
+      var ct = $('.sec-h .ct', sec);
+      if (ct) {
+        if (!ct.hasAttribute('data-all')) ct.setAttribute('data-all', ct.textContent);
+        ct.textContent = hidden ? (total - hidden) + ' of ' + cnt(total) : ct.getAttribute('data-all');
+      }
+      var more = $('.dep-more', sec);
+      if (more) {
+        more.hidden = !deeper;
+        more.setAttribute('aria-expanded', String(open));
+        more.textContent = open ? 'Show only the ' + LEVELS[level].replace('+ ', '') + ' cards'
+          : (total - hidden ? 'Show ' + deeper + ' more ' + (deeper === 1 ? 'card' : 'cards') + ' in this section'
+            : 'Show the ' + cnt(deeper) + ' in this section');
+      }
+    });
+    $$('.dep-sel').forEach(function (sel) { sel.value = String(level); });
+  }
+  function setLevel(n) {
+    level = n;
+    try { localStorage.setItem('ncs-auth-depth', String(n)); } catch (e) { /* private mode: keep it for this visit */ }
+    $$('.sec.dep-open').forEach(function (s) { s.classList.remove('dep-open'); });
+    apply();
+  }
+
+  function setup() {
+    /* tiers on the cards, and a button at the end of every section */
+    $$('.blks > [data-id]').forEach(function (c) { c.setAttribute('data-dep', String(DEP[c.getAttribute('data-id')] || 3)); });
+    var n1 = MUST.length, n2 = n1 + COMMON.length, n3 = $$('.blks > [data-id]').filter(function (c) { return !c.classList.contains('call'); }).length;
+    $$('.sec').forEach(function (sec) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dep-more'; b.hidden = true;
+      b.addEventListener('click', function () {
+        var opening = !sec.classList.contains('dep-open');
+        sec.classList.toggle('dep-open', opening); apply();
+        if (!opening) { var r = sec.getBoundingClientRect(); if (r.top < 0) sec.scrollIntoView({ block: 'start' }); }
+      });
+      sec.appendChild(b);
+    });
+    /* the control: in the toolbar, and on phones (where the toolbar is full) just under the title */
+    function control(cls) {
+      var lab = document.createElement('label');
+      lab.className = 'tbtn dep-pick ' + cls;
+      lab.innerHTML = '<span class="lbl">Show</span><select class="dep-sel" aria-label="How many cards to show">' +
+        '<option value="1">Must know (' + n1 + ')</option><option value="2">+ Common (' + n2 + ')</option>' +
+        '<option value="3">Everything (' + n3 + ')</option></select>';
+      $('select', lab).addEventListener('change', function (e) { setLevel(+e.target.value); });
+      return lab;
+    }
+    var search = $('.top .search'), hero = $('#hero');
+    if (search) { var bar = control('dep-bar'); $('select', bar).id = 'dep-sel'; search.parentNode.insertBefore(bar, search.nextSibling); }
+    if (hero) hero.parentNode.insertBefore(control('dep-page'), hero.nextSibling);
+    /* search looks at every card: the filter steps aside while the kit's search is on */
+    var hits = $('#hits');
+    if (hits && 'MutationObserver' in window) {
+      var sync = function () { document.documentElement.classList.toggle('ncs-q', !hits.hidden); };
+      new MutationObserver(sync).observe(hits, { attributes: true, attributeFilter: ['hidden'] }); sync();
+    }
+    /* a link or task that points at a hidden card opens its section first (capture runs before the kit's handler) */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-to]'); if (!b) return;
+      var el = document.getElementById(b.getAttribute('data-to'));
+      if (el && el.classList.contains('dep-off')) { var sec = el.closest('.sec'); if (sec) { sec.classList.add('dep-open'); apply(); } }
+    }, true);
+    apply();
+
+    /* dotted words: section intros, cards and the annotated file, then whatever widgets draw later */
+    $$('.sec').forEach(function (sec) {
+      decorate([$('.sec-blurb', sec), $('.short', sec)].filter(Boolean));
+      $$('.blks > [data-id]', sec).forEach(function (c) { if (words(c)) decorate([c]); });
+    });
+    var prog = document.getElementById('prog'); if (prog) decorate([prog]);
+    if ('MutationObserver' in window) {
+      var wdgs = $$('.wdg').filter(words);
+      var mo = new MutationObserver(function (list) {
+        var todo = [];
+        list.forEach(function (m) { var w = m.target.closest ? m.target.closest('.wdg') : null; if (w && todo.indexOf(w) < 0) todo.push(w); });
+        mo.disconnect();
+        todo.forEach(function (w) { decorate([w]); });
+        wdgs.forEach(function (w) { mo.observe(w, { childList: true, subtree: true }); });
+      });
+      wdgs.forEach(function (w) { mo.observe(w, { childList: true, subtree: true }); });
+    }
+    document.body.appendChild(tip);
+    document.addEventListener('mouseover', function (e) { var t = tmOf(e.target); if (t) show(t); });
+    document.addEventListener('mouseout', function (e) { var t = tmOf(e.target); if (t && t === cur && !t.contains(e.relatedTarget)) hide(); });
+    document.addEventListener('click', function (e) {
+      var t = tmOf(e.target);
+      if (t) { if (t === cur && !tip.hidden && Date.now() - shownAt > 400) hide(); else show(t); }
+      else if (cur) hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) hide(); });
+    window.addEventListener('scroll', function () { if (cur) hide(); }, { passive: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup); else setTimeout(setup, 0);
+})();
 /*@@FILE sheet/90-parked.js@@*/
 /* ===== [90-parked.js] Cards taken off the page in version 3 (26 Nov 2026) to keep the sheet brief.
    Nothing renders them. To bring one back, move it into a section's blocks and drop its why. ===== */
@@ -3932,8 +4360,11 @@ grant_type=client_credentials&client_id=billing-worker&scope=api%3A%2F%2Forders%
       '<p class="prog-cap">' + inl(PROG.cap || 'Each tagged line jumps to the section that explains it.') + '</p>' +
       '<div class="prog-body"><div class="pmap" id="pmap"></div><ul class="prog-secs" id="prog-secs" aria-label="Sections this file touches"></ul></div></article>';
   }
-  var sh = '', nav = '';
+  /* a group with top: true (they come first in NCS_GROUPS) sits right under the hero, above the annotated
+     file, and its sidebar entry comes first: use it for one short big-picture section */
+  var sh = '', nav = '', topSh = '', topNav = '';
   GROUPS.forEach(function (g) {
+    var sh0 = sh.length, nav0 = nav.length;
     g.cards = g.sections.reduce(function (n, s) { return n + s.cards; }, 0);
     sh += '<div class="gband" id="g-' + g.id + '" data-g="' + g.id + '"><p class="gk">' + many(g.sections.length, 'section') + ' · ' + many(g.cards, 'card') + '</p>' +
       '<h2>' + esc(g.name) + '</h2><p class="gq">' + esc(g.q) + '</p><div class="gchips">' + g.sections.map(function (s) {
@@ -3947,9 +4378,14 @@ grant_type=client_credentials&client_id=billing-worker&scope=api%3A%2F%2Forders%
       nav += '<li><button class="nav-i" type="button" data-to="s-' + s.id + '"><span class="c">' + s.code + '</span><span class="n">' + esc(s.name) + '</span><span class="ct">' + s.cards + '</span></button></li>';
     });
     nav += '</ul></div>';
+    if (g.top) { topSh += sh.slice(sh0); topNav += nav.slice(nav0); sh = sh.slice(0, sh0); nav = nav.slice(0, nav0); }
   });
   $('#secs').innerHTML = sh;
   $('#nav').innerHTML = nav;
+  if (topSh) {
+    $('#hero').insertAdjacentHTML('afterend', '<div id="secs-top">' + topSh + '</div>');
+    $('#nav-top').insertAdjacentHTML('beforebegin', '<div id="nav-lead">' + topNav + '</div>');
+  }
   if (PROG_TOP) {
     $('#map').insertAdjacentHTML('beforebegin', progHTML());
     $('#nav-top').insertAdjacentHTML('afterbegin', progRow.replace('class="nav-i"', 'class="nav-i nav-top"'));
@@ -4180,6 +4616,29 @@ grant_type=client_credentials&client_id=billing-worker&scope=api%3A%2F%2Forders%
   function setWrap(on) { wrap = on; document.body.classList.toggle('wrap', on); wrapBtn.setAttribute('aria-pressed', String(on)); }
   setWrap(wrap);
   wrapBtn.addEventListener('click', function () { setWrap(!wrap); try { localStorage.setItem('ncs-wrap', wrap ? '1' : '0'); } catch (e) { } });
+
+  /* text size: A− / A+ in five steps, remembered like the theme. Every font size in the page is calc(size*var(--fs,1)),
+     and diagrams grow with it up to their card's width. The reader keeps their place while the text changes size. */
+  var FS = [0.9, 1, 1.1, 1.2, 1.35], fsI = 1, fsDn = $('#fs-dn'), fsUp = $('#fs-up'), fsVal = $('#fs-val');
+  try { var fs0 = FS.indexOf(parseFloat(localStorage.getItem('ncs-font'))); if (fs0 >= 0) fsI = fs0; } catch (e) { }
+  function fsAnchor() {
+    var y = $('.top').getBoundingClientRect().bottom, els = $$('#hero, #prog, #map, .gband, .sec-h, .blks > [data-id], .blks > .sub');
+    for (var i = 0; i < els.length; i++) { var r = els[i].getBoundingClientRect(); if (r.height && r.bottom > y + 4) return { el: els[i], top: r.top }; }
+    return null;
+  }
+  function setFs(i, keep) {
+    fsI = Math.max(0, Math.min(FS.length - 1, i));
+    var a = keep && window.scrollY > 0 ? fsAnchor() : null, pct = Math.round(FS[fsI] * 100) + '%';
+    document.documentElement.style.setProperty('--fs', String(FS[fsI]));
+    fsVal.textContent = pct; fsVal.setAttribute('aria-label', 'Text size ' + pct + (fsI === 1 ? '' : ', click to reset to 100%'));
+    fsDn.setAttribute('aria-disabled', String(fsI === 0)); fsUp.setAttribute('aria-disabled', String(fsI === FS.length - 1));
+    if (a) window.scrollBy(0, a.el.getBoundingClientRect().top - a.top);
+  }
+  function stepFs(i) { if (i < 0 || i >= FS.length || i === fsI) return; setFs(i, true); try { localStorage.setItem('ncs-font', String(FS[fsI])); } catch (e) { } }
+  setFs(fsI, false);
+  fsDn.addEventListener('click', function () { stepFs(fsI - 1); });
+  fsUp.addEventListener('click', function () { stepFs(fsI + 1); });
+  fsVal.addEventListener('click', function () { stepFs(1); });
 
   /* mobile nav */
   mb.addEventListener('click', function () { document.body.classList.contains('nav-open') ? closeNav() : openNav(); });

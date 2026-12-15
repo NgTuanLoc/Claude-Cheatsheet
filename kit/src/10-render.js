@@ -81,7 +81,7 @@ window.DG = (function () {
   }
   function svg(W, H, body, spec) {
     var minw = Math.min(W, spec.minw || 540);
-    return '<svg class="dg" viewBox="0 0 ' + r(W) + ' ' + r(H) + '" width="' + r(W) + '" height="' + r(H) + '" style="min-width:' + minw + 'px;max-width:' + r(W * 1.18) + 'px" role="img"' +
+    return '<svg class="dg" viewBox="0 0 ' + r(W) + ' ' + r(H) + '" width="' + r(W) + '" height="' + r(H) + '" style="min-width:calc(' + minw + 'px*var(--fs,1));max-width:calc(' + r(W * 1.18) + 'px*var(--fs,1))" role="img"' +
       (spec.alt ? ' aria-label="' + esc(spec.alt) + '"' : '') + '>' + body + '</svg>';
   }
 
