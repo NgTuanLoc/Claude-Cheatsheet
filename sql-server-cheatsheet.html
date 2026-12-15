@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="cheatsheet-kit 1.2">
 <title>SQL Server Cheatsheet</title>
+<meta name="claude:search" content="Copy-paste T-SQL for SQL Server 2025 and Azure SQL, grouped by task: querying, changing data safely, table and index design, procedures, performance tuning, and running a database in production. Covers how a query runs (plan cache, write-ahead logging), isolation and deadlocks, execution plans and Query Store, backups, security, and database projects (.sqlproj, .dacpac, SqlPackage, CI/CD).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spline+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600&display=swap">
@@ -1045,7 +1046,7 @@ window.NCS_META = {
     empty: 'Try a keyword (“MERGE”), a concept (“sniffing”) or an error number (“1205”).'
   },
   foot: [
-    'The SQL Server Cheatsheet: {count}. Written for SQL Server 2025 (compatibility level 170) and Azure SQL. Version badges and the (2022+) marks in the code show what needs a newer version; everything else works on SQL Server 2017 and later. Release dates, support dates and feature status checked on December 7, 2026.',
+    'The SQL Server Cheatsheet: {count}. Written for SQL Server 2025 (compatibility level 170) and Azure SQL. Version badges and the (2022+) marks in the code show what needs a newer version; everything else works on SQL Server 2017 and later. Release dates, support dates and feature status checked on December 7, 2026, and the database project tools on December 15, 2026.',
     'Companions in this library: the [.NET Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/dotnet-cheatsheet.html) for EF Core, Dapper and the application side, the [React & JavaScript Cheatsheet](https://ngtuanloc.github.io/Claude-Cheatsheet/react-javascript-cheatsheet.html), and [Failure Modes & Fixes](https://ngtuanloc.github.io/Claude-Cheatsheet/failure-modes-and-fixes.html) for the production bugs.'
   ],
   prog: {
@@ -1177,7 +1178,7 @@ window.NCS_GROUPS = [
   { id: 'design', name: 'Design tables', q: 'How do I store data so it stays correct and quick to find?', secs: ['type', 'tbl', 'idx', 'json', 'hist'] },
   { id: 'program', name: 'Program the database', q: 'How do I put logic in the database?', secs: ['proc', 'dyn', 'tmp'] },
   { id: 'tune', name: 'Make it fast', q: 'Why is a query slow, and how do I fix it?', secs: ['plan', 'sarg', 'sniff', 'qs'] },
-  { id: 'operate', name: 'Run it in production', q: 'How do I secure, back up and look after the database?', secs: ['sec', 'bak', 'az', 'adm', 'ver'] }
+  { id: 'operate', name: 'Run it in production', q: 'How do I deploy, secure, back up and look after the database?', secs: ['proj', 'sec', 'bak', 'az', 'adm', 'ver'] }
 ];
 
 /* "I want to…" on the map: [task, hint, [card ids]]. A task belongs to the group of its first card. */
@@ -1232,6 +1233,10 @@ window.NCS_TASKS = [
   ['See what is running right now', 'requests, waits, blockers', ['qs-now', 'qs-waits', 'lock-block']],
   ['Find the heaviest queries of the last day', 'Query Store', ['qs-top', 'qs-on', 'qs-force']],
   // Run it in production
+  ['Keep the database schema in source control', 'a database project, or migrations', ['proj-flow', 'proj-vs-mig', 'proj-new']],
+  ['Deploy schema changes from a pipeline', 'build a .dacpac, publish it with SqlPackage', ['proj-gh', 'proj-ado', 'proj-pick', 'proj-profile']],
+  ['Start a database project from an existing database', 'SqlPackage Extract, one file per object', ['proj-new', 'proj-file']],
+  ['Rename a column without losing its data', 'the refactor log', ['proj-rename', 'proj-tools']],
   ['Give an application the least access it needs', 'a user, a role, EXECUTE on a schema', ['sec-users', 'sec-chain']],
   ['Keep each tenant’s rows apart', 'row-level security', ['sec-rls']],
   ['Restore a database to a point in time', 'full, differential, logs, STOPAT', ['bak-restore', 'bak-chain', 'bak-azure']],
@@ -4319,8 +4324,310 @@ ORDER BY wait_time_ms DESC;`,
   ]
 });
 /*@@FILE sheet/60-operate.js@@*/
-/* ===== [60-operate.js] Run it in production: SEC, BAK, AZ, ADM, VER ===== */
+/* ===== [60-operate.js] Run it in production: PROJ, SEC, BAK, AZ, ADM, VER ===== */
 window.NCS = window.NCS || [];
+
+window.NCS.push({
+  id: 'proj', code: 'PROJ', name: 'Database projects',
+  blurb: 'A database project keeps the schema in source control as plain `CREATE` scripts, one per table, view or procedure. Building it checks the code and produces a `.dacpac`, one file that describes the whole schema. SqlPackage compares that file with a real database and runs only the changes that make the two match: you describe the end state, and the tool works out the steps.',
+  short: [
+    'You write each object as it should be, one `CREATE` per file. The publish works out the `ALTER`s for each database.',
+    'The build checks every name first: a view that uses a dropped column fails the build, not the release.',
+    'Publish refuses changes that could lose data. Rename through the refactor log, and read the script before production.'
+  ],
+  blocks: [
+    { k: 'sub', t: 'How it works' },
+
+    { k: 'dg', id: 'proj-flow', t: 'From `.sql` files to a deployed database', seg: ['Publish', 'Script, review, run'],
+      capB: '**SqlPackage reads the target first, so each database gets its own script.** From the same `.dacpac`, a database that already matches gets no changes, and one that is three releases behind gets all three at once.',
+      capF: '**For production, stop after the compare.** `/Action:Script` writes the exact script, a person reads it for drops and table rebuilds, and it runs unchanged. It fits only the database it was compared with, so run it before anything else changes there.',
+      b: {
+        type: 'seq',
+        w: 680,
+        minw: 540,
+        actors: [{ l: 'You or the pipeline', k: 'a' }, 'dotnet build', 'SqlPackage', { l: 'Target database', s: 'db' }],
+        steps: [
+          { f: 0, t: 1, l: 'build Shop.sqlproj', k: 'a' },
+          { self: 1, l: 'parse every file, check every name' },
+          { f: 1, t: 0, l: 'Shop.dacpac', d: true, k: 'g' },
+          { f: 0, t: 2, l: 'publish Shop.dacpac' },
+          { f: 2, t: 3, l: 'read its schema' },
+          { f: 3, t: 2, l: 'what is there now', d: true },
+          { self: 2, l: 'compare: script the differences' },
+          { div: 'one script, in this order' },
+          { f: 2, t: 3, l: 'pre-deployment script' },
+          { f: 2, t: 3, l: 'the generated changes' },
+          { f: 2, t: 3, l: 'post-deployment script' },
+          { f: 3, t: 0, l: 'done', d: true, k: 'g' }
+        ]
+      },
+      f: {
+        type: 'seq',
+        w: 680,
+        minw: 540,
+        actors: [{ l: 'You or the pipeline', k: 'a' }, 'dotnet build', 'SqlPackage', { l: 'Target database', s: 'db' }],
+        steps: [
+          { f: 0, t: 1, l: 'build Shop.sqlproj', k: 'a' },
+          { self: 1, l: 'parse every file, check every name' },
+          { f: 1, t: 0, l: 'Shop.dacpac', d: true, k: 'g' },
+          { f: 0, t: 2, l: 'script Shop.dacpac' },
+          { f: 2, t: 3, l: 'read its schema' },
+          { f: 3, t: 2, l: 'what is there now', d: true },
+          { self: 2, l: 'compare: script the differences' },
+          { f: 2, t: 0, l: 'deploy.sql and report.xml', d: true, k: 'w' },
+          { self: 0, l: 'read it: a DROP? a table rebuild?', k: 'w' },
+          { div: 'approved', k: 'g' },
+          { f: 0, t: 3, l: 'sqlcmd -i deploy.sql', k: 'g' },
+          { f: 3, t: 0, l: 'done', d: true, k: 'g' }
+        ]
+      },
+      kw: 'SSDT SQL Server Data Tools sqlproj dacpac DacFx SqlPackage state-based declarative schema compare deployment publish script review' },
+
+    { k: 'table', id: 'proj-vs-mig', t: 'A database project or migrations?',
+      cols: ['', 'Database project', 'Migrations: EF Core, DbUp, Flyway'],
+      rows: [
+        ['You keep', 'The schema as it should be: one `CREATE` per object', 'The steps: numbered change scripts, each run once'],
+        ['A deploy', 'Compares with the target and generates the changes', 'Runs the scripts the target has not had yet, in order, and records them in a history table'],
+        ['Renames and data moves', 'Renames through the refactor log; data moves by hand in the pre- and post-deployment scripts', 'Written by hand in the migration, exactly as they will run'],
+        ['A change made by hand in production', 'Shows up in the next compare, and the next publish puts the project’s version back', 'Goes unnoticed until a later script trips over it'],
+        ['Fits best', 'Many procedures and views, databases at different versions, a DBA who reviews each release', 'One application owns the database and ships schema changes with its code']
+      ],
+      note: 'Pick one owner for the schema. If EF Core maps the tables, let either the project or the migrations change them, never both.',
+      kw: 'migrations EF Core DbUp Flyway state-based change-based declarative imperative __EFMigrationsHistory' },
+
+    { k: 'table', id: 'proj-tools', t: 'Where to work on a project, December 2026',
+      cols: ['Tool', 'SDK-style projects', 'Notes'],
+      rows: [
+        ['VS Code', 'Yes', 'The SQL Database Projects extension, installed with the MSSQL extension: build, publish, schema compare. Rename Symbol writes the refactor log.'],
+        ['SSMS 22', 'Yes, only these', 'The Database DevOps workload, generally available since SSMS 22.10 (September 2026). Renames there don’t write the refactor log yet.'],
+        ['Visual Studio 2026', 'No', 'SSDT opens original projects only. The SDK-style preview in Visual Studio 2022 is being retired.'],
+        ['Command line', 'Yes', '`dotnet build` and SqlPackage, on Windows, macOS or Linux. This is what pipelines run.'],
+        ['Azure Data Studio', 'n/a', 'Retired on February 28, 2026. Its projects open in VS Code.']
+      ],
+      note: 'SDK-style projects (`Microsoft.Build.Sql`) are the current format: a short `.sqlproj` that builds with `dotnet build` anywhere. Original projects list every file and need Visual Studio’s build tools on Windows.',
+      kw: 'Visual Studio Code MSSQL extension SQL Database Projects SSMS 22 Database DevOps Visual Studio 2026 SSDT Azure Data Studio Microsoft.Build.Sql' },
+
+    { k: 'sub', t: 'Build the project' },
+
+    { k: 'snip', id: 'proj-new', lang: 'bash', t: 'Create a project, empty or from a database, and build it', code: `
+# Once per machine: the project template and SqlPackage (needs the .NET 8 SDK or newer)
+dotnet new install Microsoft.Build.Sql.Templates
+dotnet tool install -g microsoft.sqlpackage
+
+# A new project in Shop/ (add -tp SqlAzureV12 to target Azure SQL Database)
+dotnet new sqlproj -n Shop
+
+# Fill it from an existing database: one CREATE script per object, in Shop/dbo/Tables/… and so on
+sqlpackage /Action:Extract /SourceConnectionString:"$SHOP_DB" \\
+  /TargetFile:Shop /p:ExtractTarget=SchemaObjectType
+
+dotnet build Shop/Shop.sqlproj         # checks every reference, writes Shop/bin/Debug/Shop.dacpac`,
+      note: 'An SDK-style project builds every `.sql` file under its folder, so extracted files need no importing. `-c Release` puts the `.dacpac` in `bin/Release/`.',
+      kw: 'dotnet new sqlproj template Extract ExtractTarget SchemaObjectType import existing database dotnet build' },
+
+    { k: 'snip', id: 'proj-file', lang: 'xml', t: 'The project file: `Shop.sqlproj`', code: `
+<Project DefaultTargets="Build">
+  <Sdk Name="Microsoft.Build.Sql" Version="2.4.0" />
+  <PropertyGroup>
+    <Name>Shop</Name>
+    <!-- SQL Server 2025. For Azure SQL Database: ...Sql.SqlAzureV12DatabaseSchemaProvider -->
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
+    <RunSqlCodeAnalysis>True</RunSqlCodeAnalysis>    <!-- warnings such as SR0001: avoid SELECT * -->
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- lets procedures use sys.* views and other objects in master -->
+    <PackageReference Include="Microsoft.SqlServer.Dacpacs.Master" Version="170.0.4" />
+    <PreDeploy Include="Scripts\\PreDeploy.sql" />
+    <PostDeploy Include="Scripts\\PostDeploy.sql" />
+    <RefactorLog Include="Shop.refactorlog" />
+    <SqlCmdVariable Include="EnvironmentName">
+      <DefaultValue>dev</DefaultValue>
+      <Value>$(SqlCmdVar__1)</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>`,
+      note: 'Every `.sql` file under the folder is part of the schema; leave one out with `<Build Remove="Scratch\\**" />`. The target platform (`DSP`) decides which T-SQL the build accepts, and a publish to an older server stops.',
+      call: { kind: 'trap', text: '`DefaultValue` only fills in the publish dialog; it is not in the `.dacpac`. From the command line the variable is empty unless a publish profile or `/v:EnvironmentName=production` sets it.' },
+      kw: 'sqlproj Microsoft.Build.Sql SDK DSP target platform Sql170 SqlAzureV12 RunSqlCodeAnalysis code analysis SR0001 master dacpac package reference PreDeploy PostDeploy RefactorLog SqlCmdVariable' },
+
+    { k: 'gb', id: 'proj-state', t: 'Write the table as it should be, not the change',
+      bad: `
+-- Changes/0042_add_paid_at.sql, in the project
+ALTER TABLE dbo.Orders
+    ADD PaidAt datetime2(3) NULL;          -- ✗
+
+-- The build rejects it: SQL70001, "This statement
+-- is not recognized in this context".`,
+      good: `
+-- dbo/Tables/Orders.sql: the table as it is now
+CREATE TABLE dbo.Orders (
+    Id         bigint IDENTITY NOT NULL PRIMARY KEY,
+    CustomerId int NOT NULL,
+    Total      decimal(19, 4) NOT NULL,
+    PaidAt     datetime2(3) NULL       -- ✓ new
+);`,
+      badNote: 'Change scripts belong to migrations. In a project, `ALTER` and `CREATE OR ALTER` fail the build, and data changes go in the post-deployment script.',
+      goodNote: 'The publish adds `PaidAt` to every database that lacks it, and leaves alone the ones that have it.',
+      call: { kind: 'trap', text: 'Add new columns at the end. A column in the middle makes the publish rebuild the whole table, copying every row, unless the profile sets `IgnoreColumnOrder`.' },
+      kw: 'declarative CREATE TABLE ALTER TABLE SQL70001 CREATE OR ALTER not recognized in this context column order table rebuild' },
+
+    { k: 'sub', t: 'Deploy the changes' },
+
+    { k: 'widget', id: 'proj-pick', w: 'picker', t: 'Pick the SqlPackage action', prompt: 'I want to', label: 'What you want to do', lang: 'bash',
+      items: [
+        {
+          need: 'Deploy the project to a database',
+          use: '/Action:Publish',
+          hint: 'dev, test, a trusted pipeline',
+          code: `
+dotnet build Shop.sqlproj -c Release
+sqlpackage /Action:Publish /SourceFile:bin/Release/Shop.dacpac \\
+  /TargetConnectionString:"$SHOP_DB" /Profile:test.publish.xml`,
+          why: 'It runs whatever the compare decides, without showing you first. Keep it for databases where a surprise is cheap.'
+        },
+        {
+          need: 'Get the script for someone to read first',
+          use: '/Action:Script',
+          hint: 'production',
+          code: `
+sqlpackage /Action:Script /SourceFile:bin/Release/Shop.dacpac \\
+  /TargetConnectionString:"$PROD_DB" /Profile:prod.publish.xml \\
+  /OutputPath:deploy.sql
+# … once someone has read deploy.sql:
+sqlcmd -S tcp:sql-shop.database.windows.net -d shop -G -b -i deploy.sql`,
+          why: 'The script fits only the database it was compared with: run it before anything else changes there. It uses SQLCMD syntax (`:setvar`), so run it with `sqlcmd` or in SSMS in SQLCMD mode.'
+        },
+        {
+          need: 'See what a publish would change',
+          use: '/Action:DeployReport',
+          hint: 'a pull-request check',
+          code: `
+sqlpackage /Action:DeployReport /SourceFile:bin/Release/Shop.dacpac \\
+  /TargetConnectionString:"$PROD_DB" /Profile:prod.publish.xml \\
+  /OutputPath:report.xml`,
+          why: 'It changes nothing and lists every create, alter and drop, with data-loss warnings. Use the same profile as the real publish, or the report differs from what will run.'
+        },
+        {
+          need: 'Find changes made by hand in production',
+          use: '/Action:DeployReport, with the live release',
+          hint: 'drift',
+          code: `
+# The .dacpac of the release that is live now, kept by the pipeline
+sqlpackage /Action:DeployReport /SourceFile:releases/Shop-2026.12.1.dacpac \\
+  /TargetConnectionString:"$PROD_DB" /Profile:prod.publish.xml \\
+  /OutputPath:drift.xml`,
+          why: 'An empty report means production still matches that release. Compare with the live release, not a newer build, or your own unreleased changes show up as drift.'
+        },
+        {
+          need: 'Copy a database with its data',
+          use: '/Action:Export, then /Action:Import',
+          hint: 'a .bacpac file',
+          code: `
+sqlpackage /Action:Export /SourceConnectionString:"$COPY_DB" /TargetFile:shop.bacpac
+sqlpackage /Action:Import /SourceFile:shop.bacpac /TargetConnectionString:"$LOCAL_DB"`,
+          why: 'An export of a database that is being written to is not transactionally consistent. Export a copy (`az sql db copy`, under Backup and restore), not the live database.'
+        }
+      ],
+      kw: 'sqlpackage Publish Script DeployReport DriftReport drift Export Import bacpac sqlcmd review' },
+
+    { k: 'snip', id: 'proj-profile', lang: 'xml', t: 'A publish profile per environment', code: `
+<?xml version="1.0" encoding="utf-8"?>
+<!-- prod.publish.xml: the options and variable values for one environment. No secrets: -->
+<!-- the connection comes from the command line or the pipeline. -->
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <!-- Default True: stop before running anything if a change could lose data -->
+    <BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>
+    <!-- Default False: a column added mid-table would rebuild the whole table -->
+    <IgnoreColumnOrder>True</IgnoreColumnOrder>
+    <!-- Default True: sets compatibility level, RCSI and other options to the project's values -->
+    <ScriptDatabaseOptions>False<` + `/ScriptDatabaseOptions>
+    <!-- Default False: objects the project doesn't have, like a DBA's index, stay -->
+    <DropObjectsNotInSource>False</DropObjectsNotInSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <SqlCmdVariable Include="EnvironmentName">
+      <Value>production</Value>
+    </SqlCmdVariable>
+  </ItemGroup>
+</Project>`,
+      note: 'Pass it with `/Profile:prod.publish.xml`; `/p:IgnoreColumnOrder=True` on the command line sets one option. If you turn on `DropObjectsNotInSource`, also set `DoNotDropObjectTypes` to `Users;Logins;RoleMembership;Permissions`, or the publish drops the users and grants the project doesn’t list.',
+      call: { kind: 'key', text: 'Keep `BlockOnPossibleDataLoss` on for every database that holds real data. Turn it off, if at all, only in the profile for your own dev database.' },
+      kw: 'publish profile publish.xml BlockOnPossibleDataLoss IgnoreColumnOrder ScriptDatabaseOptions DropObjectsNotInSource DoNotDropObjectTypes SqlCmdVariable /p: options' },
+
+    { k: 'snip', id: 'proj-post', t: 'Pre- and post-deployment scripts', code: `
+-- Scripts/PostDeploy.sql runs after every publish, on every database: write each statement so
+-- that running it again changes nothing. Reference data is the usual job.
+MERGE dbo.OrderStatuses AS t
+USING (VALUES ('Open', N'Open'), ('Paid', N'Paid'), ('Void', N'Cancelled')) AS s (Code, Name)
+   ON t.Code = s.Code
+WHEN MATCHED AND t.Name <> s.Name THEN UPDATE SET Name = s.Name
+WHEN NOT MATCHED BY TARGET THEN INSERT (Code, Name) VALUES (s.Code, s.Name);
+
+:r .\\Data\\Countries.sql                -- SQLCMD: paste in another script
+
+IF '$(EnvironmentName)' = 'dev'         -- a SQLCMD variable, set per publish
+    EXEC dbo.AddTestCustomers;`,
+      note: 'A project has one pre-deployment and one post-deployment script; split the work into files with `:r`. The pre-deployment script runs after the compare, so it can’t change what the publish has planned.',
+      call: { kind: 'trap', text: 'Both scripts run on every publish. An `INSERT` without a `NOT EXISTS` check adds the same rows again each time.' },
+      kw: 'pre-deployment post-deployment PreDeploy PostDeploy reference data seed lookup MERGE :r include SQLCMD variable idempotent' },
+
+    { k: 'gb', id: 'proj-rename', t: 'Rename a column without losing its data',
+      bad: `
+-- Typed Amount over Total in Orders.sql. The
+-- compare sees one column gone and a new one:
+ALTER TABLE dbo.Orders DROP COLUMN Total;  -- ✗
+ALTER TABLE dbo.Orders ADD Amount decimal(19, 4);`,
+      good: `
+-- Renamed with Rename Symbol (VS Code) or Refactor >
+-- Rename (Visual Studio): Shop.refactorlog records it
+EXECUTE sp_rename @objname = N'[dbo].[Orders].[Total]',
+    @newname = N'Amount', @objtype = N'COLUMN';  -- ✓`,
+      badNote: 'With `BlockOnPossibleDataLoss` on, the publish stops before it starts. With it off, every total is gone.',
+      goodNote: 'The publish renames in place and keeps the data. A `dbo.__RefactorLog` table in each database records the rename, so it runs once. Commit the `.refactorlog` with the change.',
+      kw: 'rename column table refactor refactorlog __RefactorLog sp_rename data loss drop and create' },
+
+    { k: 'snip', id: 'proj-gh', half: true, lang: 'yaml', t: 'Deploy from GitHub Actions', code: `
+# .github/workflows/database.yml
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production   # required reviewers
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/sql-action@v2  # builds, publishes
+        with:
+          connection-string: $` + `{{ secrets.SHOP_DB }}
+          path: ./db/Shop.sqlproj
+          action: publish
+          arguments: "/v:EnvironmentName=production"`,
+      note: 'Add an `azure/login` step before it, and the action opens the Azure SQL firewall to the runner for the deploy, then closes it again.',
+      kw: 'GitHub Actions workflow azure/sql-action CI/CD continuous deployment pipeline' },
+
+    { k: 'snip', id: 'proj-ado', half: true, lang: 'yaml', t: 'Deploy from Azure Pipelines', code: `
+# azure-pipelines.yml
+trigger: [main]
+pool:
+  vmImage: windows-latest  # the task needs Windows
+steps:
+  - script: dotnet build db/Shop.sqlproj -c Release
+  - task: SqlAzureDacpacDeployment@1
+    inputs:
+      azureSubscription: shop-prod  # service connection
+      AuthenticationType: servicePrincipal
+      ServerName: sql-shop.database.windows.net
+      DatabaseName: shop
+      deployType: DacpacTask
+      DeploymentAction: Publish
+      DacpacFile: db/bin/Release/Shop.dacpac
+      PublishProfile: db/prod.publish.xml`,
+      note: 'On a Linux agent, install SqlPackage (`dotnet tool install -g microsoft.sqlpackage`) and run it in a script step instead.',
+      kw: 'Azure DevOps Azure Pipelines SqlAzureDacpacDeployment task CI/CD continuous deployment service principal' }
+  ]
+});
 
 window.NCS.push({
   id: 'sec', code: 'SEC', name: 'Security',
@@ -4738,7 +5045,7 @@ docker run -e 'ACCEPT_EULA=Y' -e 'MSSQL_SA_PASSWORD=<YourStrong!Passw0rd>' \\
 # Run a script with Entra ID: -b stops at the first error, -I turns QUOTED_IDENTIFIER on
 sqlcmd -S tcp:sql-shop.database.windows.net,1433 -d shop -G -b -I -i migrate.sql
 
-# Deploy a .dacpac: diff the model against the target and apply the changes
+# Deploy a .dacpac (see Database projects): compare with the target, apply the changes
 sqlpackage /Action:Publish /SourceFile:Shop.dacpac \\
   /TargetServerName:sql-shop.database.windows.net /TargetDatabaseName:shop \\
   /UniversalAuthentication:True` }
