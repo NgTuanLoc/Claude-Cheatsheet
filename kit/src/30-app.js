@@ -149,15 +149,19 @@
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

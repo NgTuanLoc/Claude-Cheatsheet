@@ -1,9 +1,10 @@
 # Cheatsheet kit: reference
 
 One cheatsheet = the kit's engine (`kit/src`, never edited per sheet) + one **sheet** folder you write.
-`kit/starter/` is a small complete sheet that uses every feature except top groups. Copy it and replace the content.
+`kit/starter/` is a small complete sheet that uses every feature except top groups and lead cards. Copy it and replace the content.
 
-Kit version 1.3: every page has a text-size control in its toolbar (A− / A+, 90% to 135%), remembered per browser.
+Kit version 1.4: a section's first card can be marked `lead: true` to sit above the section's text.
+Kit 1.3 added a text-size control to the toolbar (A− / A+, 90% to 135%), remembered per browser.
 Kit 1.2 added a group that sits at the top of the page (`top: true`), right under the hero.
 Kit 1.1 added the annotated file at the top of the page (`prog` without `group`).
 
@@ -82,7 +83,9 @@ window.NCS.push({
 
 Every card has `k` (kind), a unique `id` (`section-topic`, lowercase with hyphens) and a title `t`.
 Options on any card: `half: true` (half width; must come in adjacent pairs), `v: 'C# 14'` (version badge),
-`call: { kind: 'trap' | 'tip' | 'key', text }` (a strip at the bottom of the card), `kw: 'extra search words'`.
+`call: { kind: 'trap' | 'tip' | 'key', text }` (a strip at the bottom of the card), `kw: 'extra search words'`,
+`lead: true` (first card of a section only: it is drawn above the blurb, so the section opens with its picture;
+use it for a diagram or a widget that shows the whole topic).
 
 | Kind | Fields | Use it for |
 |---|---|---|

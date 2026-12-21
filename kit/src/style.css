@@ -304,6 +304,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}

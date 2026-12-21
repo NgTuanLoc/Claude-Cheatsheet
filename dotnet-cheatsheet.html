@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>.NET Cheatsheet</title>
 <meta name="claude:search" content="The .NET Cheatsheet: copy-paste C#, ASP.NET Core and data-access patterns for .NET 10 LTS, with a What's new in .NET 11 section. You read the middleware order of a request, an annotated orders API in one file, and cards on C# types, async code and threads, configuration, web APIs, EF Core and Dapper, messaging, testing and deployment, with search, diagrams and widgets. A long reference page with a sidebar and light and dark themes; also a C# and ASP.NET Core quick reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1004,7 +1006,7 @@ window.NCS_META = {
     { match: 'C# 14|\\.NET 10|EF 10', tone: 'new', eg: 'C# 14', d: 'the current LTS, .NET 10' },
     { eg: 'C# 12', d: 'older, on every supported version' }
   ],
-  tryIt: 'Some diagrams flip between two states, one steps through a request on the thread pool, and the DI, configuration, collection and pipeline widgets react to your choices.',
+  tryIt: 'Every section opens with a diagram of its topic. Some flip between two states, one steps through a request on the thread pool, and the DI, configuration, collection and pipeline widgets react to your choices.',
   search: {
     placeholder: 'Search APIs, errors, versions — “ExecuteUpdate”, “captive”, “C# 14”',
     hint: 'an API, a concept or an error: “WhenEach”, “captive”, “2100”.',
@@ -1335,7 +1337,7 @@ window.NCS.push({
     'Skip the ones you don\'t use, but keep the rest in this order. MW shows what breaks when the order is wrong.'
   ],
   blocks: [
-    { k: 'dg', id: 'pipe-order', t: 'The order a request passes through the middleware',
+    { k: 'dg', id: 'pipe-order', lead: true, t: 'The order a request passes through the middleware',
       kw: 'pipeline order UseExceptionHandler UseHsts UseHttpsRedirection UseStaticFiles UseRouting UseCors UseAuthentication UseAuthorization UseRateLimiter UseOutputCache endpoint',
       cap: '**Call them in this order, top to bottom.** The request runs down to your endpoint, then the response travels back up through the same middleware in reverse.',
       d: { type: 'flow', w: 400, cols: 3, rows: 13, ch: 48, minw: 330,
@@ -1375,6 +1377,18 @@ window.NCS.push({
     'The badge on a card is the minimum C# version. Your `TargetFramework` sets the default.'
   ],
   blocks: [
+    { k: 'dg', id: 'cs-map', lead: true, t: 'Which C# version added what',
+      cap: '**The badge on each card names the version that added it.** Your `TargetFramework` picks the default: `net10.0` gives C# 14 and `net11.0` gives C# 15.',
+      d: { type: 'flow', w: 760, cols: 5, rows: 1, ch: 112, minw: 620,
+        alt: 'C# versions in order: C# 8 to 11 added nullable references, records, init, required and raw strings; C# 12 with .NET 8 primary constructors and collection expressions; C# 13 with .NET 9 params collections and the Lock type; C# 14 with .NET 10, the LTS release, the field keyword, extension members and null-conditional assignment; C# 15 with .NET 11 unions, closed hierarchies and with arguments',
+        nodes: [
+          { id: 'c9', x: 0, y: 0, l: 'C# 8 to 11', sub: 'nullable, records, init, required, raw strings', k: 'm', w: 136 },
+          { id: 'c12', x: 1, y: 0, l: 'C# 12 · .NET 8', sub: 'primary constructors, collection expressions', w: 136 },
+          { id: 'c13', x: 2, y: 0, l: 'C# 13 · .NET 9', sub: 'params collections, Lock', w: 136 },
+          { id: 'c14', x: 3, y: 0, l: 'C# 14 · .NET 10', sub: 'field, extension members, ?.=', k: 'g', w: 136, badge: 'LTS' },
+          { id: 'c15', x: 4, y: 0, l: 'C# 15 · .NET 11', sub: 'unions, closed hierarchies, with(...) arguments', k: 'a', w: 136 }
+        ],
+        edges: [{ f: 'c9', t: 'c12' }, { f: 'c12', t: 'c13' }, { f: 'c13', t: 'c14' }, { f: 'c14', t: 'c15' }] } },
     { k: 'sub', t: 'Everyday syntax' },
 
     { k: 'snip', id: 'cs-records', t: 'Records and `with`', v: 'C# 9–10', code: `
@@ -1513,6 +1527,27 @@ window.NCS.push({
     'Validate in one factory method and keep the constructor private.'
   ],
   blocks: [
+    { k: 'dg', id: 'typ-copy', lead: true, t: 'What a copy shares: class, struct, record',
+      cap: '**Who points at what after a copy.** `var b = a;` copies the reference of a class, so both names see one object, but it copies the data of a struct. A record\'s `with` makes a changed copy and leaves `a` alone, and `==` on records compares values.',
+      d: { type: 'flow', w: 720, cols: 3, rows: 2, ch: 84, minw: 600,
+        alt: 'Class: a and b point at one Order object. Struct: a and b each hold their own Money value. Record: b is a copy of a made with with, so a keeps Total 5 and b has Total 6',
+        nodes: [
+          { id: 'ca', x: -0.2, y: 0, l: 'a', s: 'pill', w: 44, mono: true },
+          { id: 'cb', x: 0.2, y: 0, l: 'b', s: 'pill', w: 44, mono: true },
+          { id: 'co', x: 0, y: 1, l: 'Order', sub: 'Total = 5', w: 140 },
+          { id: 'sa', x: 0.78, y: 0, l: 'a', s: 'pill', w: 44, mono: true },
+          { id: 'sb', x: 1.22, y: 0, l: 'b', s: 'pill', w: 44, mono: true },
+          { id: 'so1', x: 0.78, y: 1, l: 'Money', sub: '5.00', w: 84 },
+          { id: 'so2', x: 1.22, y: 1, l: 'Money', sub: '5.00', w: 84 },
+          { id: 'ra', x: 1.78, y: 0, l: 'a', s: 'pill', w: 44, mono: true },
+          { id: 'rb', x: 2.22, y: 0, l: 'b', s: 'pill', w: 44, mono: true },
+          { id: 'ro1', x: 1.78, y: 1, l: 'OrderDto', sub: 'Total = 5', w: 84 },
+          { id: 'ro2', x: 2.22, y: 1, l: 'OrderDto', sub: 'Total = 6', w: 84, k: 'g' }
+        ],
+        edges: [{ f: 'ca', t: 'co' }, { f: 'cb', t: 'co' }, { f: 'sa', t: 'so1' }, { f: 'sb', t: 'so2' },
+          { f: 'ra', t: 'ro1' }, { f: 'rb', t: 'ro2', k: 'g' }],
+        groups: [{ n: ['ca', 'cb', 'co'], l: 'class: shared', k: 's' }, { n: ['sa', 'sb', 'so1', 'so2'], l: 'struct: copied', k: 'w' },
+          { n: ['ra', 'rb', 'ro1', 'ro2'], l: 'record: changed copy', k: 'a' }] } },
     { k: 'table', id: 'typ-kinds', t: 'class, struct or record?', cols: ['Kind', 'Assignment copies', 'Equality', 'Use for'], rows: [
       ['`class`', 'the reference', 'reference (unless overridden)', 'entities, services, anything with identity'],
       ['`record` (class)', 'the reference', 'value, generated', 'DTOs, messages, immutable models'],
@@ -1565,6 +1600,23 @@ window.NCS.push({
     'Promote warning CS8509 (switch not exhaustive) to an error.'
   ],
   blocks: [
+    { k: 'dg', id: 'pat-flow', lead: true, t: 'A switch expression tries its arms in order',
+      cap: '**The first arm that matches wins.** Put specific arms first and the `_` catch-all last; arms after the one that matched never run.',
+      d: { type: 'flow', w: 680, cols: 2, rows: 5, ch: 80, minw: 540,
+        alt: 'Fee(o) switches on an order: it tests Total less than or equal to 0, then Customer.IsVip, then Total over 1000 in Vietnam, then the discard; the first arm that matches gives the fee',
+        nodes: [
+          { id: 'v', x: 0, y: 0, l: 'o switch', s: 'pill', k: 'a', mono: true, w: 140 },
+          { id: 'a1', x: 0, y: 1, l: '{ Total: <= 0 }', mono: true, w: 300 },
+          { id: 'a2', x: 0, y: 2, l: '{ Customer.IsVip: true }', mono: true, w: 300 },
+          { id: 'a3', x: 0, y: 3, l: '{ Total: > 1_000, Country: "VN" }', mono: true, w: 300 },
+          { id: 'a4', x: 0, y: 4, l: '_', sub: 'anything else', mono: true, w: 300 },
+          { id: 'r1', x: 1, y: 1, l: 'throw', sub: 'ArgumentException', k: 'b', w: 190 },
+          { id: 'r2', x: 1, y: 2, l: '0m', mono: true, w: 190 },
+          { id: 'r3', x: 1, y: 3, l: 'o.Total * 0.005m', mono: true, w: 190 },
+          { id: 'r4', x: 1, y: 4, l: '2.50m', mono: true, w: 190 }
+        ],
+        edges: [{ f: 'v', t: 'a1' }, { f: 'a1', t: 'a2', l: 'no' }, { f: 'a2', t: 'a3', l: 'no' }, { f: 'a3', t: 'a4', l: 'no' },
+          { f: 'a1', t: 'r1', l: 'match', k: 'g' }, { f: 'a2', t: 'r2', l: 'match', k: 'g' }, { f: 'a3', t: 'r3', l: 'match', k: 'g' }, { f: 'a4', t: 'r4', k: 'g' }] } },
     { k: 'table', id: 'pat-kinds', t: 'Pattern kinds', cols: ['Pattern', 'Example', 'Since', 'Notes'], rows: [
       ['Type', '`o is Invoice inv`', 'C# 7', 'type test and binding in one step'],
       ['Constant / null', '`s is Status.Paid`, `x is null`', 'C# 7', '`is null` ignores an overloaded `==`'],
@@ -1621,6 +1673,20 @@ window.NCS.push({
     'Compare generic values with `EqualityComparer<T>.Default`, never by casting to `object`.'
   ],
   blocks: [
+    { k: 'dg', id: 'gen-map', lead: true, t: 'One generic method, many types',
+      cap: '**The constraint is the contract.** Every type that implements `INumber<T>` can use `Sum<T>`; `string` doesn\'t, so that call fails at compile time instead of at run time.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 4, ch: 54, minw: 540,
+        alt: 'int, decimal and double arrays all go to one Sum method constrained to INumber; a string array is rejected by the compiler',
+        nodes: [
+          { id: 'i', x: 0, y: 0, l: 'int[]', mono: true, w: 120 },
+          { id: 'dm', x: 0, y: 1, l: 'decimal[]', mono: true, w: 120 },
+          { id: 'db', x: 0, y: 2, l: 'double[]', mono: true, w: 120 },
+          { id: 's', x: 0, y: 3, l: 'string[]', mono: true, w: 120, k: 'b' },
+          { id: 'sum', x: 1.15, y: 1.5, l: 'Sum<T>(values)', sub: 'where T : INumber<T>', mono: true, submono: true, k: 'a', w: 210 },
+          { id: 'out', x: 2.15, y: 1.5, l: 'T', sub: 'same type back', mono: true, k: 'g', w: 120 }
+        ],
+        edges: [{ f: 'i', t: 'sum', k: 'g' }, { f: 'dm', t: 'sum', k: 'g' }, { f: 'db', t: 'sum', k: 'g' },
+          { f: 's', t: 'sum', k: 'b', d: true, x: true, l: 'not a number', lt: 0.42 }, { f: 'sum', t: 'out' }] } },
     { k: 'table', id: 'gen-cons', t: 'Constraints', cols: ['Constraint', 'Means', 'Since'], rows: [
       ['`where T : class` / `class?`', 'reference type (nullable allowed with `?`)', 'C# 2 / 8'],
       ['`where T : struct`', 'non-nullable value type', 'C# 2'],
@@ -1706,6 +1772,19 @@ window.NCS.push({
     'Call `ToList()` once and reuse the list.'
   ],
   blocks: [
+    { k: 'dg', id: 'col-map', lead: true, t: 'Pick a collection by what you do most',
+      cap: '**Choose by the operation you repeat.** `Contains` on a `List` checks every item, while on a `HashSet` it is one lookup. The LINQ part of this section shows when a query actually runs.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 4, ch: 58, minw: 540,
+        alt: 'What do you do most? Find by key: Dictionary. Keep items unique: HashSet. Keep order and index: List. Process in turn: Queue',
+        nodes: [
+          { id: 'q', x: 0, y: 1.5, l: 'What do you do most?', k: 'a', w: 150 },
+          { id: 'dict', x: 2, y: 0, l: 'Dictionary<K, V>', sub: 'one lookup per key', mono: true, w: 200 },
+          { id: 'set', x: 2, y: 1, l: 'HashSet<T>', sub: 'no duplicates, fast Contains', mono: true, w: 200 },
+          { id: 'list', x: 2, y: 2, l: 'List<T>', sub: 'keeps order, index with [i]', mono: true, w: 200 },
+          { id: 'queue', x: 2, y: 3, l: 'Queue<T>', sub: 'first in, first out', mono: true, w: 200 }
+        ],
+        edges: [{ f: 'q', t: 'dict', l: 'find by key', lt: 0.6 }, { f: 'q', t: 'set', l: 'keep unique', lt: 0.6 }, { f: 'q', t: 'list', l: 'keep order', lt: 0.6 },
+          { f: 'q', t: 'queue', l: 'process in turn', lt: 0.6 }] } },
     { k: 'sub', t: 'Collections' },
 
     { k: 'widget', id: 'col-pick', w: 'picker', items: window.NCS_COLL, t: 'Collection picker: what do you need to do?', kw: 'Dictionary HashSet List Queue PriorityQueue SortedDictionary FrozenDictionary ConcurrentDictionary ImmutableArray Channel ArrayPool stackalloc' },
@@ -1789,6 +1868,20 @@ window.NCS.push({
     'Store time as UTC and inject `TimeProvider`, so tests control the clock.'
   ],
   blocks: [
+    { k: 'dg', id: 'bcl-map', lead: true, t: 'Three defaults that give wrong answers',
+      cap: '**They compile and pass a quick test, then go wrong in production.** Compare strings with `StringComparison.Ordinal`, write the rounding rule out, and read the time from `TimeProvider`.',
+      d: { type: 'flow', w: 680, cols: 2, rows: 3, ch: 76, minw: 540,
+        alt: 'Default calls and what to write instead: ToUpper on a Turkish server gives a dotted I, use ToUpperInvariant; Math.Round of 2.5 gives 2, use MidpointRounding.AwayFromZero; DateTime.Now uses the server time zone, use TimeProvider.GetUtcNow',
+        nodes: [
+          { id: 'up', x: 0, y: 0, l: '"title".ToUpper()', sub: 'on a Turkish server: "TİTLE"', mono: true, k: 'b', w: 240 },
+          { id: 'up2', x: 1, y: 0, l: 'ToUpperInvariant()', sub: 'or StringComparison.Ordinal', mono: true, k: 'g', w: 240 },
+          { id: 'rd', x: 0, y: 1, l: 'Math.Round(2.5m)', sub: '2: halves round to even', mono: true, k: 'b', w: 240 },
+          { id: 'rd2', x: 1, y: 1, l: 'MidpointRounding.AwayFromZero', sub: '3, as on a receipt', mono: true, k: 'g', w: 240 },
+          { id: 'tm', x: 0, y: 2, l: 'DateTime.Now', sub: 'the server\'s time zone', mono: true, k: 'b', w: 240 },
+          { id: 'tm2', x: 1, y: 2, l: 'TimeProvider.GetUtcNow()', sub: 'UTC, and tests can fake it', mono: true, k: 'g', w: 240 }
+        ],
+        edges: [{ f: 'up', t: 'up2', l: 'instead' }, { f: 'rd', t: 'rd2', l: 'instead' }, { f: 'tm', t: 'tm2', l: 'instead' }],
+        groups: [{ n: ['up', 'rd', 'tm'], l: 'the default', k: 'b' }, { n: ['up2', 'rd2', 'tm2'], l: 'write this', k: 'g' }] } },
     { k: 'snip', id: 'bcl-str', t: 'Compare and parse strings on purpose', code: `
 string.Equals(a, b, StringComparison.OrdinalIgnoreCase);    // keys, codes, headers
 iban.StartsWith("VN", StringComparison.Ordinal);            // StartsWith("VN") alone is culture-sensitive
@@ -1849,9 +1942,7 @@ window.NCS.push({
     'Start a thread only for a library that blocks forever, and a process only to run another program such as `git` or `ffmpeg`.'
   ],
   blocks: [
-    { k: 'sub', t: 'The picture' },
-
-    { k: 'dg', id: 'thr-map', t: 'One process, many threads',
+    { k: 'dg', id: 'thr-map', lead: true, t: 'One process, many threads',
       cap: '**Threads share their process\'s memory; processes don\'t.** Every thread in Shop.Api reads and writes the same singletons and statics, so those need care. `git` and SQL Server run in their own memory: they can\'t touch yours, and a crash there doesn\'t end your API.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 82, minw: 560,
         alt: 'Inside the Shop.Api process, three threads share one memory; git and SQL Server are separate processes',
@@ -1866,6 +1957,7 @@ window.NCS.push({
         edges: [{ f: 't1', t: 'mem', k: 'w' }, { f: 't2', t: 'mem', k: 'w' }, { f: 't3', t: 'mem', k: 'w' },
           { f: 't1', t: 'git', l: 'Process.Start', d: true }, { f: 't3', t: 'sql', l: 'query', d: true }],
         groups: [{ n: ['t1', 't2', 't3', 'mem'], l: 'Shop.Api process', k: 'a' }] } },
+    { k: 'sub', t: 'The picture' },
 
     { k: 'widget', id: 'thr-walk', w: 'walk', t: 'One request on the thread pool, step by step', minw: 560,
       actors: [{ l: 'Request', k: 'a' }, 'Pool queue', 'Thread 3', 'Thread 1', { l: 'Database', s: 'db' }],
@@ -2181,9 +2273,7 @@ window.NCS.push({
     'Put a limit on parallel work with `Parallel.ForEachAsync`, `SemaphoreSlim` or a bounded channel.'
   ],
   blocks: [
-    { k: 'sub', t: 'Why it matters, and the rules' },
-
-    { k: 'dg', id: 'asy-threads', t: 'Why blocking on async starves the thread pool', seg: ['Blocking', 'Async'],
+    { k: 'dg', id: 'asy-threads', lead: true, t: 'Why blocking on async starves the thread pool', seg: ['Blocking', 'Async'],
       capB: '**Sync over async:** each request parks a pool thread for the whole query, so request D waits for a free thread.',
       capF: '**Async all the way:** `await` hands the thread back during I/O, so three threads serve four requests with room to spare.',
       b: { type: 'tl', w: 680, span: 100, unit: ' ms', lw: 92, minw: 520,
@@ -2204,6 +2294,7 @@ window.NCS.push({
           { lane: 3, s: 6, e: 88, l: 'queries for A, B, C, D: no thread held', k: 's', wait: true }
         ],
         marks: [{ t: 16, l: 'D starts at once', k: 'g' }] } },
+    { k: 'sub', t: 'Why it matters, and the rules' },
 
     { k: 'table', id: 'asy-rules', t: 'Rules of thumb', cols: ['Do', 'Avoid', 'Why'], rows: [
       ['`await` all the way up', '`.Result`, `.Wait()`, `.GetAwaiter().GetResult()`', 'blocks a pool thread; deadlocks where a SynchronizationContext exists; starves the pool under load'],
@@ -2333,6 +2424,28 @@ window.NCS.push({
     'Optimise only the hot path, and keep the benchmark as proof.'
   ],
   blocks: [
+    { k: 'dg', id: 'mem-map', lead: true, t: 'Substring copies; a span points into the same memory', seg: ['Substring', 'AsSpan'],
+      capB: '**Substring:** every piece is a new string on the heap, so parsing a million lines makes three million strings for the garbage collector.',
+      capF: '**AsSpan:** each piece is a window onto the same characters, and `int.Parse` reads a span directly, so nothing is allocated.',
+      b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 58, minw: 540,
+        alt: 'Substring copies each part of the line into a new string',
+        nodes: [
+          { id: 'src', x: 0, y: 1, l: 'line', sub: '"2026,12,21"', submono: true, k: 'a', w: 150 },
+          { id: 'p1', x: 2, y: 0, l: '"2026"', sub: 'new string', mono: true, k: 'b', w: 150 },
+          { id: 'p2', x: 2, y: 1, l: '"12"', sub: 'new string', mono: true, k: 'b', w: 150 },
+          { id: 'p3', x: 2, y: 2, l: '"21"', sub: 'new string', mono: true, k: 'b', w: 150 }
+        ],
+        edges: [{ f: 'src', t: 'p1', l: 'copy', k: 'b' }, { f: 'src', t: 'p2', l: 'copy', k: 'b' }, { f: 'src', t: 'p3', l: 'copy', k: 'b' }] },
+      f: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 58, minw: 540,
+        alt: 'AsSpan gives three views into the same line without copying',
+        nodes: [
+          { id: 'src', x: 0, y: 1, l: 'line', sub: '"2026,12,21"', submono: true, k: 'a', w: 150 },
+          { id: 'p1', x: 2, y: 0, l: 'AsSpan(0, 4)', sub: 'a view, no copy', mono: true, k: 'g', s: 'ext', w: 150 },
+          { id: 'p2', x: 2, y: 1, l: 'AsSpan(5, 2)', sub: 'a view, no copy', mono: true, k: 'g', s: 'ext', w: 150 },
+          { id: 'p3', x: 2, y: 2, l: 'AsSpan(8, 2)', sub: 'a view, no copy', mono: true, k: 'g', s: 'ext', w: 150 }
+        ],
+        edges: [{ f: 'src', t: 'p1', l: 'points into', k: 'g', d: true }, { f: 'src', t: 'p2', l: 'points into', k: 'g', d: true },
+          { f: 'src', t: 'p3', l: 'points into', k: 'g', d: true }] } },
     { k: 'sub', t: 'Allocate less' },
 
     { k: 'table', id: 'mem-buffers', t: 'Which buffer type?', cols: ['Type', 'Lives on', 'Across await', 'Use for'], rows: [
@@ -2446,6 +2559,30 @@ window.NCS.push({
     'Set `PublishAot` on day one and treat IL2xxx and IL3xxx warnings as errors. Real failures only show up in published output, so smoke-test the published binary.'
   ],
   blocks: [
+    { k: 'dg', id: 'aot-map', lead: true, t: 'Work at run time, or all of it at build time', seg: ['JIT', 'Native AOT'],
+      capB: '**JIT:** the build makes IL, and at run time the JIT compiles it while reflection looks up types, serializers and regexes, so startup does extra work.',
+      capF: '**Native AOT:** source generators write that code during the build and the compiler emits one native file, so the app starts fast; code that needs run-time reflection has to be generated or annotated.',
+      b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 110, minw: 560,
+        alt: 'With JIT, the build produces IL; at run time the JIT compiles it and reflection finds types before the app is ready',
+        nodes: [
+          { id: 'src', x: 0, y: 0, l: 'Your C#' },
+          { id: 'il', x: 1, y: 0, l: 'IL in a .dll', sub: 'dotnet build' },
+          { id: 'jit', x: 1, y: 1, l: 'JIT', sub: 'compiles each method on first call', k: 'w' },
+          { id: 'refl', x: 2, y: 1, l: 'Reflection', sub: 'finds types at startup', k: 'w' },
+          { id: 'run', x: 3, y: 1, l: 'App running', sub: 'after a slower start' }
+        ],
+        edges: [{ f: 'src', t: 'il' }, { f: 'il', t: 'jit' }, { f: 'jit', t: 'refl' }, { f: 'refl', t: 'run' }],
+        groups: [{ n: ['src', 'il'], l: 'build', k: 's' }, { n: ['jit', 'refl', 'run'], l: 'run time', k: 'w' }] },
+      f: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 110, minw: 560,
+        alt: 'With Native AOT, source generators and the compiler produce one native file during the build, and the app starts without a JIT',
+        nodes: [
+          { id: 'src', x: 0, y: 0, l: 'Your C#' },
+          { id: 'gen', x: 1, y: 0, l: 'Source generators', sub: 'write the lookup code', k: 'g' },
+          { id: 'bin', x: 2, y: 0, l: 'Native file', sub: 'one per OS and CPU', k: 'g' },
+          { id: 'run', x: 2, y: 1, l: 'App running', sub: 'starts at once, no JIT', k: 'g' }
+        ],
+        edges: [{ f: 'src', t: 'gen' }, { f: 'gen', t: 'bin' }, { f: 'bin', t: 'run' }],
+        groups: [{ n: ['src', 'gen', 'bin'], l: 'build', k: 's' }, { n: ['run'], l: 'run time', k: 'w' }] } },
     { k: 'sub', t: 'Source generators' },
 
     { k: 'table', id: 'aot-builtin', t: 'Source generators you already have', cols: ['Feature', 'Attribute or switch', 'Replaces'], rows: [
@@ -2590,6 +2727,24 @@ window.NCS.push({
     'Turn on `ValidateScopes` and `ValidateOnBuild`, so mistakes fail at startup.'
   ],
   blocks: [
+    { k: 'dg', id: 'di-map', lead: true, t: 'Three lifetimes: count the instances',
+      cap: '**Count the boxes.** Two requests run: they share one `RateCache`, each gets its own `AppDb`, and every injection of `Mapper` creates a new one. The simulator below shows what goes wrong when you mix them.',
+      d: { type: 'flow', w: 720, cols: 5, rows: 3, ch: 74, minw: 600,
+        alt: 'Two requests: both share the one singleton RateCache; each request has its own scoped AppDb; every injection gets a new transient Mapper, four in all',
+        nodes: [
+          { id: 'ls', x: 0, y: 0, l: 'Singleton', sub: 'one for the whole app', s: 'note' },
+          { id: 'lsc', x: 0, y: 1, l: 'Scoped', sub: 'one per request', s: 'note' },
+          { id: 'ltr', x: 0, y: 2, l: 'Transient', sub: 'new every time', s: 'note' },
+          { id: 'one', x: 2.5, y: 0, l: 'RateCache', sub: 'shared by both requests', k: 'a', w: 500 },
+          { id: 'db1', x: 1.5, y: 1, l: 'AppDb #1', k: 's', w: 200 },
+          { id: 'db2', x: 3.5, y: 1, l: 'AppDb #2', k: 's', w: 200 },
+          { id: 'm1', x: 1.1, y: 2, l: 'Mapper #1', w: 96 },
+          { id: 'm2', x: 1.9, y: 2, l: 'Mapper #2', w: 96 },
+          { id: 'm3', x: 3.1, y: 2, l: 'Mapper #3', w: 96 },
+          { id: 'm4', x: 3.9, y: 2, l: 'Mapper #4', w: 96 }
+        ],
+        edges: [],
+        groups: [{ n: ['db1', 'm1', 'm2'], l: 'request 1', k: 's' }, { n: ['db2', 'm3', 'm4'], l: 'request 2', k: 's' }] } },
     { k: 'sub', t: 'Lifetimes' },
 
     { k: 'widget', id: 'di-sim', w: 'di', t: 'Lifetime simulator: who gets which instance?', kw: 'transient scoped singleton captive dependency ValidateScopes lifetime' },
@@ -2673,6 +2828,22 @@ window.NCS.push({
     'Keep secrets out of files: user secrets in development, Key Vault with managed identity in production.'
   ],
   blocks: [
+    { k: 'dg', id: 'cfg-map', lead: true, t: 'Configuration sources: later ones win, key by key',
+      cap: '**Each source can override any key from the ones above it.** Here an environment variable wins for `Db:TimeoutSeconds`, while every other key keeps its value from the files.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 6, ch: 50, minw: 560,
+        alt: 'Sources from first to last: appsettings.json, appsettings.Production.json, user secrets in Development, environment variables, command-line arguments, and sources added in Program.cs such as Key Vault; the environment variable value 60 wins for Db:TimeoutSeconds',
+        nodes: [
+          { id: 'f1', x: 1, y: 0, l: 'appsettings.json', sub: 'Db:TimeoutSeconds = 30', w: 250, h: 40 },
+          { id: 'f2', x: 1, y: 1, l: 'appsettings.{Environment}.json', sub: 'Development or Production', w: 250, h: 40 },
+          { id: 'us', x: 1, y: 2, l: 'User secrets', sub: 'Development only', w: 250, h: 40, k: 'm' },
+          { id: 'env', x: 1, y: 3, l: 'Environment variables', sub: 'Db__TimeoutSeconds = 60', w: 250, h: 40, k: 'w' },
+          { id: 'cli', x: 1, y: 4, l: 'Command-line arguments', sub: '--Features:NewCheckout=true', w: 250, h: 40 },
+          { id: 'kv', x: 1, y: 5, l: 'Sources added in Program.cs', sub: 'Key Vault, App Configuration', w: 250, h: 40, k: 'a' },
+          { id: 'opt', x: 2.2, y: 3, l: 'DbOptions', sub: 'TimeoutSeconds = 60', mono: true, k: 'g', w: 130 },
+          { id: 'rt', x: 0.1, y: 0, l: '', s: 'note', w: 8, h: 8 },
+          { id: 'rb', x: 0.1, y: 5, l: '', s: 'note', w: 8, h: 8 }
+        ],
+        edges: [{ f: 'rt', t: 'rb', l: 'later wins', k: 'w' }, { f: 'env', t: 'opt', l: 'wins', k: 'g' }] } },
     { k: 'widget', id: 'cfg-sim', w: 'cfg', t: 'Layering simulator: which value wins?', kw: 'appsettings environment variables command line user secrets key vault precedence override',
       call: { kind: 'key', text: 'Default order for `WebApplication.CreateBuilder`, lowest to highest: `appsettings.json` → `appsettings.{Environment}.json` → user secrets (Development only) → environment variables → command-line arguments. Anything you add in `Program.cs` goes on top of all of them.' } },
 
@@ -2737,6 +2908,18 @@ window.NCS.push({
     'Put ids on logs and spans, and keep metric tags to small fixed sets.'
   ],
   blocks: [
+    { k: 'dg', id: 'log-map', lead: true, t: 'Logs, traces and metrics through one pipeline',
+      cap: '**Three signals, one trace id.** A log written inside a span carries that span\'s trace id, so the backend links each log line to the request that wrote it.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 66, minw: 540,
+        alt: 'ILogger writes logs, ActivitySource writes traces and Meter writes metrics; the OpenTelemetry SDK adds the trace id and sends all three with OTLP to your backend',
+        nodes: [
+          { id: 'lg', x: 0, y: 0, l: 'ILogger', sub: 'logs: what happened', mono: true },
+          { id: 'ac', x: 0, y: 1, l: 'ActivitySource', sub: 'traces: where time went', mono: true },
+          { id: 'mt', x: 0, y: 2, l: 'Meter', sub: 'metrics: how often, how much', mono: true },
+          { id: 'otel', x: 1, y: 1, l: 'OpenTelemetry SDK', sub: 'adds the trace id, batches', k: 'a' },
+          { id: 'be', x: 2, y: 1, l: 'Your backend', sub: 'Azure Monitor, Grafana or the Aspire dashboard', s: 'ext' }
+        ],
+        edges: [{ f: 'lg', t: 'otel' }, { f: 'ac', t: 'otel' }, { f: 'mt', t: 'otel' }, { f: 'otel', t: 'be', l: 'OTLP' }] } },
     { k: 'sub', t: 'Logs' },
 
     { k: 'gb', id: 'log-template', t: 'Message templates, not interpolation', bad: `
@@ -2829,6 +3012,21 @@ window.NCS.push({
     'Liveness says the process is alive. Readiness says it can take traffic.'
   ],
   blocks: [
+    { k: 'dg', id: 'host-map', lead: true, t: 'A hosted service from start to shutdown',
+      cap: '**SIGTERM starts a graceful shutdown.** The host cancels the stopping token and waits up to the shutdown timeout (30 seconds by default) while the worker finishes the item in hand.',
+      d: { type: 'tl', w: 680, span: 100, lw: 124, minw: 540, ticks: [],
+        alt: 'The host starts, runs, then stops after SIGTERM; the BackgroundService loops while the host runs and finishes its current item while the host stops; the readiness probe reports ready only after startup',
+        lanes: ['Host', 'BackgroundService', 'Readiness probe'],
+        bars: [
+          { lane: 0, s: 0, e: 15, l: 'starting', k: 'm' },
+          { lane: 0, s: 15, e: 74, l: 'running', k: 'g' },
+          { lane: 0, s: 74, e: 100, l: 'stopping', k: 'w' },
+          { lane: 1, s: 15, e: 74, l: 'loop: take work, new scope, handle, catch', k: 's' },
+          { lane: 1, s: 74, e: 95, l: 'finish item', k: 'w' },
+          { lane: 2, s: 0, e: 17, l: 'not ready', k: 'm', wait: true },
+          { lane: 2, s: 17, e: 74, l: 'ready: traffic comes in', k: 'g' }
+        ],
+        marks: [{ t: 15, l: 'started', k: 'g' }, { t: 74, l: 'SIGTERM', k: 'b' }] } },
     { k: 'snip', id: 'host-worker', t: 'A `BackgroundService` that survives failures', code: `
 public sealed class OutboxPublisher(IServiceScopeFactory scopes, ILogger<OutboxPublisher> log)
     : BackgroundService
@@ -2908,6 +3106,22 @@ window.NCS.push({
     'A wrong order shows up as an auth, CORS or error-handling bug.'
   ],
   blocks: [
+    { k: 'dg', id: 'mw-map', lead: true, t: 'How `next()` nests the middleware',
+      cap: '**In on the way down, out on the way back.** Code before `await next()` runs on the way in and code after it on the way out; a middleware that doesn\'t call `next()` ends the request there.',
+      d: { type: 'seq', w: 680, minw: 520,
+        alt: 'A request goes through Logging and Auth to the endpoint; each middleware does its work, calls next, and after the call returns, Logging records the status and time before the response goes back',
+        actors: [{ l: 'Request', k: 's' }, { l: 'Logging', k: 'a' }, { l: 'Auth', k: 'a' }, 'Endpoint'],
+        steps: [
+          { f: 0, t: 1, l: 'GET /orders' },
+          { self: 1, l: 'start a timer' },
+          { f: 1, t: 2, l: 'await next()' },
+          { self: 2, l: 'check the token' },
+          { f: 2, t: 3, l: 'await next()' },
+          { f: 3, t: 2, l: 'returns', d: true },
+          { f: 2, t: 1, l: 'returns', d: true },
+          { self: 1, l: 'log status and time' },
+          { f: 1, t: 0, l: '200 OK', d: true, k: 'g' }
+        ] } },
     { k: 'widget', id: 'mw-pipe', w: 'steps', label: 'Pipeline version', rails: ['request ↓', 'response ↓'],
       good: window.NCS_MW.good, bad: window.NCS_MW.bad, note: window.NCS_MW.note, t: 'Pipeline order: flip to see the classic mistakes', kw: 'UseExceptionHandler UseHsts UseHttpsRedirection UseStaticFiles UseRouting UseCors UseAuthentication UseAuthorization UseRateLimiter UseOutputCache order' },
 
@@ -2983,6 +3197,19 @@ window.NCS.push({
     'Take a `CancellationToken` in every async handler.'
   ],
   blocks: [
+    { k: 'dg', id: 'api-map', lead: true, t: 'What the framework does around your handler',
+      cap: '**You write only the handler.** The framework matches the route, fills the parameters, turns away bad input with a 400 and writes your return value as the response.',
+      d: { type: 'flow', w: 760, cols: 5, rows: 2, ch: 96, minw: 600,
+        alt: 'A request is routed by MapPost, its parameters are bound and validated, your handler runs and TypedResults writes 201 with JSON; invalid input gets a 400 before the handler runs',
+        nodes: [
+          { id: 'rt', x: 0, y: 0, l: 'Route', sub: 'MapPost("/orders")' },
+          { id: 'bd', x: 1, y: 0, l: 'Bind', sub: 'body, route, query, services' },
+          { id: 'vl', x: 2, y: 0, l: 'Validate', sub: '[Required], [Range]', k: 'w' },
+          { id: 'hd', x: 3, y: 0, l: 'Your handler', sub: 'a plain function', k: 'a' },
+          { id: 'rs', x: 4, y: 0, l: 'Result', sub: 'TypedResults: 201 + JSON', k: 'g' },
+          { id: 'bad', x: 2, y: 1, l: '400', sub: 'validation problem', k: 'b' }
+        ],
+        edges: [{ f: 'rt', t: 'bd' }, { f: 'bd', t: 'vl' }, { f: 'vl', t: 'hd' }, { f: 'hd', t: 'rs' }, { f: 'vl', t: 'bad', l: 'invalid', k: 'b', d: true }] } },
     { k: 'table', id: 'api-vs', t: 'Minimal APIs or controllers?', cols: ['Aspect', 'Minimal APIs', 'Controllers'], rows: [
       ['Startup and Native AOT', 'fastest; AOT-compatible', 'no Native AOT'],
       ['Organisation', 'route groups, extension methods, vertical slices', 'classes and conventions'],
@@ -3109,6 +3336,25 @@ window.NCS.push({
     'Give clients safety tools: cursors for paging, ETags for edits, idempotency keys for retries.'
   ],
   blocks: [
+    { k: 'dg', id: 'ctr-map', lead: true, t: 'Safe change or breaking change', seg: ['Add a field', 'Rename a field'],
+      capB: '**Adding is safe.** An old client ignores fields it doesn\'t know, so it keeps working.',
+      capF: '**Renaming breaks.** The old client still reads `total` and gets nothing. Keep both fields for a while, or ship the rename in a new version.',
+      b: { type: 'flow', w: 680, cols: 3, rows: 1, ch: 110, minw: 540,
+        alt: 'The API adds a discount field; the old client still reads total and keeps working',
+        nodes: [
+          { id: 'api', x: 0, y: 0, l: 'API v1.1', sub: 'adds discount', k: 'a', w: 150 },
+          { id: 'js', x: 1, y: 0, l: 'Response', sub: '{ "total": 90, "discount": 10 }', submono: true, s: 'doc', w: 150 },
+          { id: 'cl', x: 2, y: 0, l: 'Old client', sub: 'reads total: 90', k: 'g', w: 150 }
+        ],
+        edges: [{ f: 'api', t: 'js' }, { f: 'js', t: 'cl', k: 'g', l: 'works' }] },
+      f: { type: 'flow', w: 680, cols: 3, rows: 1, ch: 110, minw: 540,
+        alt: 'The API renames total to amount; the old client still reads total and gets nothing',
+        nodes: [
+          { id: 'api', x: 0, y: 0, l: 'API v2', sub: 'renames total to amount', k: 'a', w: 150 },
+          { id: 'js', x: 1, y: 0, l: 'Response', sub: '{ "amount": 90 }', submono: true, s: 'doc', w: 150 },
+          { id: 'cl', x: 2, y: 0, l: 'Old client', sub: 'reads total: missing', k: 'b', w: 150 }
+        ],
+        edges: [{ f: 'api', t: 'js' }, { f: 'js', t: 'cl', k: 'b', x: true, l: 'breaks' }] } },
     { k: 'sub', t: 'Change without breaking clients' },
 
     { k: 'table', id: 'ctr-changes', t: 'Breaking or safe?', cols: ['Change', 'Verdict', 'Why'], rows: [
@@ -3355,6 +3601,25 @@ window.NCS.push({
     'List exact CORS origins, and never combine `AllowAnyOrigin` with credentials.'
   ],
   blocks: [
+    { k: 'dg', id: 'sec-map', lead: true, t: 'A stored secret, or a managed identity', seg: ['Stored secret', 'Managed identity'],
+      capB: '**Stored secret:** the password sits in configuration, gets copied into logs and pipelines, and someone has to rotate it.',
+      capF: '**Managed identity:** Azure gives the app an identity and Entra ID hands it short-lived tokens, so there is no password anywhere to leak or rotate.',
+      b: { type: 'flow', w: 680, cols: 3, rows: 1, ch: 100, minw: 540,
+        alt: 'The app reads a password from configuration and sends it to Azure SQL',
+        nodes: [
+          { id: 'cfg', x: 0, y: 0, l: 'Configuration', sub: 'Password=… in the connection string', k: 'b', s: 'doc', w: 150 },
+          { id: 'app', x: 1, y: 0, l: 'Your app', w: 150 },
+          { id: 'sql', x: 2, y: 0, l: 'Azure SQL', s: 'db', w: 150 }
+        ],
+        edges: [{ f: 'cfg', t: 'app', l: 'reads', k: 'b' }, { f: 'app', t: 'sql', l: 'password', k: 'b' }] },
+      f: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 88, minw: 540,
+        alt: 'The app gets a short-lived token from Entra ID with its managed identity and connects to Azure SQL with it',
+        nodes: [
+          { id: 'app', x: 0, y: 1, l: 'Your app', sub: 'has a managed identity', k: 'g', w: 150 },
+          { id: 'ent', x: 1, y: 0, l: 'Entra ID', sub: 'gives a short-lived token', s: 'ext', w: 150 },
+          { id: 'sql', x: 2, y: 1, l: 'Azure SQL', s: 'db', w: 150 }
+        ],
+        edges: [{ f: 'app', t: 'ent', l: 'get a token', k: 'g' }, { f: 'app', t: 'sql', l: 'connect with the token', k: 'g' }] } },
     { k: 'snip', id: 'sec-hash', t: 'Passwords, secrets and signatures', code: `
 var hasher = new PasswordHasher<User>();                 // ASP.NET Core Identity: PBKDF2, versioned
 string hash = hasher.HashPassword(user, password);
@@ -3418,6 +3683,19 @@ window.NCS.push({
     'Check the generated SQL with `ToQueryString()` before you guess.'
   ],
   blocks: [
+    { k: 'dg', id: 'ef-map', lead: true, t: 'From LINQ to SQL and back to objects',
+      cap: '**EF Core writes the SQL; you choose what comes back.** Select only the columns you need, and skip tracking for data you only read.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 96, minw: 540,
+        alt: 'A LINQ query goes to EF Core, which sends SQL to SQL Server; the rows come back as tracked entities for changes, or as read-only objects with AsNoTracking',
+        nodes: [
+          { id: 'q', x: 0, y: 0, l: 'LINQ query', sub: 'db.Orders.Where(…)', submono: true, k: 'a', w: 160 },
+          { id: 'ef', x: 1, y: 0, l: 'EF Core', sub: 'writes the SQL, maps the rows', w: 160 },
+          { id: 'sql', x: 2, y: 0, l: 'SQL Server', sub: 'runs the SELECT', s: 'db', w: 160 },
+          { id: 'tr', x: 0.55, y: 1, l: 'Tracked entities', sub: 'a snapshot for SaveChanges', k: 'w', w: 180 },
+          { id: 'nt', x: 1.45, y: 1, l: 'AsNoTracking()', sub: 'read-only, faster', mono: true, k: 'g', w: 180 }
+        ],
+        edges: [{ f: 'q', t: 'ef' }, { f: 'ef', t: 'sql', l: 'SQL', both: true },
+          { f: 'ef', t: 'tr', l: 'to change' }, { f: 'ef', t: 'nt', l: 'to read', k: 'g' }] } },
     { k: 'sub', t: 'Query' },
 
     { k: 'snip', id: 'ef-read', t: 'Fast read queries', code: `
@@ -3540,6 +3818,18 @@ window.NCS.push({
     'Pass the transaction to every command, and a `CancellationToken` through `CommandDefinition`.'
   ],
   blocks: [
+    { k: 'dg', id: 'dap-map', lead: true, t: 'Your SQL in, objects out',
+      cap: '**You own the SQL; Dapper does the plumbing.** It sends the parameters separately from the SQL text, so input can\'t become code, and maps each row to an object by column name.',
+      d: { type: 'flow', w: 720, cols: 3, rows: 2, ch: 96, minw: 560,
+        alt: 'Your SQL with a parameter goes through Dapper to SQL Server on a pooled connection; Dapper maps the rows that come back to a list of OrderDto objects',
+        nodes: [
+          { id: 'code', x: 0, y: 0, l: 'Your SQL', sub: 'WHERE CustomerId = @id', submono: true, k: 'a', w: 150 },
+          { id: 'dap', x: 1, y: 0, l: 'Dapper', sub: 'QueryAsync<OrderDto>', submono: true, w: 150 },
+          { id: 'db', x: 2, y: 0, l: 'SQL Server', sub: 'pooled connection', s: 'db', w: 150 },
+          { id: 'obj', x: 1, y: 1, l: 'List<OrderDto>', sub: 'one object per row', mono: true, k: 'g', w: 150 }
+        ],
+        edges: [{ f: 'code', t: 'dap' }, { f: 'dap', t: 'db', l: 'SQL + @id', both: true, ly: -14 },
+          { f: 'dap', t: 'obj', l: 'maps rows', k: 'g' }] } },
     { k: 'sub', t: 'Query' },
 
     { k: 'snip', id: 'dap-basics', t: 'The core calls', code: `
@@ -3668,6 +3958,19 @@ window.NCS.push({
     'Give every entry an expiry, and invalidate by tag when the data changes.'
   ],
   blocks: [
+    { k: 'dg', id: 'cache-map', lead: true, t: 'HybridCache: where a read is answered',
+      cap: '**Most reads stop at the first layer.** A miss falls through to Redis and then to your factory, and only one caller runs the factory for a key while the others wait for its result.',
+      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 560,
+        alt: 'GetOrCreateAsync checks L1 memory, then L2 Redis, then runs the factory; a hit at any layer returns the value, which is saved in L1 and L2 for next time',
+        nodes: [
+          { id: 'call', x: 0, y: 0, l: 'GetOrCreateAsync', sub: 'key "order:42"', mono: true, k: 'a', w: 140 },
+          { id: 'l1', x: 1, y: 0, l: 'L1: memory', sub: 'this server', w: 110 },
+          { id: 'l2', x: 2, y: 0, l: 'L2: Redis', sub: 'shared by servers', s: 'db', w: 110 },
+          { id: 'fac', x: 3, y: 0, l: 'Factory', sub: 'your database query', k: 'w', w: 110 },
+          { id: 'val', x: 1.5, y: 1, l: 'Value', sub: 'saved in L1 and L2 for next time', k: 'g', w: 220 }
+        ],
+        edges: [{ f: 'call', t: 'l1' }, { f: 'l1', t: 'l2', l: 'miss' }, { f: 'l2', t: 'fac', l: 'miss' },
+          { f: 'l1', t: 'val', l: 'hit', k: 'g' }, { f: 'l2', t: 'val', l: 'hit', k: 'g' }, { f: 'fac', t: 'val', k: 'g' }] } },
     { k: 'table', id: 'cache-pick', t: 'Which cache?', cols: ['Layer', 'Lives in', 'Shared by instances', 'Use for'], rows: [
       ['`IMemoryCache`', 'process memory', 'no', 'small, hot data per instance; no serialization'],
       ['`HybridCache`', 'memory (L1) plus an optional distributed L2', 'yes, with an L2', 'the default for app data: stampede protection and tags'],
@@ -3787,9 +4090,7 @@ window.NCS.push({
     'Configure the JSON options once and share them.'
   ],
   blocks: [
-    { k: 'sub', t: 'Call a service' },
-
-    { k: 'dg', id: 'http-pipe', t: '`AddStandardResilienceHandler()`: what one call passes through', cap: '**Five strategies, outermost first.** Retries and the circuit breaker treat 408, 429, 5xx, `HttpRequestException` and timeouts as failures; defaults shown.',
+    { k: 'dg', id: 'http-pipe', lead: true, t: '`AddStandardResilienceHandler()`: what one call passes through', cap: '**Five strategies, outermost first.** Retries and the circuit breaker treat 408, 429, 5xx, `HttpRequestException` and timeouts as failures; defaults shown.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 110, minw: 560,
         alt: 'Standard resilience pipeline: rate limiter, total timeout, retry, circuit breaker, attempt timeout, then the socket handler and the downstream API',
         nodes: [
@@ -3805,6 +4106,7 @@ window.NCS.push({
         edges: [{ f: 'app', t: 'rl' }, { f: 'rl', t: 'tt' }, { f: 'tt', t: 'rt' }, { f: 'rt', t: 'cb' }, { f: 'cb', t: 'at' }, { f: 'at', t: 'h' }, { f: 'h', t: 'srv' }],
         groups: [{ n: ['rl', 'tt', 'rt'], l: 'once per call', k: 'w' }, { n: ['cb', 'at', 'h'], l: 'every attempt', k: 's' }] },
       call: { kind: 'trap', text: '`HttpClient.Timeout` (100 s by default) wraps the whole resilience pipeline. Raise the pipeline\'s total timeout above 100 s and the client fires first, as a `TaskCanceledException` — raise both together.' } },
+    { k: 'sub', t: 'Call a service' },
 
     { k: 'snip', id: 'http-typed', t: 'Typed client with the standard pipeline', code: `
 builder.Services.AddHttpClient<PaymentsClient>(c =>
@@ -3906,9 +4208,7 @@ window.NCS.push({
     'Dead-letter a message that can never succeed, so it stops being retried.'
   ],
   blocks: [
-    { k: 'sub', t: 'Concepts' },
-
-    { k: 'dg', id: 'msg-outbox', t: 'Dual write versus the outbox', seg: ['Dual write', 'Outbox'],
+    { k: 'dg', id: 'msg-outbox', lead: true, t: 'Dual write versus the outbox', seg: ['Dual write', 'Outbox'],
       capB: '**Dual write:** the database and the broker share no transaction. When one succeeds and the other fails, they disagree for good.',
       capF: '**Outbox:** the event is committed with the data and a relay publishes it afterwards. Delivery is at least once end to end, so consumers dedupe.',
       b: { type: 'seq', w: 680, minw: 520,
@@ -3936,6 +4236,7 @@ window.NCS.push({
           { f: 2, t: 1, l: 'mark #42 sent' },
           { note: 'A crash before "mark sent" publishes #42 again, so consumers dedupe on MessageId.', at: [0, 3], k: 'w' }
         ] } },
+    { k: 'sub', t: 'Concepts' },
 
     { k: 'table', id: 'msg-brokers', t: 'Which broker?', cols: ['Aspect', 'Azure Service Bus', 'RabbitMQ', 'Kafka / Event Hubs'], rows: [
       ['Model', 'queues, topics and subscriptions', 'exchanges routing to queues', 'partitioned, append-only log'],
@@ -4156,6 +4457,19 @@ window.NCS.push({
     'Give load tests pass/fail thresholds, so CI can act on them.'
   ],
   blocks: [
+    { k: 'dg', id: 'tst-map', lead: true, t: 'Many fast tests at the bottom, a few slow ones on top',
+      cap: '**Write many fast tests and a few slow ones.** Unit and architecture tests run on every build in milliseconds, integration tests use real infrastructure, and load tests hit a deployed app before a release.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 66, minw: 540,
+        alt: 'A pyramid: unit and architecture tests at the wide base, integration tests in the middle, load tests at the narrow top; higher tests are slower and fewer',
+        nodes: [
+          { id: 'load', x: 1, y: 0, l: 'Load', sub: 'k6, a deployed app · minutes', k: 'w', w: 220 },
+          { id: 'int', x: 1, y: 1, l: 'Integration', sub: 'the whole app + a real SQL Server · seconds', k: 's', w: 360 },
+          { id: 'unit', x: 0.68, y: 2, l: 'Unit', sub: 'one class, fakes at the edges · ms', k: 'g', w: 270 },
+          { id: 'arch', x: 1.66, y: 2, l: 'Architecture', sub: 'project rules · ms', k: 'g', w: 140 },
+          { id: 'rb', x: -0.25, y: 2, l: '', s: 'note', w: 8, h: 8 },
+          { id: 'rt', x: -0.25, y: 0, l: '', s: 'note', w: 8, h: 8 }
+        ],
+        edges: [{ f: 'rb', t: 'rt', l: 'slower, fewer', k: 'w' }] } },
     { k: 'table', id: 'tst-types', t: 'Which test for what', cols: ['Type', 'Checks', 'Real', 'Faked', 'Run'], rows: [
       ['Unit', 'one class or function', 'the code under test', 'its dependencies (NSubstitute)', 'every build'],
       ['Integration', 'an endpoint through the whole pipeline', 'routing, middleware, DI, JSON, SQL in a container', 'external APIs, the clock, sign-in', 'every build'],
@@ -4465,6 +4779,22 @@ window.NCS.push({
     'Turn on `TreatWarningsAsErrors` on day one.'
   ],
   blocks: [
+    { k: 'dg', id: 'cli-map', lead: true, t: 'From `dotnet new` to a folder you can deploy',
+      cap: '**The same steps on every machine and in CI.** `global.json` picks the SDK, `Directory.Packages.props` the package versions and `Directory.Build.props` the compiler settings, so every build comes out the same.',
+      d: { type: 'flow', w: 680, cols: 5, rows: 2, ch: 96, minw: 600,
+        alt: 'dotnet new, restore, build, test and publish in order; global.json pins the SDK for every command, Directory.Packages.props sets package versions for restore and Directory.Build.props sets compiler settings for build',
+        nodes: [
+          { id: 'new', x: 0, y: 0, l: 'new', sub: 'a project from a template', mono: true, k: 'a' },
+          { id: 'rst', x: 1, y: 0, l: 'restore', sub: 'downloads packages', mono: true },
+          { id: 'bld', x: 2, y: 0, l: 'build', sub: 'compiles to bin/', mono: true },
+          { id: 'tst', x: 3, y: 0, l: 'test', sub: 'runs the tests', mono: true },
+          { id: 'pub', x: 4, y: 0, l: 'publish', sub: 'a folder to deploy', mono: true, k: 'g' },
+          { id: 'gj', x: 0, y: 1, l: 'global.json', sub: 'pins the SDK', mono: true, s: 'doc', w: 116 },
+          { id: 'dpp', x: 1.25, y: 1, l: 'Directory.Packages.props', sub: 'package versions', mono: true, s: 'doc', w: 206 },
+          { id: 'dbp', x: 2.85, y: 1, l: 'Directory.Build.props', sub: 'settings for every project', mono: true, s: 'doc', w: 184 }
+        ],
+        edges: [{ f: 'new', t: 'rst' }, { f: 'rst', t: 'bld' }, { f: 'bld', t: 'tst' }, { f: 'tst', t: 'pub' },
+          { f: 'gj', t: 'new', d: true }, { f: 'dpp', t: 'rst', d: true }, { f: 'dbp', t: 'bld', d: true }] } },
     { k: 'sub', t: 'Commands' },
 
     { k: 'snip', id: 'cli-cmds', t: 'dotnet CLI you use every week', lang: 'bash', code: `
@@ -4563,9 +4893,7 @@ window.NCS.push({
     'Set memory limits and health probes on purpose: the GC sizes its heap from the limit, and probes decide restarts.'
   ],
   blocks: [
-    { k: 'sub', t: 'Aspire' },
-
-    { k: 'dg', id: 'dep-graph', t: 'What `aspire run` starts', cap: '**One command, the whole system:** the AppHost starts containers and projects in dependency order and injects connection strings such as `ConnectionStrings__shop`. The api writes orders and outbox rows to SQL; the worker relays them to the bus.',
+    { k: 'dg', id: 'dep-graph', lead: true, t: 'What `aspire run` starts', cap: '**One command, the whole system:** the AppHost starts containers and projects in dependency order and injects connection strings such as `ConnectionStrings__shop`. The api writes orders and outbox rows to SQL; the worker relays them to the bus.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 84, minw: 540,
         alt: 'The AppHost starts the api and worker projects; api references Redis and SQL Server; worker references SQL Server and the Service Bus emulator',
         nodes: [
@@ -4582,6 +4910,7 @@ window.NCS.push({
           { f: 'wrk', t: 'sql' }, { f: 'wrk', t: 'bus' }
         ],
         groups: [{ n: ['redis', 'sql', 'bus'], l: 'resources', k: 's' }] } },
+    { k: 'sub', t: 'Aspire' },
 
     { k: 'snip', id: 'dep-apphost', t: 'The AppHost: your system in C#', v: 'Aspire 13', code: `
 // apphost.cs: a single-file AppHost (Aspire 13+); an AppHost project works the same way
@@ -4726,6 +5055,20 @@ window.NCS.push({
     '`dotnet --info` shows what a machine has; `TargetFramework` shows what a project needs.'
   ],
   blocks: [
+    { k: 'dg', id: 'ver-map', lead: true, t: 'Support windows, release by release',
+      cap: '**A new .NET every November.** Even numbers are LTS with three years of support and odd numbers STS with two, so .NET 8 and 9 both ended on November 10, 2026, and .NET 10 and 11 both end on November 14, 2028.',
+      d: { type: 'tl', w: 680, span: 74, lw: 96, minw: 560, ticks: [],
+        alt: 'Support timeline: .NET 8 LTS from November 2023 and .NET 9 STS from November 2024 both ended on November 10, 2026; .NET 10 LTS from November 2025 and .NET 11 STS from November 2026 both run until November 14, 2028; .NET 12 LTS is expected in November 2027',
+        lanes: ['.NET 8 LTS', '.NET 9 STS', '.NET 10 LTS', '.NET 11 STS', '.NET 12 LTS'],
+        bars: [
+          { lane: 0, s: 0.45, e: 36.3, l: 'Nov 2023 to Nov 10, 2026', k: 'm' },
+          { lane: 1, s: 12.4, e: 36.3, l: 'ended Nov 10, 2026', k: 'm' },
+          { lane: 2, s: 24.35, e: 60.45, l: 'until Nov 14, 2028', k: 'g' },
+          { lane: 3, s: 36.3, e: 60.45, l: 'until Nov 14, 2028', k: 's' },
+          { lane: 4, s: 48.3, e: 74, l: 'expected Nov 2027', k: 'm', wait: true }
+        ],
+        marks: [{ t: 2, l: '2024', k: 'm' }, { t: 14, l: '2025', k: 'm' }, { t: 26, l: '2026', k: 'm' }, { t: 38, l: '2027', k: 'm' },
+          { t: 50, l: '2028', k: 'm' }, { t: 62, l: '2029', k: 'm' }, { t: 37.7, l: 'today', k: 'a', row: 1 }] } },
     { k: 'table', id: 'ver-table', t: '.NET releases: in support and recently ended', cols: ['.NET', 'C#', 'Type', 'Released', 'Support ends', 'Headline features'], rows: [
       ['.NET 11', '15', 'STS', 'Nov 10, 2026', 'Nov 14, 2028', 'unions, `closed` hierarchies, `with(...)` collection arguments, labeled `break` / `continue`, extension indexers, Zstandard compression'],
       ['.NET 10', '14', 'LTS', 'Nov 11, 2025', 'Nov 14, 2028', 'extension members, `field`, `?.=`, file-based apps, minimal API validation, OpenAPI 3.1, SSE results, `LeftJoin`, EF Core named filters, `.slnx` by default'],
@@ -4755,6 +5098,18 @@ window.NCS.push({
     'Runtime async and the new memory-safety rules are still previews: opt in only to try them.'
   ],
   blocks: [
+    { k: 'dg', id: 'net11-map', lead: true, t: 'Where .NET 11 changes your app',
+      cap: '**Read it top to bottom: your code, the frameworks under it, then the platform.** Start with C# 15 for new code, and read the EF Core 11 checks before you upgrade.',
+      d: { type: 'flow', w: 680, cols: 2, rows: 4, ch: 72, minw: 540,
+        alt: 'Your app on .NET 11: C# 15 on top; ASP.NET Core 11 and EF Core 11 side by side; the libraries; the runtime and SDK at the bottom',
+        nodes: [
+          { id: 'cs', x: 0.5, y: 0, l: 'C# 15: your code', sub: 'unions, closed hierarchies, with(...) arguments, labeled break', k: 'a', w: 620 },
+          { id: 'web', x: 0, y: 1, l: 'ASP.NET Core 11', sub: 'async validation, unions, OpenAPI 3.2', w: 300 },
+          { id: 'ef', x: 1, y: 1, l: 'EF Core 11', sub: 'FullJoin, one-step migrations, needs .NET 11', k: 'w', w: 300 },
+          { id: 'lib', x: 0.5, y: 2, l: 'Libraries', sub: 'Process.RunAndCaptureTextAsync, JSON unions and JSON Lines, Zstandard', w: 620 },
+          { id: 'rt', x: 0.5, y: 3, l: 'Runtime and SDK', sub: 'x86-64-v2 CPUs, runtime async preview, new dotnet test options', k: 's', w: 620 }
+        ],
+        edges: [] } },
     { k: 'sub', t: 'C# 15' },
     { k: 'snip', id: 'net11-union', t: 'Union types: a value that is one of a fixed set of types', v: 'C# 15', code: `
 public record class Shipped(string Tracking);
@@ -5220,15 +5575,19 @@ dotnet publish -t:PublishContainer -p:SOURCE_DATE_EPOCH="$(git log -1 --pretty=%
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

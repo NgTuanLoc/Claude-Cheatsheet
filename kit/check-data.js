@@ -63,6 +63,11 @@ for (const s of S) {
     else if (ids.has(b.id)) errs.push('dup id ' + b.id);
     else { ids.add(b.id); cardSec[b.id] = s.id; }
     if (b.half) halves++; else closeRun('card ' + b.id);
+    if (b.lead != null) {
+      if (b.lead !== true) errs.push(b.id + ': lead must be true, or left out');
+      else if (b !== s.blocks[0]) errs.push(b.id + ': lead: true only works on the first card of a section');
+      else if (b.half) errs.push(b.id + ': a lead card is full width, so it can\'t be half');
+    }
     if (b.call && (!CALLS.includes(b.call.kind) || !str(b.call.text))) errs.push(b.id + ': attached callout needs a kind (trap, tip, key) and text');
     if (b.k === 'table') {
       if (!Array.isArray(b.cols) || !Array.isArray(b.rows)) errs.push(b.id + ': table needs cols and rows');
