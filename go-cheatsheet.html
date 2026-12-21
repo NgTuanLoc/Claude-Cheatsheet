@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>Go Cheatsheet</title>
 <meta name="claude:search" content="The Go Cheatsheet: everyday Go 1.27 from syntax to a production web service, with a Coming from C# table. It opens with an orders service in one annotated listing, then cards on types, interfaces and generics, errors, goroutines and channels, HTTP and JSON, databases, testing and shipping. Every section opens with a picture and a glossary explains each term; a long reference page with search and light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1195,7 +1197,7 @@ window.NCS.push({
     '`go build` makes one binary. There is no VM or runtime to install on the server.'
   ],
   blocks: [
-    { k: 'dg', id: 'core-build', t: 'From source to one binary',
+    { k: 'dg', id: 'core-build', lead: true, t: 'From source to one binary',
       cap: '**One file out:** `go build` compiles your packages, the standard library and every dependency into one binary. Copy it to a server and run it.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
         nodes: [
@@ -1273,7 +1275,7 @@ window.NCS.push({
     '**Goroutine**: a function running alongside others. **Channel**: a typed pipe between them.'
   ],
   blocks: [
-    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+    { k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Three layers:** how code is organised, how data is modelled, and how work runs at the same time. Each box is a section on this page.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 92, minw: 540,
         nodes: [
@@ -1356,7 +1358,7 @@ window.NCS.push({
     '`switch` cases don’t fall through, and `if` can start with a short statement.'
   ],
   blocks: [
-    { k: 'dg', id: 'basic-zero', t: 'Zero values by type',
+    { k: 'dg', id: 'basic-zero', lead: true, t: 'Zero values by type',
       cap: '**Never uninitialised:** every type has a zero value, and most are ready to use. A nil map or channel is the one to watch.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
         nodes: [
@@ -1459,7 +1461,7 @@ window.NCS.push({
     'Functions are values: pass them, return them, and let them capture variables.'
   ],
   blocks: [
-    { k: 'widget', id: 'func-defer', w: 'walk', t: 'defer, step by step', minw: 520,
+    { k: 'widget', id: 'func-defer', lead: true, w: 'walk', t: 'defer, step by step', minw: 520,
       actors: [{ l: 'caller' }, { l: 'process()', k: 'a' }, { l: 'deferred calls', s: 'stack' }],
       steps: [
         { f: 0, t: 1, l: 'process("in.txt")', x: 'The caller calls `process` (the code is in the next card).' },
@@ -1573,7 +1575,7 @@ window.NCS.push({
     'Use a pointer to change the caller’s value or to avoid copying a large struct.'
   ],
   blocks: [
-    { k: 'dg', id: 'ptr-copy', t: 'A copy or the original', seg: ['Pass a value', 'Pass a pointer'],
+    { k: 'dg', id: 'ptr-copy', lead: true, t: 'A copy or the original', seg: ['Pass a value', 'Pass a pointer'],
       capB: '**A photocopy:** the function changes its own copy, so `o.Total` in `main` is still 100 after the call.',
       capF: '**The house key:** the function gets the address of `o`, so the change is made to the original.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 78, minw: 520,
@@ -1646,7 +1648,7 @@ window.NCS.push({
     'Embedding promotes fields and methods. It is composition, not inheritance.'
   ],
   blocks: [
-    { k: 'dg', id: 'struct-embed', t: 'Embedding promotes fields and methods',
+    { k: 'dg', id: 'struct-embed', lead: true, t: 'Embedding promotes fields and methods',
       cap: '**Reach inside without the name:** `Order` embeds `Audit`, so `o.CreatedAt` and `o.Touch()` work as if `Order` declared them. An `Order` is still not an `Audit`.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 540,
         nodes: [
@@ -1762,7 +1764,7 @@ window.NCS.push({
     'Always keep the result: `s = append(s, x)`.'
   ],
   blocks: [
-    { k: 'widget', id: 'slice-append', w: 'frames', t: 'append, step by step',
+    { k: 'widget', id: 'slice-append', lead: true, w: 'frames', t: 'append, step by step',
       frames: [
         { x: '`s := make([]int, 2, 4)` allocates an array of 4 ints. `s` points at it with **len 2** (items in use) and **cap 4** (room before a new array is needed).',
           d: goSliceFrame(['0', '0', '·', '·'], null, 'len 2 · cap 4', null, [0, 1], []) },
@@ -1845,7 +1847,7 @@ window.NCS.push({
     'A map is not safe for concurrent writes: guard it with a mutex.'
   ],
   blocks: [
-    { k: 'dg', id: 'map-lookup', t: 'A lookup with comma-ok',
+    { k: 'dg', id: 'map-lookup', lead: true, t: 'A lookup with comma-ok',
       cap: '**Missing is not an error:** a lookup always returns a value, the zero value when the key is absent. `ok` says which case you got.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 80, minw: 520,
         nodes: [
@@ -1933,7 +1935,7 @@ window.NCS.push({
     '`strconv` converts numbers to and from text; `fmt` formats anything.'
   ],
   blocks: [
-    { k: 'dg', id: 'str-bytes', t: '"héllo": 6 bytes, 5 runes',
+    { k: 'dg', id: 'str-bytes', lead: true, t: '"héllo": 6 bytes, 5 runes',
       cap: '**Bytes vs letters:** `s[1]` is the byte `0xC3`, half of `é`. `for i, r := range s` gives `é` whole at index 1, then jumps to index 3.',
       d: { type: 'flow', w: 680, cols: 7, rows: 2, ch: 84, minw: 560,
         nodes: [
@@ -2028,7 +2030,7 @@ window.NCS.push({
     'An interface value is a (type, value) pair. It is nil only when both are nil.'
   ],
   blocks: [
-    { k: 'dg', id: 'iface-map', t: 'Any type with the right methods fits',
+    { k: 'dg', id: 'iface-map', lead: true, t: 'Any type with the right methods fits',
       cap: '**Plug in anything that fits:** `Server` only knows `Store`. The Postgres store, a test fake and a caching wrapper all satisfy it, and none of them mentions `Store`.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 74, minw: 540,
         nodes: [
@@ -2141,7 +2143,7 @@ window.NCS.push({
     'The compiler infers type arguments in most calls; since 1.27 methods can have them too.'
   ],
   blocks: [
-    { k: 'dg', id: 'gen-inst', t: 'One function, checked for each type',
+    { k: 'dg', id: 'gen-inst', lead: true, t: 'One function, checked for each type',
       cap: '**Written once, checked per type:** the compiler works out `T` from the arguments. A type that breaks the constraint fails to compile; nothing fails at run time.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 70, minw: 540,
         nodes: [
@@ -2250,7 +2252,7 @@ window.NCS.push({
     '`panic` is for bugs, not for expected failures such as “not found” or bad input.'
   ],
   blocks: [
-    { k: 'widget', id: 'err-walk', w: 'walk', t: 'An error travels up, step by step', minw: 560,
+    { k: 'widget', id: 'err-walk', lead: true, w: 'walk', t: 'An error travels up, step by step', minw: 560,
       actors: [{ l: 'Handler', k: 'a' }, { l: 'Service' }, { l: 'PGStore' }, { l: 'database/sql', s: 'db' }],
       steps: [
         { f: 0, t: 1, l: 'svc.Get(ctx, "A1")', x: 'The HTTP handler asks the service for order A1.' },
@@ -2371,7 +2373,7 @@ window.NCS.push({
     '`slices` and `maps` return iterators; `slices.Collect` turns one back into a slice.'
   ],
   blocks: [
-    { k: 'widget', id: 'iter-walk', w: 'walk', t: 'range over a function, step by step', minw: 520,
+    { k: 'widget', id: 'iter-walk', lead: true, w: 'walk', t: 'range over a function, step by step', minw: 520,
       actors: [{ l: 'for loop', k: 'a' }, { l: 'Evens iterator' }, { l: 'loop body', k: 's' }],
       steps: [
         { f: 0, t: 1, l: 'call it with yield', x: '`for n := range Evens(10)` calls the iterator function, passing a `yield` callback that runs the loop body.' },
@@ -2470,7 +2472,7 @@ window.NCS.push({
     'When `main` returns the program ends, whether goroutines are still running or not.'
   ],
   blocks: [
-    { k: 'dg', id: 'go-sched', t: 'Many goroutines, a few threads',
+    { k: 'dg', id: 'go-sched', lead: true, t: 'Many goroutines, a few threads',
       cap: '**Waiting costs no thread:** when G1 blocks on the database, the scheduler parks it and runs G3 on that thread. `GOMAXPROCS` sets how many threads run Go code at once.',
       d: { type: 'tl', w: 680, span: 100, unit: ' ms', lw: 96, minw: 540, lanes: ['Thread 1', 'Thread 2', 'Parked'],
         bars: [
@@ -2539,7 +2541,7 @@ window.NCS.push({
     'Give every `select` a way out: `ctx.Done()` or a timeout.'
   ],
   blocks: [
-    { k: 'dg', id: 'chan-handoff', t: 'A hand-off or a mailbox', seg: ['Unbuffered', 'Buffered, cap 2'],
+    { k: 'dg', id: 'chan-handoff', lead: true, t: 'A hand-off or a mailbox', seg: ['Unbuffered', 'Buffered, cap 2'],
       capB: '**A hand-off:** the send waits until a receiver takes the value, so the two goroutines meet at that line.',
       capF: '**A mailbox:** sends succeed while there is room; the third waits until the receiver takes one out.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'sender', k: 'a' }, { l: 'ch', s: 'queue' }, { l: 'receiver', k: 's' }],
@@ -2662,7 +2664,7 @@ window.NCS.push({
     'Run tests with `-race`: the race detector finds what code review misses.'
   ],
   blocks: [
-    { k: 'dg', id: 'sync-race', t: 'A lost update', seg: ['Data race', 'With a mutex'],
+    { k: 'dg', id: 'sync-race', lead: true, t: 'A lost update', seg: ['Data race', 'With a mutex'],
       capB: '**Lost update:** both goroutines read 5, both write 6. One increment vanishes, and nothing crashes or logs.',
       capF: '**One at a time:** G2 waits for the lock, then reads 6 and writes 7.',
       b: { type: 'tl', w: 680, span: 70, unit: ' µs', lw: 60, minw: 520, lanes: ['G1', 'G2'],
@@ -2769,7 +2771,7 @@ window.NCS.push({
     'Long work checks `ctx.Done()` or `ctx.Err()`; `ctx.Err()` says why it stopped.'
   ],
   blocks: [
-    { k: 'dg', id: 'ctx-tree', t: 'Cancellation flows down the tree', seg: ['Running', 'Client gave up'],
+    { k: 'dg', id: 'ctx-tree', lead: true, t: 'Cancellation flows down the tree', seg: ['Running', 'Client gave up'],
       capB: '**One tree per request:** the server gives each request a context, and you derive children with their own deadlines.',
       capF: '**Cancel flows down:** the client disconnects, the request context is cancelled, and so is every query and call started from it.',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 74, minw: 520,
@@ -2858,7 +2860,7 @@ window.NCS.push({
     'A goroutine stuck forever on a channel is a leak; the Go 1.27 `goroutineleak` profile finds them.'
   ],
   blocks: [
-    { k: 'dg', id: 'pat-pool', t: 'A worker pool',
+    { k: 'dg', id: 'pat-pool', lead: true, t: 'A worker pool',
       cap: '**A fixed team:** three workers take jobs from one channel and send results to another. More workers go faster, up to what the database or API can take.',
       d: { type: 'flow', w: 680, cols: 5, rows: 3, ch: 66, minw: 560,
         nodes: [
@@ -2975,7 +2977,7 @@ window.NCS.push({
     'Always set server timeouts, and stop with `srv.Shutdown(ctx)` so requests in flight finish.'
   ],
   blocks: [
-    { k: 'widget', id: 'http-walk', w: 'walk', t: 'One request, step by step', minw: 560,
+    { k: 'widget', id: 'http-walk', lead: true, w: 'walk', t: 'One request, step by step', minw: 560,
       actors: [{ l: 'Client', s: 'browser' }, { l: 'logRequests', k: 's' }, { l: 'ServeMux' }, { l: 'getOrder', k: 'a' }],
       steps: [
         { f: 0, t: 1, l: 'GET /orders/A1', x: 'A request arrives. `http.Server` gives it its own goroutine and a context that is cancelled if the client disconnects, then calls the outermost handler: the logging middleware.' },
@@ -3088,7 +3090,7 @@ window.NCS.push({
     '`omitzero` (Go 1.24) leaves out zero values, including an empty `time.Time`.'
   ],
   blocks: [
-    { k: 'dg', id: 'json-map', t: 'From a struct to JSON',
+    { k: 'dg', id: 'json-map', lead: true, t: 'From a struct to JSON',
       cap: '**Tags decide the keys:** each exported field becomes a key named by its tag. `-` and lowercase fields never appear; `omitzero` drops a field while it holds its zero value.',
       d: { type: 'flow', w: 680, cols: 3, rows: 5, ch: 54, minw: 560,
         nodes: [
@@ -3205,7 +3207,7 @@ window.NCS.push({
     '`defer resp.Body.Close()` after every request that returned no error.'
   ],
   blocks: [
-    { k: 'dg', id: 'client-pool', t: 'Connections reused or not', seg: ['A client per call', 'One shared client'],
+    { k: 'dg', id: 'client-pool', lead: true, t: 'Connections reused or not', seg: ['A client per call', 'One shared client'],
       capB: '**A handshake every time:** a new client for each call opens a new connection, TLS handshake included, for every request.',
       capF: '**Connections reused:** one shared client keeps idle connections in its pool, so later calls skip the handshake.',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 64, minw: 520,
@@ -3327,7 +3329,7 @@ window.NCS.push({
     'Read config once in `main` and pass it down; don’t read env vars deep in the code.'
   ],
   blocks: [
-    { k: 'dg', id: 'log-pipe', t: 'From a call to a log line',
+    { k: 'dg', id: 'log-pipe', lead: true, t: 'From a call to a log line',
       cap: '**Logger, then handler:** the logger adds shared fields, the handler drops lines below its level and formats the rest. Swap the handler and every line changes format.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 82, minw: 560,
         nodes: [
@@ -3414,7 +3416,7 @@ window.NCS.push({
     'In a transaction, `defer tx.Rollback()`: it does nothing after a successful `Commit`.'
   ],
   blocks: [
-    { k: 'widget', id: 'db-walk', w: 'walk', t: 'One query, step by step', minw: 520,
+    { k: 'widget', id: 'db-walk', lead: true, w: 'walk', t: 'One query, step by step', minw: 520,
       actors: [{ l: 'your code', k: 'a' }, { l: '*sql.DB pool', s: 'stack' }, { l: 'Postgres', s: 'db' }],
       steps: [
         { f: 0, t: 1, l: 'QueryRowContext(ctx, sql, id)', x: 'Your code asks the pool to run a query, passing the request’s context.' },
@@ -3556,7 +3558,7 @@ window.NCS.push({
     '`httptest` tests handlers and clients without a network; `testing/synctest` makes time instant.'
   ],
   blocks: [
-    { k: 'dg', id: 'test-table', t: 'A table-driven test',
+    { k: 'dg', id: 'test-table', lead: true, t: 'A table-driven test',
       cap: '**One check, many rows:** each case runs as its own subtest, so a failure names its row, and `go test -run TestValidate/zero_total` reruns just that one.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 66, minw: 560,
         nodes: [
@@ -3699,7 +3701,7 @@ window.NCS.push({
     'Fewer allocations, less GC: preallocate, reuse buffers, keep values on the stack.'
   ],
   blocks: [
-    { k: 'dg', id: 'perf-loop', t: 'The tuning loop',
+    { k: 'dg', id: 'perf-loop', lead: true, t: 'The tuning loop',
       cap: '**Measure, change, compare:** change one thing per round, and keep it only if `benchstat` shows a real difference.',
       d: { type: 'flow', w: 680, cols: 2, rows: 2, ch: 82, minw: 480,
         nodes: [
@@ -3805,7 +3807,7 @@ window.NCS.push({
     'From v2 on, the major version is part of the import path: `…/pgx/v5`.'
   ],
   blocks: [
-    { k: 'dg', id: 'mod-flow', t: 'Where a dependency comes from',
+    { k: 'dg', id: 'mod-flow', lead: true, t: 'Where a dependency comes from',
       cap: '**Download once, verify always:** `go` fetches the exact version in `go.mod` through the module proxy, checks it against `go.sum`, and keeps it in one cache for all your projects.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 540,
         nodes: [
@@ -3881,7 +3883,7 @@ window.NCS.push({
     'Cross-compile with `GOOS` and `GOARCH`; stamp versions with `-ldflags -X`.'
   ],
   blocks: [
-    { k: 'dg', id: 'tool-pipe', t: 'What runs on your code',
+    { k: 'dg', id: 'tool-pipe', lead: true, t: 'What runs on your code',
       cap: '**Cheap checks first:** formatting and vet take seconds, tests take longer, and only code that passes them all gets built. CI runs the same steps.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 82, minw: 560,
         nodes: [
@@ -3958,7 +3960,7 @@ window.NCS.push({
     'Set `GOMEMLIMIT` near the container’s memory limit; `GOMAXPROCS` follows the CPU limit by itself.'
   ],
   blocks: [
-    { k: 'dg', id: 'ship-image', t: 'What ends up in the image', seg: ['One stage', 'Multi-stage'],
+    { k: 'dg', id: 'ship-image', lead: true, t: 'What ends up in the image', seg: ['One stage', 'Multi-stage'],
       capB: '**Everything ships:** the compiler, your source and the module cache all reach production, about 300 MB compressed.',
       capF: '**Only the binary ships:** `COPY --from=build` takes the binary and the build stage is thrown away. The final image is the binary plus CA certificates and time zones, about 2 MB on top.',
       b: { type: 'flow', w: 680, cols: 3, rows: 1, ch: 96, minw: 520,
@@ -4048,7 +4050,7 @@ window.NCS.push({
     'After an upgrade, run `go fix ./...` to move your code to the new idioms.'
   ],
   blocks: [
-    { k: 'dg', id: 'ver-releases', t: 'Releases and support',
+    { k: 'dg', id: 'ver-releases', lead: true, t: 'Releases and support',
       cap: '**Two supported at a time:** each release gets security fixes until two newer ones exist. Today that is 1.27 and 1.26; 1.26 drops out when 1.28 ships.',
       d: { type: 'flow', w: 680, cols: 4, rows: 1, ch: 96, minw: 540,
         nodes: [
@@ -4324,15 +4326,19 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>Azure Cheatsheet</title>
 <meta name="claude:search" content="An interactive Azure cheatsheet for .NET developers: how Azure is organised, Entra ID, managed identities, role assignments, Key Vault and App Configuration. It covers App Service, Functions, Container Apps, AKS and ACR; Blob Storage, Azure SQL, PostgreSQL, Cosmos DB, Managed Redis and Microsoft Foundry models; Service Bus, Event Hubs, Event Grid, API Management and private networking. It ends with GitHub Actions OIDC deploys, Azure Monitor, Application Insights, KQL, reliability and cost, with C#, az CLI and Terraform samples.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1255,7 +1257,7 @@ window.NCS.push({
     'Reading the data inside a resource (a blob, a secret, a message) goes to that service’s own endpoint and needs a **data role**, not just Contributor.'
   ],
   blocks: [
-    { k: 'dg', id: 'core-tree', t: 'From tenant to resource',
+    { k: 'dg', id: 'core-tree', lead: true, t: 'From tenant to resource',
       cap: '**Each level inherits from the one above:** a role or policy set on the subscription reaches every resource group and resource inside it. Delete a resource group and everything in it goes too.',
       d: { type: 'flow', w: 680, cols: 4, rows: 4, ch: 82, minw: 540,
         nodes: [
@@ -1344,7 +1346,7 @@ window.NCS.push({
     'A **managed identity** is an app’s own Entra identity, so the app needs no password to reach other Azure services.'
   ],
   blocks: [
-    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+    { k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Four layers:** how things are organised, how access works, where code and data live, and how parts talk and get watched. Each box has its own section below.',
       d: { type: 'flow', w: 680, cols: 4, rows: 4, ch: 84, minw: 560,
         nodes: [
@@ -1456,7 +1458,7 @@ window.NCS.push({
     '`azd up` = provision infrastructure (Bicep, or Terraform in beta) + build + deploy, driven by `azure.yaml`.'
   ],
   blocks: [
-    { k: 'dg', id: 'cli-tools', t: 'Many tools, one front door',
+    { k: 'dg', id: 'cli-tools', lead: true, t: 'Many tools, one front door',
       cap: '**Same API underneath:** the portal, `az`, `azd`, Terraform, Bicep and the SDKs all send requests to Resource Manager. A resource created one way can be managed any other way.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 74, minw: 540,
         nodes: [
@@ -1562,7 +1564,7 @@ window.NCS.push({
     'State is Terraform’s memory: keep it in a storage account, never in Git. Delete a block and the next apply destroys the resource.'
   ],
   blocks: [
-    { k: 'dg', id: 'iac-why', t: 'By hand vs as code', seg: ['By hand', 'As code'],
+    { k: 'dg', id: 'iac-why', lead: true, t: 'By hand vs as code', seg: ['By hand', 'As code'],
       capB: '**By hand:** each environment is clicked together separately. Prod drifts from dev, nobody remembers why a setting changed, and rebuilding after a mistake means guessing.',
       capF: '**As code:** the same `.tf` files build dev and prod, each with its own variables file and state. Changes go through a pull request, and `terraform plan` shows them before anything happens.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 520,
@@ -1740,7 +1742,7 @@ window.NCS.push({
     'A **401** means the token is missing, wrong or expired; a **403** means the token is fine but the principal lacks a role.'
   ],
   blocks: [
-    { k: 'dg', id: 'entra-who', t: 'Who can sign in, and where their tokens go',
+    { k: 'dg', id: 'entra-who', lead: true, t: 'Who can sign in, and where their tokens go',
       cap: '**Every caller is a principal:** people, groups, apps and managed identities all get access tokens from Entra ID. Azure services and your own APIs check the token, then the caller’s roles.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 84, minw: 560,
         nodes: [
@@ -1826,7 +1828,7 @@ window.NCS.push({
     'In production pin the credential (`ManagedIdentityCredential`, or `AZURE_TOKEN_CREDENTIALS=prod`), so a misconfiguration fails fast with the real error.'
   ],
   blocks: [
-    { k: 'dg', id: 'mi-types', t: 'System-assigned vs user-assigned', seg: ['System-assigned', 'User-assigned'],
+    { k: 'dg', id: 'mi-types', lead: true, t: 'System-assigned vs user-assigned', seg: ['System-assigned', 'User-assigned'],
       capB: '**System-assigned:** a switch on one resource. It is created and deleted with the resource and named after it. Simple for one app, but roles can only be granted once the app exists, and a recreated app starts with none.',
       capF: '**User-assigned:** its own resource, `id-shop-api`. Create it and grant its roles first, then attach it to the API, the jobs and every future revision. The roles survive redeploys and recreated apps.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 90, minw: 540,
@@ -1939,7 +1941,7 @@ window.NCS.push({
     'Grant the narrowest role on the narrowest scope. New assignments can take a few minutes to apply.'
   ],
   blocks: [
-    { k: 'dg', id: 'rbac-scope', t: 'Too wide vs just enough', seg: ['Too wide', 'Just enough'],
+    { k: 'dg', id: 'rbac-scope', lead: true, t: 'Too wide vs just enough', seg: ['Too wide', 'Just enough'],
       capB: '**Too wide:** Contributor on the whole subscription lets the app delete databases and touch other teams’ resources, yet it still cannot read a blob with Entra ID, because that needs a data role.',
       capF: '**Just enough:** one data role per resource the app really uses, on that resource. A stolen token can do only what the app does.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 540,
@@ -2031,7 +2033,7 @@ window.NCS.push({
     'Soft delete keeps deleted secrets and vaults for 7 to 90 days; turn on purge protection in production.'
   ],
   blocks: [
-    { k: 'dg', id: 'kv-ref', t: 'A secret in config vs a Key Vault reference', seg: ['Secret in config', 'Key Vault reference'],
+    { k: 'dg', id: 'kv-ref', lead: true, t: 'A secret in config vs a Key Vault reference', seg: ['Secret in config', 'Key Vault reference'],
       capB: '**Secret in config:** the key is in a file, so it is in Git history, on every laptop and maybe in build logs. Rotating it means a commit and a redeploy, and you can never be sure every copy is gone.',
       capF: '**Key Vault reference:** the app setting only names the secret. The platform reads the value with the app’s managed identity when the app starts. Rotate it in the vault; the app picks it up on restart.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
@@ -2126,7 +2128,7 @@ window.NCS.push({
     'A feature flag switches a code path on or off for everyone, a percentage, a time window or named users, with no deploy.'
   ],
   blocks: [
-    { k: 'dg', id: 'cfg-flow', t: 'How settings reach your code',
+    { k: 'dg', id: 'cfg-flow', lead: true, t: 'How settings reach your code',
       cap: '**Loaded once, refreshed in the background:** the provider pulls the selected keys, resolves Key Vault references with the app’s identity, and checks for changes at most once per refresh interval.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 560,
         nodes: [
@@ -2216,7 +2218,7 @@ window.NCS.push({
     'Move to a less managed option only for a concrete need: a Kubernetes operator, a GPU, a Windows dependency.'
   ],
   blocks: [
-    { k: 'dg', id: 'pick-ladder', t: 'From most control to least to look after',
+    { k: 'dg', id: 'pick-ladder', lead: true, t: 'From most control to least to look after',
       cap: '**Left to right, then down: less to manage.** Each step gives up some control (the OS, the Kubernetes API, very long processes) in exchange for less operations work and finer-grained billing.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 96, minw: 520,
         nodes: [
@@ -2268,7 +2270,7 @@ window.NCS.push({
     'App settings become environment variables; `__` in a name means `:` in .NET configuration.'
   ],
   blocks: [
-    { k: 'dg', id: 'app-plan', t: 'Plans, instances and apps',
+    { k: 'dg', id: 'app-plan', lead: true, t: 'Plans, instances and apps',
       cap: '**You pay for the plan, not the apps:** both apps on `asp-shop-prod` run on both instances and share their CPU and memory. The front end terminates TLS and spreads requests across instances.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 540,
         nodes: [
@@ -2385,7 +2387,7 @@ window.NCS.push({
     '**Flex Consumption** is the serverless plan to use: scale to zero, per-function scaling, VNet support. Linux Consumption retires on 30 Sep 2028.'
   ],
   blocks: [
-    { k: 'dg', id: 'func-flow', t: 'Triggers, the host and your worker',
+    { k: 'dg', id: 'func-flow', lead: true, t: 'Triggers, the host and your worker',
       cap: '**The host listens, your code runs in its own process:** triggers wake the Functions host, which calls your isolated .NET worker. Your code uses DI, middleware and any SDK, and returns or writes results.',
       d: { type: 'flow', w: 680, cols: 4, rows: 4, ch: 62, minw: 560,
         nodes: [
@@ -2504,7 +2506,7 @@ window.NCS.push({
     'A change to the container template creates a new revision; in multiple-revision mode you split traffic between them for safe releases.'
   ],
   blocks: [
-    { k: 'dg', id: 'aca-model', t: 'Environment, apps, revisions, replicas',
+    { k: 'dg', id: 'aca-model', lead: true, t: 'Environment, apps, revisions, replicas',
       cap: '**One environment, several apps:** apps in `cae-shop-prod` share a network and a log workspace and call each other by name (`http://ca-shop-api`). Only the API has external ingress; the worker scales on its queue, and the job runs and exits.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 560,
         nodes: [
@@ -2648,7 +2650,7 @@ window.NCS.push({
     'The app routing add-on now serves the **Gateway API** (Istio-based); support for its managed NGINX ingress ended on 30 Nov 2026.'
   ],
   blocks: [
-    { k: 'dg', id: 'aks-arch', t: 'What Azure runs and what you run',
+    { k: 'dg', id: 'aks-arch', lead: true, t: 'What Azure runs and what you run',
       cap: '**Azure runs the brain, you run the muscles:** the control plane schedules pods onto your node pools; nodes pull images from ACR with the kubelet identity; the app routing add-on serves Gateway API routes; Azure Monitor collects metrics and logs.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 560,
         nodes: [
@@ -2754,7 +2756,7 @@ window.NCS.push({
     'Pull with a managed identity that has **AcrPull**, and leave the admin user off.'
   ],
   blocks: [
-    { k: 'dg', id: 'acr-flow', t: 'Push once, pull everywhere',
+    { k: 'dg', id: 'acr-flow', lead: true, t: 'Push once, pull everywhere',
       cap: '**One registry, many runtimes:** CI builds and pushes `shop-api:1.4.0`; each runtime pulls it with its own identity and the AcrPull role. Premium registries can replicate to other regions.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 66, minw: 540,
         nodes: [
@@ -2818,7 +2820,7 @@ window.NCS.push({
     'Redundancy (LRS, ZRS, GRS) decides how many copies and where; access tiers (hot, cool, cold, archive, smart) trade price per GB against price per read.'
   ],
   blocks: [
-    { k: 'dg', id: 'stor-map', t: 'One account, four services',
+    { k: 'dg', id: 'stor-map', lead: true, t: 'One account, four services',
       cap: '**One name, four endpoints:** `stshopprod` serves blobs, queues, tables and file shares, each on its own host name. Most apps only use Blob Storage.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 560,
         nodes: [
@@ -2927,7 +2929,7 @@ window.NCS.push({
     'Failovers and throttling cause short transient errors: turn on retries (`EnableRetryOnFailure`).'
   ],
   blocks: [
-    { k: 'dg', id: 'sql-auth', t: 'A password in the connection string vs the managed identity', seg: ['Password', 'Managed identity'],
+    { k: 'dg', id: 'sql-auth', lead: true, t: 'A password in the connection string vs the managed identity', seg: ['Password', 'Managed identity'],
       capB: '**Password:** `User ID=shop;Password=…` lives in config, in every environment, and in the head of whoever set it up. Rotating it means updating every app at the same moment.',
       capF: '**Managed identity:** SqlClient asks Entra ID for a token as `id-shop-api`, and SQL maps the token to the database user `[id-shop-api]` with its roles. Nothing to store or rotate.',
       b: { type: 'flow', w: 680, cols: 4, rows: 1, ch: 104, minw: 540,
@@ -3028,7 +3030,7 @@ window.NCS.push({
     'Use Entra ID with Cosmos DB’s own data roles (Built-in Data Contributor) and turn off the account keys.'
   ],
   blocks: [
-    { k: 'dg', id: 'cosmos-key', t: 'A partition key with few values vs many', seg: ['Hot partition', 'Spread out'],
+    { k: 'dg', id: 'cosmos-key', lead: true, t: 'A partition key with few values vs many', seg: ['Hot partition', 'Spread out'],
       capB: '**`/status` as the key:** there are only a few values, and every new order has the same one, so all writes hit one partition while the throughput you pay for on the others sits idle. One key value is also capped at 20 GB.',
       capF: '**`/customerId` as the key:** thousands of values spread writes and storage evenly, and “my carts” queries name the customer, so they stay inside one partition.',
       b: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 66, minw: 540,
@@ -3144,7 +3146,7 @@ window.NCS.push({
     'New caches are Azure Managed Redis (clustered by default, Entra ID on). Azure Cache for Redis blocks new caches since 1 Oct 2026 and retires on 30 Sep 2028.'
   ],
   blocks: [
-    { k: 'dg', id: 'cache-aside', t: 'A cache miss vs a cache hit', seg: ['Cache miss', 'Cache hit'],
+    { k: 'dg', id: 'cache-aside', lead: true, t: 'A cache miss vs a cache hit', seg: ['Cache miss', 'Cache hit'],
       capB: '**Miss:** the product is not in Redis, so the API reads SQL (about 20 ms), stores the result in Redis for 5 minutes and answers.',
       capF: '**Hit:** the next request finds it in Redis and answers in about a millisecond, and the database never sees it. HybridCache even answers repeat hits from the app’s own memory.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
@@ -3224,7 +3226,7 @@ window.NCS.push({
     'Capacity is quota in **tokens per minute** (TPM) per deployment. Plan for 429s, and choose Global, Data Zone or regional deployment types for capacity and data residency.'
   ],
   blocks: [
-    { k: 'dg', id: 'ai-map', t: 'Resource, deployments and projects',
+    { k: 'dg', id: 'ai-map', lead: true, t: 'Resource, deployments and projects',
       cap: '**You call a deployment, not a model:** `ai-shop-prod` holds deployments that you name, each pointing at a model and version with its own quota. Projects add agents, evaluations and files on top of the same resource.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 560,
         nodes: [
@@ -3378,7 +3380,7 @@ window.NCS.push({
     'Every option delivers at least once: build consumers that can safely see the same message twice.'
   ],
   blocks: [
-    { k: 'dg', id: 'msg-map', t: 'Three services, three shapes',
+    { k: 'dg', id: 'msg-map', lead: true, t: 'Three services, three shapes',
       cap: '**Different jobs:** a queue hands each order to one worker; an event hub keeps a stream that several systems read at their own pace; Event Grid pushes a short notice to whoever subscribed.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 100, minw: 540,
         nodes: [
@@ -3458,7 +3460,7 @@ window.NCS.push({
     '**Sessions** keep order per key, **duplicate detection** drops resent messages, and **scheduled** messages arrive later.'
   ],
   blocks: [
-    { k: 'widget', id: 'sb-walk', w: 'walk', t: 'The life of one message', minw: 560,
+    { k: 'widget', id: 'sb-walk', lead: true, w: 'walk', t: 'The life of one message', minw: 560,
       actors: [{ l: 'Checkout', k: 'a' }, { l: 'orders queue', s: 'queue', k: 's' }, { l: 'Invoice worker', k: 'g' }, { l: 'Dead-letter queue', s: 'queue', k: 'b' }],
       steps: [
         { f: 0, t: 1, l: 'send OrderPlaced', x: 'The checkout sends a message with `MessageId` = the order id. Service Bus stores it durably before `SendMessageAsync` returns.' },
@@ -3589,7 +3591,7 @@ window.NCS.push({
     'Events stay for the retention period whether anyone read them or not. Kafka clients can connect as they are.'
   ],
   blocks: [
-    { k: 'dg', id: 'eh-model', t: 'One stream, many independent readers',
+    { k: 'dg', id: 'eh-model', lead: true, t: 'One stream, many independent readers',
       cap: '**Readers do not remove anything:** each consumer group reads every event at its own pace and saves its position in Blob Storage. Capture also writes the raw stream to files for later analysis.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 70, minw: 540,
         nodes: [
@@ -3674,7 +3676,7 @@ window.NCS.push({
     'Use the CloudEvents schema, and give subscriptions a dead-letter container for events that could not be delivered.'
   ],
   blocks: [
-    { k: 'dg', id: 'eg-flow', t: 'From a new blob to a thumbnail',
+    { k: 'dg', id: 'eg-flow', lead: true, t: 'From a new blob to a thumbnail',
       cap: '**Push with retries:** Storage publishes `BlobCreated` to its system topic, the subscription keeps only uploads, and Event Grid calls the function. Failed deliveries are retried and finally written to a dead-letter container.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 560,
         nodes: [
@@ -3748,7 +3750,7 @@ window.NCS.push({
     'For new instances choose a **v2 tier** (Basic v2, Standard v2, Premium v2); the AI gateway policies limit and measure LLM tokens.'
   ],
   blocks: [
-    { k: 'widget', id: 'apim-walk', w: 'walk', t: 'One call through the gateway', minw: 560,
+    { k: 'widget', id: 'apim-walk', lead: true, w: 'walk', t: 'One call through the gateway', minw: 560,
       actors: [{ l: 'Partner app', k: 'a' }, { l: 'APIM gateway', k: 's' }, { l: 'Entra ID', k: 'w' }, { l: 'ca-shop-api', k: 'g' }],
       steps: [
         { f: 0, t: 1, l: 'GET /orders/42, key + JWT', x: 'The partner calls `https://apim-shop-prod.azure-api.net/orders/42` with its subscription key (`Ocp-Apim-Subscription-Key`) and an Entra ID token.' },
@@ -3850,7 +3852,7 @@ window.NCS.push({
     'New VNets (API 2025-07-01 and later) have private subnets: VMs get no internet access until you add a NAT gateway or another explicit route.'
   ],
   blocks: [
-    { k: 'dg', id: 'net-pe', t: 'Public endpoint vs private endpoint', seg: ['Public endpoint', 'Private endpoint'],
+    { k: 'dg', id: 'net-pe', lead: true, t: 'Public endpoint vs private endpoint', seg: ['Public endpoint', 'Private endpoint'],
       capB: '**Public endpoint:** the server has a public IP; firewall rules decide who gets in, and one rule that is too wide opens it to everyone.',
       capF: '**Private endpoint:** the server gets a private IP (10.0.2.4) in your VNet. A private DNS zone makes `sql-shop-prod.database.windows.net` resolve to it inside the VNet, so connection strings stay the same. Public access is off.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 90, minw: 540,
@@ -3963,7 +3965,7 @@ window.NCS.push({
     'Build once and promote the same image through each environment; gate production with an environment approval.'
   ],
   blocks: [
-    { k: 'widget', id: 'cicd-walk', w: 'walk', t: 'How a GitHub job signs in to Azure without a secret', minw: 560,
+    { k: 'widget', id: 'cicd-walk', lead: true, w: 'walk', t: 'How a GitHub job signs in to Azure without a secret', minw: 560,
       actors: [{ l: 'GitHub job', k: 'a' }, { l: 'GitHub OIDC', k: 's' }, { l: 'Entra ID', k: 'w' }, { l: 'Azure', k: 'g' }],
       steps: [
         { f: 0, t: 1, l: 'ask for an OIDC token', x: '`id-token: write` lets the job request a token from GitHub. Its `sub` claim names the repository and context, such as `repo:NgTuanLoc/shop:environment:prod`.' },
@@ -4097,7 +4099,7 @@ window.NCS.push({
     'Alert on what users feel (error rate, latency, stuck messages), not on every CPU spike, and send it to an action group.'
   ],
   blocks: [
-    { k: 'dg', id: 'mon-flow', t: 'Where monitoring data comes from and goes',
+    { k: 'dg', id: 'mon-flow', lead: true, t: 'Where monitoring data comes from and goes',
       cap: '**Two stores:** metrics are numbers kept for 93 days with no setup; logs are records in a Log Analytics workspace, once you route them there. Alerts, dashboards and KQL queries read from both.',
       d: { type: 'flow', w: 680, cols: 3, rows: 4, ch: 64, minw: 560,
         nodes: [
@@ -4172,7 +4174,7 @@ window.NCS.push({
     'Add your own spans with `ActivitySource` and business numbers with `Meter`, and give each service a name so it appears on the application map.'
   ],
   blocks: [
-    { k: 'dg', id: 'appi-map', t: 'One trace across services',
+    { k: 'dg', id: 'appi-map', lead: true, t: 'One trace across services',
       cap: '**Every hop carries the trace:** the W3C `traceparent` header (or message property) travels from the browser through the API, SQL, the queue and the worker, so Application Insights joins them into one transaction and draws this map.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 96, minw: 540,
         nodes: [
@@ -4251,7 +4253,7 @@ window.NCS.push({
     '`summarize` with `count()`, `percentile()` and `bin()` answers most “how many, how slow, when” questions; `render timechart` draws them.'
   ],
   blocks: [
-    { k: 'dg', id: 'kql-pipe', t: 'Each step hands fewer rows to the next',
+    { k: 'dg', id: 'kql-pipe', lead: true, t: 'Each step hands fewer rows to the next',
       cap: '**Narrow first, then group:** time filter, then the condition, then `summarize`. The fewer rows reach the expensive steps, the faster the query.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 98, minw: 540,
         nodes: [
@@ -4336,7 +4338,7 @@ window.NCS.push({
     'Every call to another service needs a timeout and a retry with backoff; Azure SDKs retry by default, so tune them rather than adding loops.'
   ],
   blocks: [
-    { k: 'dg', id: 'rel-levels', t: 'Zone-redundant vs multi-region', seg: ['Zone-redundant', 'Multi-region'],
+    { k: 'dg', id: 'rel-levels', lead: true, t: 'Zone-redundant vs multi-region', seg: ['Zone-redundant', 'Multi-region'],
       capB: '**Zone-redundant:** copies run in three buildings of one region. If one zone fails, traffic moves to the others within seconds, with no data loss (RPO 0). It costs little extra and covers most outages.',
       capF: '**Multi-region:** a second region takes over when a whole region fails. Data is copied asynchronously, so the last seconds of writes can be lost (RPO above 0), and failover must be tested. Worth it when the business needs it.',
       b: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 66, minw: 540,
@@ -4430,7 +4432,7 @@ window.NCS.push({
     'The big savings: scale to zero or right-size, delete what is idle, commit to reservations or savings plans for steady 24/7 load, and use Dev/Test pricing outside production.'
   ],
   blocks: [
-    { k: 'dg', id: 'cost-flow', t: 'Where a bill usually comes from',
+    { k: 'dg', id: 'cost-flow', lead: true, t: 'Where a bill usually comes from',
       cap: '**Watch what runs while nobody uses it:** always-on compute is usually the biggest line; log ingestion and network extras are the usual surprises.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 82, minw: 540,
         nodes: [
@@ -4806,15 +4808,19 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

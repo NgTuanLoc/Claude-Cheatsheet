@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>Auth Workflows Cheatsheet</title>
 <meta name="claude:search" content="Auth Workflows Cheatsheet: an interactive quick reference to how web apps and APIs prove who is calling, from Basic auth, cookies and passkeys to JWTs, OAuth 2 with PKCE, OpenID Connect, single sign-on and SAML. You read one picture of an OAuth sign-in, see why each method fits its case, hover dotted words for plain definitions, step through flow diagrams and search cards of ASP.NET Core, TypeScript and raw HTTP code. A long page of cards with a sidebar, a Must know filter and light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1221,7 +1223,7 @@ window.NCS.push({
     'The app shows the **access token** to the API on every call.'
   ],
   blocks: [
-    { k: 'dg', id: 'big-flow', t: 'Signing in with OAuth, in 8 steps',
+    { k: 'dg', id: 'big-flow', lead: true, t: 'Signing in with OAuth, in 8 steps',
       cap: '**Dashed arrows travel through your browser**, in the address bar, where they can leak. Solid arrows are direct server calls; the secrets (the verifier and the client secret) only ever travel on those.',
       d: { type: 'seq', w: 680, minw: 560,
         actors: [{ l: 'You, in a browser', s: 'browser' }, { l: 'Shop app', k: 'a' }, { l: 'Login server', k: 's' }, { l: 'Orders API', k: 'g' }],
@@ -1278,7 +1280,7 @@ window.NCS.push({
     'Signed in does not mean allowed: check both, on every request.'
   ],
   blocks: [
-    { k: 'dg', id: 'core-checks', t: 'Two checks on every request',
+    { k: 'dg', id: 'core-checks', lead: true, t: 'Two checks on every request',
       cap: '**Two gates, two errors:** a missing or bad cookie or token stops at the first gate (401). A signed-in user without the right role, scope or ownership stops at the second (403).',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 520,
         nodes: [
@@ -1360,6 +1362,18 @@ window.NCS.push({
     '**OAuth 2** lets an app call an API for you; **OpenID Connect** signs you in; **SAML** is the older enterprise way to sign in.'
   ],
   blocks: [
+    { k: 'dg', id: 'terms-map', lead: true, t: 'Who is who, and what they send',
+      cap: '**The words on this page name four parties and what passes between them.** The tables below define each word, and the **See** column points to the section that draws it.',
+      d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 100, minw: 520,
+        alt: 'The user signs in to your app, the client; your app sends the user to the identity provider, the authorization server, and gets an ID token and an access token back; your app calls the API, the resource server, with the access token',
+        nodes: [
+          { id: 'user', x: 0, y: 0, w: 140, l: 'User', sub: 'the resource owner', s: 'pill' },
+          { id: 'app', x: 1, y: 0, w: 140, l: 'Your app', sub: 'the client, or relying party', k: 'a' },
+          { id: 'api', x: 2, y: 0, w: 140, l: 'API', sub: 'the resource server' },
+          { id: 'idp', x: 1, y: 1, w: 200, l: 'Identity provider (IdP)', sub: 'the authorization server: Entra ID, Okta', s: 'ext' }
+        ],
+        edges: [{ f: 'user', t: 'app', l: 'signs in', ly: -13 }, { f: 'app', t: 'api', l: 'access token', ly: -13, k: 'g' },
+          { f: 'app', t: 'idp', l: 'sign-in, then tokens', both: true, lx: 74, lw: 150 }] } },
     { k: 'table', id: 'terms-who', t: 'Who is involved',
       cols: ['Term', 'In plain words', 'See'],
       rows: [
@@ -1444,7 +1458,7 @@ window.NCS.push({
     'On a 401, read `WWW-Authenticate`: it says what went wrong.'
   ],
   blocks: [
-    { k: 'dg', id: 'http-challenge', t: 'The challenge and the retry',
+    { k: 'dg', id: 'http-challenge', lead: true, t: 'The challenge and the retry',
       cap: '**One round trip to learn the scheme:** a browser shows a login box when it sees `Basic` in a 401. API clients usually skip the first request and send the header straight away.',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Client', k: 'a' }, 'Server'],
         steps: [
@@ -1519,7 +1533,7 @@ window.NCS.push({
     'A program calling as itself: client credentials, a managed identity or an API key.'
   ],
   blocks: [
-    { k: 'dg', id: 'pick-tree', t: 'Which method? Follow the arrows',
+    { k: 'dg', id: 'pick-tree', lead: true, t: 'Which method? Follow the arrows',
       cap: '**Who is calling decides it:** people sign in through a browser (or a phone, for a TV); programs use client credentials or an API key. Each answer has its own section.',
       d: { type: 'flow', w: 680, cols: 3, rows: 5, ch: 64, minw: 560,
         nodes: [
@@ -1629,7 +1643,7 @@ window.NCS.push({
     'Say “email or password is wrong”, never which one, and slow down repeated tries.'
   ],
   blocks: [
-    { k: 'dg', id: 'pwd-store', t: 'Store a fingerprint, not the password', seg: ['Sign-up', 'Sign-in'],
+    { k: 'dg', id: 'pwd-store', lead: true, t: 'Store a fingerprint, not the password', seg: ['Sign-up', 'Sign-in'],
       capB: '**Sign-up:** the password is mixed with a random salt and run through a deliberately slow hash. Only the salt and the hash are stored.',
       capF: '**Sign-in:** the typed password is hashed the same way, with the stored salt, and the two hashes are compared. The database never holds a password.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 80, minw: 520,
@@ -1753,8 +1767,7 @@ window.NCS.push({
     'Browsers send cookies by themselves, so forms need CSRF protection.'
   ],
   blocks: [
-    { k: 'sub', t: 'The session' },
-    { k: 'widget', id: 'sess-walk', w: 'walk', t: 'Sign in once, then every request carries the cookie',
+    { k: 'widget', id: 'sess-walk', lead: true, w: 'walk', t: 'Sign in once, then every request carries the cookie',
       actors: [{ l: 'Browser', s: 'browser', k: 'a' }, 'App', { l: 'Session store', s: 'db' }],
       steps: [
         { f: 0, t: 1, l: 'POST /login (email, password)', x: 'The user sends the sign-in form. HTTPS encrypts the password on the way.' },
@@ -1767,6 +1780,7 @@ window.NCS.push({
         { f: 2, t: 1, l: 'alice, roles', d: true, x: 'Found: it is alice. No password again until the session ends.' },
         { f: 1, t: 0, l: '200 OK', d: true, k: 'g', x: 'Alice gets her orders. Signing out deletes the session, so the cookie stops working at once.' }
       ] },
+    { k: 'sub', t: 'The session' },
     { k: 'snip', id: 'sess-setcookie', t: 'A safe Set-Cookie line', code: `
 Set-Cookie: __Host-sid=8f1c0b6e4d2a9a7f; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=28800
 
@@ -1870,7 +1884,7 @@ window.NCS.push({
     'Codes can be phished; passkeys and security keys cannot.'
   ],
   blocks: [
-    { k: 'dg', id: 'mfa-totp', t: 'How an authenticator code is made',
+    { k: 'dg', id: 'mfa-totp', lead: true, t: 'How an authenticator code is made',
       cap: '**Phone and server compute the same code:** both know the secret and the time, so nothing is sent to the phone and it works offline.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 74, minw: 520,
         nodes: [
@@ -1935,7 +1949,7 @@ window.NCS.push({
     '.NET 10’s ASP.NET Core Identity supports passkeys out of the box.'
   ],
   blocks: [
-    { k: 'dg', id: 'pk-ceremony', t: 'Register a passkey, then sign in with it', seg: ['Register', 'Sign in'],
+    { k: 'dg', id: 'pk-ceremony', lead: true, t: 'Register a passkey, then sign in with it', seg: ['Register', 'Sign in'],
       capB: '**Registration:** the server sends a random challenge; the device makes a new key pair for this RP ID and returns the public key, which the server stores against the user.',
       capF: '**Sign-in:** the device signs a new challenge with the private key, and the server checks it with the stored public key. No shared secret ever crosses the network.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Server', k: 'a' }, { l: 'Browser', s: 'browser' }, { l: 'Authenticator', k: 's' }],
@@ -2032,7 +2046,7 @@ window.NCS.push({
     'APIs get the IdP’s public keys from its **JWKS** address.'
   ],
   blocks: [
-    { k: 'dg', id: 'jwt-life', t: 'Signed by one, checked by many',
+    { k: 'dg', id: 'jwt-life', lead: true, t: 'Signed by one, checked by many',
       cap: '**Two keys:** the IdP signs each token with its private key; any API checks it with the matching public key, which the IdP publishes. No call to the IdP per request.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 520,
         nodes: [
@@ -2157,7 +2171,7 @@ window.NCS.push({
     'Allow two keys per client, so you can swap without downtime.'
   ],
   blocks: [
-    { k: 'dg', id: 'key-flow', t: 'One request with an API key',
+    { k: 'dg', id: 'key-flow', lead: true, t: 'One request with an API key',
       cap: '**The API keeps only hashes:** it hashes the key it receives and looks that up, so a leaked database holds no working keys.',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Partner script', k: 'a' }, { l: 'Your API', k: 'g' }, { l: 'Key table', s: 'db' }],
         steps: [
@@ -2244,7 +2258,7 @@ window.NCS.push({
     'Use the sender’s SDK when it has one.'
   ],
   blocks: [
-    { k: 'dg', id: 'sig-flow', t: 'How a signed webhook travels',
+    { k: 'dg', id: 'sig-flow', lead: true, t: 'How a signed webhook travels',
       cap: '**Both sides compute the same HMAC:** only someone with the secret can produce it, and the timestamp stops an old, captured request from being replayed.',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Sender (e.g. Stripe)', k: 's' }, { l: 'Your endpoint', k: 'a' }],
         steps: [
@@ -2308,7 +2322,7 @@ window.NCS.push({
     'OAuth is about reaching APIs. Signing users in is OpenID Connect.'
   ],
   blocks: [
-    { k: 'dg', id: 'oauth-roles', t: 'Four roles',
+    { k: 'dg', id: 'oauth-roles', lead: true, t: 'Four roles',
       cap: '**Who does what:** the user approves at the authorization server, the client receives a token, and the API trusts tokens signed by that server. The client never sees the password.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 96, minw: 520,
         nodes: [
@@ -2401,8 +2415,7 @@ window.NCS.push({
     'Tokens never travel in the URL: only in the direct token call.'
   ],
   blocks: [
-    { k: 'sub', t: 'The flow' },
-    { k: 'widget', id: 'code-walk', w: 'walk', t: 'Authorization code + PKCE, step by step', minw: 560,
+    { k: 'widget', id: 'code-walk', lead: true, w: 'walk', t: 'Authorization code + PKCE, step by step', minw: 560,
       actors: [{ l: 'Browser', s: 'browser' }, { l: 'App', k: 'a' }, { l: 'Auth server', k: 's' }, { l: 'API', k: 'g' }],
       steps: [
         { f: 0, t: 1, l: 'click “Sign in”', x: 'The user clicks **Sign in** in your app.' },
@@ -2418,6 +2431,7 @@ window.NCS.push({
         { f: 2, t: 1, l: 'access, refresh and ID tokens', d: true, k: 'g', x: 'Only then does it return the tokens.' },
         { f: 1, t: 3, l: 'GET /orders, Bearer access token', x: 'The app calls the API with the access token in the `Authorization` header.' }
       ] },
+    { k: 'sub', t: 'The flow' },
     { k: 'snip', id: 'code-authorize', t: 'Step 1: the authorize request', code: `
 GET /authorize?response_type=code                             # send back a one-time code
   &client_id=shop-web                                         # which app is asking: public, like a username
@@ -2532,7 +2546,7 @@ window.NCS.push({
     'Revoke the refresh token at sign-out.'
   ],
   blocks: [
-    { k: 'dg', id: 'tok-three', t: 'Where each token goes',
+    { k: 'dg', id: 'tok-three', lead: true, t: 'Where each token goes',
       cap: '**One destination each:** the access token goes to APIs, the refresh token only back to the authorization server, and the ID token never leaves your app.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 520,
         nodes: [
@@ -2645,7 +2659,7 @@ window.NCS.push({
     'Never keep tokens in localStorage.'
   ],
   blocks: [
-    { k: 'dg', id: 'spa-bff', t: 'Tokens in the browser, or behind a BFF', seg: ['Tokens in the SPA', 'BFF'],
+    { k: 'dg', id: 'spa-bff', lead: true, t: 'Tokens in the browser, or behind a BFF', seg: ['Tokens in the SPA', 'BFF'],
       capB: '**Tokens in the SPA:** the browser talks to the auth server and the API directly. Any script that runs on the page can read the tokens and use them from anywhere.',
       capF: '**BFF:** the browser holds only an HttpOnly cookie. An injected script can still make calls while the page is open, but it cannot copy the tokens out.',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 106, minw: 520,
@@ -2751,7 +2765,7 @@ window.NCS.push({
     'The device flow keeps polling until the user finishes on their phone.'
   ],
   blocks: [
-    { k: 'widget', id: 'native-walk', w: 'walk', t: 'The device code flow, step by step',
+    { k: 'widget', id: 'native-walk', lead: true, w: 'walk', t: 'The device code flow, step by step',
       actors: [{ l: 'TV or CLI', k: 'a' }, { l: 'Auth server', k: 's' }, { l: 'Phone', s: 'browser' }],
       steps: [
         { f: 0, t: 1, l: 'POST /devicecode (client_id, scope)', x: 'The TV asks the auth server to start a sign-in.' },
@@ -2817,8 +2831,7 @@ window.NCS.push({
     'Calling another API for the user? Exchange the token (**on-behalf-of**); never forward it.'
   ],
   blocks: [
-    { k: 'sub', t: 'Client credentials' },
-    { k: 'dg', id: 's2s-flow', t: 'Client credentials: no user, no browser',
+    { k: 'dg', id: 's2s-flow', lead: true, t: 'Client credentials: no user, no browser',
       cap: '**The service signs in as itself:** it asks for a token with its own credentials, caches it, and asks again when it expires. There is no refresh token.',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Your service', k: 'a' }, { l: 'Auth server', k: 's' }, { l: 'Orders API', k: 'g' }],
         steps: [
@@ -2830,6 +2843,7 @@ window.NCS.push({
           { div: 'about an hour later' },
           { f: 0, t: 1, l: 'POST /token again' }
         ] } },
+    { k: 'sub', t: 'Client credentials' },
     { k: 'snip', id: 's2s-cc', t: 'The client credentials request', code: `
 POST /token HTTP/1.1
 Host: login.shop.example
@@ -2955,7 +2969,7 @@ window.NCS.push({
     'Everything the app needs is listed at `/.well-known/openid-configuration`.'
   ],
   blocks: [
-    { k: 'widget', id: 'oidc-walk', w: 'walk', t: 'Signing in with OpenID Connect, step by step',
+    { k: 'widget', id: 'oidc-walk', lead: true, w: 'walk', t: 'Signing in with OpenID Connect, step by step',
       actors: [{ l: 'Browser', s: 'browser' }, { l: 'Web app', k: 'a' }, { l: 'IdP', k: 's' }],
       steps: [
         { f: 0, t: 1, l: 'GET /orders (not signed in)', x: 'Someone opens a protected page without a session cookie.' },
@@ -3028,7 +3042,7 @@ window.NCS.push({
     'Back-channel logout lets the IdP tell your other apps.'
   ],
   blocks: [
-    { k: 'dg', id: 'sso-two', t: 'The first app asks, the second does not', seg: ['First app', 'Second app'],
+    { k: 'dg', id: 'sso-two', lead: true, t: 'The first app asks, the second does not', seg: ['First app', 'Second app'],
       capB: '**First app:** there is no IdP session yet, so the user signs in. The IdP sets its own session cookie, on its own domain.',
       capF: '**Second app:** the browser sends the IdP cookie, the IdP recognises the user and returns a code at once. Two redirects and no typing: that is SSO.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Browser', s: 'browser' }, { l: 'Shop app', k: 'a' }, { l: 'IdP', k: 's' }],
@@ -3123,7 +3137,7 @@ window.NCS.push({
     'SAML signs users in; it gives you no tokens for APIs.'
   ],
   blocks: [
-    { k: 'dg', id: 'saml-sp', t: 'SP-initiated or IdP-initiated', seg: ['SP-initiated', 'IdP-initiated'],
+    { k: 'dg', id: 'saml-sp', lead: true, t: 'SP-initiated or IdP-initiated', seg: ['SP-initiated', 'IdP-initiated'],
       capB: '**SP-initiated:** your app starts with an `AuthnRequest`, and the response must answer that request (`InResponseTo`). Prefer this flow.',
       capF: '**IdP-initiated:** the user starts from the company portal and an unrequested response arrives. Nothing ties it to a request, so it is easier to replay: accept it only if you must, with strict checks.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Browser', s: 'browser' }, { l: 'Your app (SP)', k: 'a' }, { l: 'Company IdP', k: 's' }],
@@ -3196,7 +3210,7 @@ window.NCS.push({
     'SCIM disables a leaver’s account the day IT does.'
   ],
   blocks: [
-    { k: 'dg', id: 'ent-map', t: 'Two links to the company directory',
+    { k: 'dg', id: 'ent-map', lead: true, t: 'Two links to the company directory',
       cap: '**Sign-in and the user list:** sign-in (OIDC, SAML, or Kerberos on a Windows network) says who the user is; SCIM keeps your user list in step, so leavers lose access the day IT disables them.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 520,
         nodes: [
@@ -3281,7 +3295,7 @@ window.NCS.push({
     'Middleware order: CORS, then authentication, then authorization.'
   ],
   blocks: [
-    { k: 'dg', id: 'dbg-map', t: 'Read the status first',
+    { k: 'dg', id: 'dbg-map', lead: true, t: 'Read the status first',
       cap: '**Two different trails:** a 401 means the token failed a check on the top row, in that order; a 403 means it passed them all and a rule on the bottom row said no.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 80, minw: 560,
         nodes: [
@@ -3382,6 +3396,20 @@ window.NCS.push({
     'Protocol tricks: PKCE, `state`, exact redirect URIs.'
   ],
   blocks: [
+    { k: 'dg', id: 'atk-map', lead: true, t: 'Three kinds of attack, three defences',
+      cap: '**Most breaches come from these three.** The table below lists each attack with its standard defence and the section that shows it.',
+      d: { type: 'flow', w: 680, cols: 2, rows: 3, ch: 74, minw: 520,
+        alt: 'Leaked passwords and phishing are stopped by breach checks, rate limits, MFA and passkeys; stolen tokens by short lifetimes and keeping tokens out of URLs and localStorage; protocol tricks by PKCE, state and exact redirect URIs',
+        nodes: [
+          { id: 'a1', x: 0, y: 0, w: 230, l: 'Leaked passwords, phishing', sub: 'tried at scale, or typed into a fake page', k: 'b' },
+          { id: 'a2', x: 0, y: 1, w: 230, l: 'Stolen tokens', sub: 'replayed after XSS or malware', k: 'b' },
+          { id: 'a3', x: 0, y: 2, w: 230, l: 'Protocol tricks', sub: 'stolen codes, open redirects', k: 'b' },
+          { id: 'd1', x: 1, y: 0, w: 250, l: 'Breach checks, rate limits', sub: 'then MFA, best of all passkeys', k: 'g' },
+          { id: 'd2', x: 1, y: 1, w: 250, l: 'Short lifetimes', sub: 'no tokens in URLs or localStorage', k: 'g' },
+          { id: 'd3', x: 1, y: 2, w: 250, l: 'PKCE, state', sub: 'and exact redirect URIs', k: 'g' }
+        ],
+        edges: [{ f: 'a1', t: 'd1', l: 'stopped by' }, { f: 'a2', t: 'd2', l: 'stopped by' }, { f: 'a3', t: 'd3', l: 'stopped by' }],
+        groups: [{ n: ['a1', 'a2', 'a3'], l: 'attack', k: 'b' }, { n: ['d1', 'd2', 'd3'], l: 'defence', k: 'g' }] } },
     { k: 'table', id: 'atk-table', t: 'Attacks and defences at a glance',
       cols: ['Attack', 'What happens', 'Defence', 'See'],
       rows: [
@@ -3440,7 +3468,7 @@ window.NCS.push({
     'Test the failures: no token, wrong audience, missing scope, someone else’s data.'
   ],
   blocks: [
-    { k: 'dg', id: 'test-flow', t: 'Only the sign-in is fake',
+    { k: 'dg', id: 'test-flow', lead: true, t: 'Only the sign-in is fake',
       cap: '**Real rules, fake user:** the test says who it is in a header, the test handler turns that into a signed-in user, and your real policies decide 200, 401 or 403.',
       d: { type: 'flow', w: 680, cols: 4, rows: 1, ch: 100, minw: 520,
         nodes: [
@@ -3861,9 +3889,9 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   ];
 
   /* Cards shown at each depth; a card in neither list shows only with Everything. */
-  var MUST = ('big-flow big-steps big-words core-checks core-vs http-challenge pick-tree pick-why pwd-store sess-walk sess-setcookie ' +
+  var MUST = ('big-flow big-steps big-words core-checks core-vs terms-map http-challenge pick-tree pick-why pwd-store sess-walk sess-setcookie ' +
     'mfa-totp pk-ceremony jwt-life jwt-decode jwt-check key-flow sig-flow oauth-roles oauth-clients code-walk code-authorize ' +
-    'code-token tok-three spa-bff native-walk s2s-flow oidc-walk sso-two saml-sp ent-map dbg-map atk-table test-flow').split(' ');
+    'code-token tok-three spa-bff native-walk s2s-flow oidc-walk sso-two saml-sp ent-map dbg-map atk-map atk-table test-flow').split(' ');
   var COMMON = ('core-one-request core-authz terms-who terms-tok terms-flow terms-sec http-basic http-401-403 http-url ' +
     'pick-method pick-compare pick-learn pwd-hash pwd-enum sess-aspnet sess-store sess-csrf sess-logout mfa-factors pk-phish ' +
     'jwt-anatomy jwt-claims jwt-aspnet jwt-decode-gb key-frontend key-vs sig-verify oauth-grant oauth-scopes oauth-redirect ' +
@@ -4337,15 +4365,19 @@ grant_type=client_credentials&client_id=billing-worker&scope=api%3A%2F%2Forders%
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

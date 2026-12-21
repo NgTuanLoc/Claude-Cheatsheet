@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>Claude Code Cheatsheet</title>
 <meta name="claude:search" content="The Claude Code Cheatsheet: everyday use of Anthropic's coding agent in the terminal, the IDE and CI. It covers asking and steering, sessions and context, setting up a repo with CLAUDE.md, permissions and settings, extending it with skills, subagents, hooks and MCP, and running it in scripts and GitHub Actions. Every section opens with a picture, flows step through one action at a time, and a glossary explains each term; a long page with search and light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1190,7 +1192,7 @@ window.NCS.push({
     'All Claude can see is its **context window**. Keep it lean and Claude stays sharp.'
   ],
   blocks: [
-    { k: 'widget', id: 'core-turn', w: 'walk', t: 'One turn, step by step', minw: 560,
+    { k: 'widget', id: 'core-turn', lead: true, w: 'walk', t: 'One turn, step by step', minw: 560,
       actors: [{ l: 'You', k: 'a' }, { l: 'Claude Code' }, { l: 'Claude', k: 's' }, { l: 'Your project', s: 'db' }],
       steps: [
         { f: 0, t: 1, l: 'fix the failing refund test', x: 'You send a prompt. That starts a **turn**, and Claude Code saves a **checkpoint** of your files so you can rewind it later.' },
@@ -1248,7 +1250,7 @@ window.NCS.push({
     '**CLAUDE.md** and **skills** are advice Claude follows; **permissions** and **hooks** are enforced.'
   ],
   blocks: [
-    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+    { k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Three layers:** what Claude sees, what it does, and what you control. The checks in the bottom row hold whatever Claude decides.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 92, minw: 540,
         nodes: [
@@ -1329,7 +1331,7 @@ window.NCS.push({
     '`claude doctor` checks the install and your settings files without starting a session.'
   ],
   blocks: [
-    { k: 'dg', id: 'inst-path', t: 'Install once, sign in once',
+    { k: 'dg', id: 'inst-path', lead: true, t: 'Install once, sign in once',
       cap: '**Many ways in, one program:** every installer gives you the same `claude` command. Run it in a new terminal and sign in once.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 80, minw: 540,
         nodes: [
@@ -1390,7 +1392,7 @@ window.NCS.push({
     'Type while Claude works: your message waits and is read at its next step.'
   ],
   blocks: [
-    { k: 'dg', id: 'keys-map', t: 'The first character decides',
+    { k: 'dg', id: 'keys-map', lead: true, t: 'The first character decides',
       cap: '**One box, four kinds of line:** a command, your own shell command, a file for Claude to read, or a prompt that starts a turn. `Esc` stops a turn at any time.',
       d: { type: 'flow', w: 680, cols: 4, rows: 4, ch: 62, minw: 540,
         nodes: [
@@ -1469,7 +1471,7 @@ window.NCS.push({
     'Corrected it twice and it is still wrong? `/clear` and write a better first prompt.'
   ],
   blocks: [
-    { k: 'dg', id: 'prompt-loop', t: 'Who closes the loop', seg: ['No check', 'With a check'],
+    { k: 'dg', id: 'prompt-loop', lead: true, t: 'Who closes the loop', seg: ['No check', 'With a check'],
       capB: '**No check:** Claude stops when the code *looks* right. You run it, find the bug, explain it, and become the test runner yourself.',
       capF: '**With a check:** Claude runs the tests, reads the failure, fixes it, and stops only when they pass. You review a result, not a guess.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -1550,7 +1552,7 @@ window.NCS.push({
     'Skip the plan when you could describe the whole change in one sentence.'
   ],
   blocks: [
-    { k: 'dg', id: 'plan-map', t: 'Look first, then build',
+    { k: 'dg', id: 'plan-map', lead: true, t: 'Look first, then build',
       cap: '**Edits wait for your yes:** in plan mode Claude only reads and plans. A plan is cheap to change; forty edits are not.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
         nodes: [
@@ -1608,7 +1610,7 @@ window.NCS.push({
     'A command works only at the start of a message; the rest of the line is its input.'
   ],
   blocks: [
-    { k: 'dg', id: 'cmd-day', t: 'A task, in commands',
+    { k: 'dg', id: 'cmd-day', lead: true, t: 'A task, in commands',
       cap: '**One loop per task:** start clean, check the change before you commit, then `/clear` for the next task. `/rewind` undoes a bad turn at any point.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 92, minw: 540,
         nodes: [
@@ -1675,7 +1677,7 @@ window.NCS.push({
     'After compaction, CLAUDE.md, auto memory and the plan reload; details said only in chat may be lost.'
   ],
   blocks: [
-    { k: 'dg', id: 'ctx-fill', t: 'One long session, or one session per task', seg: ['One long session', 'Clear between tasks'],
+    { k: 'dg', id: 'ctx-fill', lead: true, t: 'One long session, or one session per task', seg: ['One long session', 'Clear between tasks'],
       capB: '**One long session:** tasks A, B and C (three to six prompts each) in one conversation. The window keeps climbing until auto-compaction summarises it, and details from the first task crowd the third.',
       capF: '**Clear between tasks:** the same prompts, but `/clear` at the start of each new task empties the window, so each task starts with only what it needs, and costs less per message.',
       b: { type: 'chart', w: 680, h: 210, x: ['A1', 'A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6'], ymax: 100, yu: '%',
@@ -1727,7 +1729,7 @@ window.NCS.push({
     'Shell commands (`rm`, `mv`, `sed -i`, scripts) are not tracked: commit before risky work.'
   ],
   blocks: [
-    { k: 'dg', id: 'rew-what', t: 'What a rewind can put back', seg: ['Claude’s edits', 'Shell commands'],
+    { k: 'dg', id: 'rew-what', lead: true, t: 'What a rewind can put back', seg: ['Claude’s edits', 'Shell commands'],
       capB: '**Edits are tracked:** before each prompt, Claude Code snapshots the files its edit tools change, so *Restore code* puts them back exactly.',
       capF: '**Shell changes are not:** files deleted, moved or rewritten by `rm`, `mv`, `sed -i` or a script stay as they are after a rewind. Commit first, or undo with git.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 82, minw: 540,
@@ -1787,7 +1789,7 @@ window.NCS.push({
     '`/clear` starts a new session; the old one stays saved, ready for `/resume`.'
   ],
   blocks: [
-    { k: 'dg', id: 'sess-life', t: 'One workstream, several sittings',
+    { k: 'dg', id: 'sess-life', lead: true, t: 'One workstream, several sittings',
       cap: '**Saved as you go:** a named session survives closing the terminal. Resume it by name, and branch it to try a risky idea while the original stays exactly as it was.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
         nodes: [
@@ -1831,7 +1833,7 @@ window.NCS.push({
     '`/usage` shows what the session cost and how much of your plan’s limits you have used.'
   ],
   blocks: [
-    { k: 'dg', id: 'model-dials', t: 'Two dials: model and effort',
+    { k: 'dg', id: 'model-dials', lead: true, t: 'Two dials: model and effort',
       cap: '**Which brain, and how long it thinks:** further right handles harder problems, but is slower and uses more tokens. `ultrathink` turns effort up for one turn.',
       d: { type: 'flow', w: 680, cols: 5, rows: 2, ch: 92, minw: 540,
         nodes: [
@@ -1905,8 +1907,7 @@ window.NCS.push({
     'Something must never happen? Use a permission rule or a hook, not CLAUDE.md.'
   ],
   blocks: [
-    { k: 'sub', t: 'CLAUDE.md' },
-    { k: 'dg', id: 'mem-load', t: 'Which files load, and when',
+    { k: 'dg', id: 'mem-load', lead: true, t: 'Which files load, and when',
       cap: '**They all add up:** every CLAUDE.md found is loaded, broadest first, so the project file comes after your personal one. One in a subfolder joins when Claude works there.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
@@ -1918,6 +1919,7 @@ window.NCS.push({
           { id: 'sub', x: 3, y: 1, w: 132, l: 'A subfolder', sub: 'api/CLAUDE.md, once Claude works there', s: 'ext' }
         ],
         edges: [{ f: 'org', t: 'ses' }, { f: 'usr', t: 'ses' }, { f: 'prj', t: 'ses' }, { f: 'loc', t: 'ses' }, { f: 'sub', t: 'ses', d: true, l: 'later', ly: -11 }] } },
+    { k: 'sub', t: 'CLAUDE.md' },
     { k: 'snip', id: 'mem-file', t: 'A good CLAUDE.md is short and specific', lang: 'md', code: `
 # Shop
 React + TypeScript web app in \`web/\`, .NET 10 API in \`api/\`.
@@ -2005,7 +2007,7 @@ window.NCS.push({
     '**bypassPermissions** skips every check: use it only inside a throwaway container or VM.'
   ],
   blocks: [
-    { k: 'dg', id: 'mode-flow', t: 'Who approves a call that no rule covers', seg: ['Manual', 'Auto'],
+    { k: 'dg', id: 'mode-flow', lead: true, t: 'Who approves a call that no rule covers', seg: ['Manual', 'Auto'],
       capB: '**Manual:** anything no allow rule covers waits for you. Safe, but after the tenth prompt you stop reading them.',
       capF: '**Auto:** a classifier model checks each action against what you asked for. Routine work runs; risky actions such as a force-push or `curl | bash` are blocked, and Claude tries another way.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -2082,7 +2084,7 @@ window.NCS.push({
     'Compound commands are split: each part of `a && b` must be allowed on its own.'
   ],
   blocks: [
-    { k: 'dg', id: 'perm-order', t: 'Which rule wins',
+    { k: 'dg', id: 'perm-order', lead: true, t: 'Which rule wins',
       cap: '**Deny first, then ask, then allow:** the first match decides, so no allow rule beats a deny. When nothing matches, the permission mode decides.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
         nodes: [
@@ -2174,7 +2176,7 @@ window.NCS.push({
     'Settings files are strict JSON: no comments, no trailing commas. `/status` shows which ones loaded.'
   ],
   blocks: [
-    { k: 'dg', id: 'set-layers', t: 'Which value wins',
+    { k: 'dg', id: 'set-layers', lead: true, t: 'Which value wins',
       cap: '**Specific beats general:** local beats project, project beats user. Flags win for one launch, your organization’s managed policy beats everything, and lists such as `permissions.allow` are combined.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
@@ -2253,7 +2255,7 @@ window.NCS.push({
     '**MCP servers** connect outside systems; **plugins** package all of these to share.'
   ],
   blocks: [
-    { k: 'dg', id: 'ext-enforce', t: 'Advice or enforcement', seg: ['CLAUDE.md says no', 'A hook says no'],
+    { k: 'dg', id: 'ext-enforce', lead: true, t: 'Advice or enforcement', seg: ['CLAUDE.md says no', 'A hook says no'],
       capB: '**Advice:** “never edit `.env`” in CLAUDE.md is read by Claude, which usually follows it. Usually is not always: a long session or a confusing task can still end in that edit.',
       capF: '**Enforcement:** a PreToolUse hook (or a deny rule) is checked by Claude Code on every call, so the edit is blocked before it happens, and Claude is told why.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -2319,7 +2321,7 @@ window.NCS.push({
     '`disable-model-invocation: true` for anything with side effects, so only you can start it.'
   ],
   blocks: [
-    { k: 'dg', id: 'skill-load', t: 'How a skill loads', seg: ['At session start', 'When it is used'],
+    { k: 'dg', id: 'skill-load', lead: true, t: 'How a skill loads', seg: ['At session start', 'When it is used'],
       capB: '**At start:** Claude sees only each skill’s name and description, a line or two each. That is how a project can have many skills without filling the context.',
       capF: '**When used:** you type `/ship`, or Claude matches a task to the description. The whole `SKILL.md` loads, with the output of its `!` command lines; extra files load only if Claude needs them.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -2399,7 +2401,7 @@ window.NCS.push({
     'Name it in your prompt (“use the reviewer subagent”), or `@`-mention it to be sure it runs.'
   ],
   blocks: [
-    { k: 'dg', id: 'agent-ctx', t: 'Where the reading happens', seg: ['Do it in the main chat', 'Hand it to a subagent'],
+    { k: 'dg', id: 'agent-ctx', lead: true, t: 'Where the reading happens', seg: ['Do it in the main chat', 'Hand it to a subagent'],
       capB: '**In the main chat:** forty file reads land in your context window. The answer is there, but so is everything Claude read on the way.',
       capF: '**With a subagent:** the forty reads happen in the subagent’s own window. Your conversation gets a short summary and stays lean for the real work.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
@@ -2469,7 +2471,7 @@ window.NCS.push({
     'Exit 0 lets things go on as normal: it does not approve anything by itself.'
   ],
   blocks: [
-    { k: 'dg', id: 'hook-flow', t: 'A PreToolUse hook at work', seg: ['Exit 0: carry on', 'Exit 2: block'],
+    { k: 'dg', id: 'hook-flow', lead: true, t: 'A PreToolUse hook at work', seg: ['Exit 0: carry on', 'Exit 2: block'],
       capB: '**Exit 0:** the hook has no objection, the normal permission checks run, the edit happens, and a PostToolUse hook formats the file.',
       capF: '**Exit 2:** Claude Code cancels the call. Whatever the hook wrote to stderr goes to Claude as the reason, so it can take another route.',
       b: { type: 'seq', w: 680, minw: 540, actors: [{ l: 'Claude', k: 's' }, 'Claude Code', { l: 'Hook script', k: 'w' }, { l: 'Files', s: 'db' }],
@@ -2565,7 +2567,7 @@ window.NCS.push({
     '`/mcp` shows each server’s status and signs you in; tool names look like `mcp__github__create_issue`.'
   ],
   blocks: [
-    { k: 'widget', id: 'mcp-walk', w: 'walk', t: 'One MCP call, step by step', minw: 560,
+    { k: 'widget', id: 'mcp-walk', lead: true, w: 'walk', t: 'One MCP call, step by step', minw: 560,
       actors: [{ l: 'You', k: 'a' }, { l: 'Claude Code' }, { l: 'Claude', k: 's' }, { l: 'GitHub MCP server', k: 'w' }],
       steps: [
         { f: 0, t: 1, l: 'sum up the review comments on PR 482', x: 'You ask for something that lives in another system: here, the comments on a GitHub pull request.' },
@@ -2641,7 +2643,7 @@ window.NCS.push({
     'Plugin skills are namespaced, such as `/commit-commands:commit`, so plugins never clash.'
   ],
   blocks: [
-    { k: 'dg', id: 'plug-parts', t: 'What a plugin carries',
+    { k: 'dg', id: 'plug-parts', lead: true, t: 'What a plugin carries',
       cap: '**One install, many parts:** a marketplace lists plugins; installing one adds its skills, subagents, hooks and MCP servers at the scope you pick.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
         nodes: [
@@ -2682,7 +2684,7 @@ window.NCS.push({
     'In CI, add `--bare` so nobody’s hooks, plugins or CLAUDE.md can change the run.'
   ],
   blocks: [
-    { k: 'dg', id: 'head-pipe', t: 'A filter like any other',
+    { k: 'dg', id: 'head-pipe', lead: true, t: 'A filter like any other',
       cap: '**Text in, answer out:** stdin and the prompt go in, the answer comes out on stdout, and the exit code tells your script whether the run worked. Piped input is capped at 10 MB.',
       d: { type: 'flow', w: 680, cols: 4, rows: 1, ch: 92, minw: 540,
         nodes: [
@@ -2745,7 +2747,7 @@ window.NCS.push({
     'Without a `prompt` input it waits for `@claude`; with one, it runs on its own.'
   ],
   blocks: [
-    { k: 'widget', id: 'ci-walk', w: 'walk', t: 'From a comment to a commit', minw: 560,
+    { k: 'widget', id: 'ci-walk', lead: true, w: 'walk', t: 'From a comment to a commit', minw: 560,
       actors: [{ l: 'You', k: 'a' }, { l: 'GitHub' }, { l: 'Actions runner', k: 's' }, { l: 'Claude', k: 's' }],
       steps: [
         { f: 0, t: 1, l: '“@claude fix the TypeError in the cart”', x: 'You mention `@claude` in a pull request comment. Only people with write access to the repo can start a run.' },
@@ -2834,7 +2836,7 @@ window.NCS.push({
     'A fresh session reviews better than the one that wrote the code.'
   ],
   blocks: [
-    { k: 'dg', id: 'par-tree', t: 'Two sessions, one repo', seg: ['Same folder', 'One worktree each'],
+    { k: 'dg', id: 'par-tree', lead: true, t: 'Two sessions, one repo', seg: ['Same folder', 'One worktree each'],
       capB: '**Same folder:** both sessions edit the same files. One rewrites `Cart.tsx` while the other is halfway through changing it, and the tests stop meaning anything.',
       capF: '**One worktree each:** each session has its own folder and branch, sharing the same git history. Nothing collides; you merge the branches when they are done.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -2903,7 +2905,7 @@ window.NCS.push({
     '`claude --safe-mode` starts with every customization off, to find the one that breaks things.'
   ],
   blocks: [
-    { k: 'dg', id: 'dbg-map', t: 'Find the layer, then check it',
+    { k: 'dg', id: 'dbg-map', lead: true, t: 'Find the layer, then check it',
       cap: '**Five places to look:** find the layer, then run its command to see what actually loaded.',
       d: { type: 'flow', w: 680, cols: 4, rows: 5, ch: 60, minw: 540,
         nodes: [
@@ -3294,15 +3296,19 @@ claude plugin disable commit-commands@claude-plugins-official`,
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

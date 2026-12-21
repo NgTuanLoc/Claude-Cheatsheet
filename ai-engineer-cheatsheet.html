@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>AI Engineer Cheatsheet</title>
 <meta name="claude:search" content="The AI Engineer Cheatsheet: everyday AI engineering in Python with the Claude API, from the first request to prompting, RAG, tools and agents, MCP, evals and production. It opens with a whole support assistant in one annotated file; every section opens with a picture, flows step through one request at a time, and a cost calculator prices a feature. A long reference page with search, a glossary and light and dark themes; also an LLM app development guide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1213,7 +1215,7 @@ window.NCS.push({
     'The API is **stateless**: it remembers nothing, so your code keeps the history and sends it again.'
   ],
   blocks: [
-    { k: 'dg', id: 'core-flow', t: 'One request, end to end',
+    { k: 'dg', id: 'core-flow', lead: true, t: 'One request, end to end',
       cap: '**Ask, build, send, read:** your app turns a question into a request, the model replies with content blocks, and your app saves the turn and shows the answer.',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'User', s: 'browser' }, { l: 'Your app', k: 'a' }, { l: 'Claude API' }],
         steps: [
@@ -1308,7 +1310,7 @@ window.NCS.push({
     '**Tool**: a function the model may ask you to run. **Agent**: a model calling tools in a loop.'
   ],
   blocks: [
-    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+    { k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Three layers:** the model and its limits, the prompts and data you feed it, and the actions and checks around it. Each box is a section on this page.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 92, minw: 540,
         nodes: [
@@ -1393,7 +1395,7 @@ window.NCS.push({
     '`max_tokens` caps the output (thinking included); the 1M **context window** holds input and output together.'
   ],
   blocks: [
-    { k: 'dg', id: 'tok-window', t: 'What fills the context window',
+    { k: 'dg', id: 'tok-window', lead: true, t: 'What fills the context window',
       cap: '**All of it counts, every time:** each request pays for its whole input again. Caching makes repeats cheaper, but they still take room in the window.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
         nodes: [
@@ -1492,7 +1494,7 @@ window.NCS.push({
     '**Effort** is a second dial on the same model: lower it for speed and cost, raise it for hard tasks.'
   ],
   blocks: [
-    { k: 'dg', id: 'model-ladder', t: 'Four tiers, four kinds of job',
+    { k: 'dg', id: 'model-ladder', lead: true, t: 'Four tiers, four kinds of job',
       cap: '**Cheapest model that passes:** each step up costs 2× to 20× more per token. Prices are input / output per million tokens.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
@@ -1593,7 +1595,7 @@ window.NCS.push({
     'SDK 2.x speaks API version **2026-10-21**: no `temperature`, `top_p` or `top_k`. Current models also reject assistant prefill.'
   ],
   blocks: [
-    { k: 'dg', id: 'api-stateless', t: 'The API remembers nothing',
+    { k: 'dg', id: 'api-stateless', lead: true, t: 'The API remembers nothing',
       cap: '**Stateless:** the second request carries the first turn again. Your app stores the turns; that is also why long chats cost more (see **TOK**).',
       d: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'Your app', k: 'a' }, { l: 'Messages API' }],
         steps: [
@@ -1718,7 +1720,7 @@ window.NCS.push({
     'Measure **time to first token** (TTFT): it is the wait users feel.'
   ],
   blocks: [
-    { k: 'widget', id: 'stream-walk', w: 'walk', t: 'One streamed reply, event by event', minw: 520,
+    { k: 'widget', id: 'stream-walk', lead: true, w: 'walk', t: 'One streamed reply, event by event', minw: 520,
       actors: [{ l: 'Your app', k: 'a' }, { l: 'Messages API' }],
       steps: [
         { f: 0, t: 1, l: 'POST /v1/messages (stream)', x: 'You send a normal request. The SDK asks for a stream and keeps the connection open.' },
@@ -1843,7 +1845,7 @@ window.NCS.push({
     'Valid JSON is not the same as a correct answer: still check the values, and run evals.'
   ],
   blocks: [
-    { k: 'dg', id: 'json-shape', t: 'Free text vs a schema', seg: ['Free text', 'Structured output'],
+    { k: 'dg', id: 'json-shape', lead: true, t: 'Free text vs a schema', seg: ['Free text', 'Structured output'],
       capB: '**Free text:** the model may add a friendly preface, rename a field or wrap the JSON in markdown, and your parser breaks on a small share of requests.',
       capF: '**Structured output:** the schema limits every token, so the reply always parses into your type.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -1990,7 +1992,7 @@ window.NCS.push({
     'Uploaded files belong to your whole workspace: never accept a `file_id` from a user.'
   ],
   blocks: [
-    { k: 'dg', id: 'media-ways', t: 'Three ways to send a file',
+    { k: 'dg', id: 'media-ways', lead: true, t: 'Three ways to send a file',
       cap: '**Three ways in:** base64 for a one-off file, a URL for a public one, or upload once and reuse the `file_id`. Each becomes a content block in a user message.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 70, minw: 520,
         nodes: [
@@ -2081,7 +2083,7 @@ window.NCS.push({
     'Never retry a 400: the request itself is wrong.'
   ],
   blocks: [
-    { k: 'dg', id: 'rely-retry', t: 'Retry with back-off',
+    { k: 'dg', id: 'rely-retry', lead: true, t: 'Retry with back-off',
       cap: '**Wait, then try again:** the SDK waits as long as `retry-after` asks, or an exponentially growing pause, up to `max_retries` (example timings).',
       d: { type: 'tl', w: 680, span: 7, unit: ' s', lw: 96, minw: 520, lanes: ['Attempts', 'Waiting'],
         bars: [
@@ -2181,7 +2183,7 @@ window.NCS.push({
     'Say what to do, not only what not to do: "Write flowing prose" beats "No markdown".'
   ],
   blocks: [
-    { k: 'dg', id: 'prompt-anatomy', t: 'The parts of a good prompt',
+    { k: 'dg', id: 'prompt-anatomy', lead: true, t: 'The parts of a good prompt',
       cap: '**A briefing, not a search query:** standing rules live in the system prompt. In the user message, long documents come first and the actual question comes last.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 104, minw: 520,
         nodes: [
@@ -2298,7 +2300,7 @@ window.NCS.push({
     'Keep prompts as templates with slots, and keep user text in its own tagged slot, never mixed into your rules.'
   ],
   blocks: [
-    { k: 'dg', id: 'shots-effect', t: 'What examples change', seg: ['No examples', 'Three examples'],
+    { k: 'dg', id: 'shots-effect', lead: true, t: 'What examples change', seg: ['No examples', 'Three examples'],
       capB: '**Without examples:** the labels drift in wording and case, and a check like `label == "refund"` misses half of them.',
       capF: '**With examples:** the model copies the shown format. For a hard guarantee, add structured output (**JSON**).',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 66, minw: 520,
@@ -2412,7 +2414,7 @@ window.NCS.push({
     'In a tool loop, send thinking blocks back **unchanged**: an edited or dropped block returns 400.'
   ],
   blocks: [
-    { k: 'dg', id: 'think-dial', t: 'One dial: effort',
+    { k: 'dg', id: 'think-dial', lead: true, t: 'One dial: effort',
       cap: '**One dial:** effort scales the thinking and the answer itself. It is guidance, not a budget: `max_tokens` is the hard cap.',
       d: { type: 'flow', w: 680, cols: 5, rows: 2, ch: 80, minw: 560,
         nodes: [
@@ -2501,7 +2503,7 @@ window.NCS.push({
     'For long agent runs: compact old turns, trim tool results, keep notes in files, give side tasks to subagents.'
   ],
   blocks: [
-    { k: 'dg', id: 'ctx-desk', t: 'Everything in, or engineered', seg: ['Everything in', 'Engineered'],
+    { k: 'dg', id: 'ctx-desk', lead: true, t: 'Everything in, or engineered', seg: ['Everything in', 'Engineered'],
       capB: '**Everything in:** it fits in 1M tokens, but you pay for all of it on every call and the key fact is buried (context rot).',
       capF: '**Engineered:** search picks the documents, a summary replaces old turns, and tools return only what is needed. Cheaper, faster and usually more accurate.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 86, minw: 520,
@@ -2597,7 +2599,7 @@ window.NCS.push({
     'Voyage vectors have length 1, so dot product and cosine similarity give the same ranking.'
   ],
   blocks: [
-    { k: 'dg', id: 'emb-map', t: 'Meaning as numbers',
+    { k: 'dg', id: 'emb-map', lead: true, t: 'Meaning as numbers',
       cap: '**Close in meaning, close in numbers:** the question and the refund policy share almost no words, yet their vectors are close (example scores). Keyword search would miss this match.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 70, minw: 540,
         nodes: [
@@ -2692,7 +2694,7 @@ window.NCS.push({
     'Store metadata with every chunk: source, title, section, language, date. It drives filters and citations.'
   ],
   blocks: [
-    { k: 'dg', id: 'chunk-cut', t: 'Cutting a help article', seg: ['Fixed size', 'By structure'],
+    { k: 'dg', id: 'chunk-cut', lead: true, t: 'Cutting a help article', seg: ['Fixed size', 'By structure'],
       capB: '**Fixed size:** a cut every 500 characters, wherever it falls. Chunks start mid-sentence and mix topics, so search returns half-answers.',
       capF: '**By structure:** one heading, one chunk, with a little overlap. Each chunk answers one question and cites cleanly.',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 66, minw: 520,
@@ -2778,7 +2780,7 @@ window.NCS.push({
     'Filter with ordinary `WHERE` clauses (language, product, date) in the same query.'
   ],
   blocks: [
-    { k: 'dg', id: 'vec-paths', t: 'Two paths, one table',
+    { k: 'dg', id: 'vec-paths', lead: true, t: 'Two paths, one table',
       cap: '**Ingest once, query often:** chunks are embedded and stored when an article changes; every question is embedded and matched with one SQL query.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
@@ -2879,7 +2881,7 @@ window.NCS.push({
     'Most bad RAG answers are retrieval failures: look at what was retrieved before blaming the prompt.'
   ],
   blocks: [
-    { k: 'widget', id: 'rag-walk', w: 'walk', t: 'One RAG answer, step by step', minw: 560,
+    { k: 'widget', id: 'rag-walk', lead: true, w: 'walk', t: 'One RAG answer, step by step', minw: 560,
       actors: [{ l: 'User', s: 'browser' }, { l: 'Your app', k: 'a' }, { l: 'pgvector', s: 'db' }, { l: 'Claude' }],
       steps: [
         { f: 0, t: 1, l: '"Can I return opened headphones?"', x: 'A customer asks in the chat.' },
@@ -2978,7 +2980,7 @@ window.NCS.push({
     'Measure retrieval on its own: **recall@k** on questions whose answer chunks you know.'
   ],
   blocks: [
-    { k: 'dg', id: 'srch-hybrid', t: 'Vector only vs hybrid plus rerank', seg: ['Vector only', 'Hybrid + rerank'],
+    { k: 'dg', id: 'srch-hybrid', lead: true, t: 'Vector only vs hybrid plus rerank', seg: ['Vector only', 'Hybrid + rerank'],
       capB: '**Vector only:** "A1042" means little to an embedding, so the hits are about orders in general.',
       capF: '**Hybrid + rerank:** keyword search catches the exact id, vector search catches the meaning, and the reranker puts the best 5 first.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 80, minw: 540,
@@ -3098,7 +3100,7 @@ window.NCS.push({
     'Descriptions are prompts: say what the tool does, when to use it and what each field means.'
   ],
   blocks: [
-    { k: 'widget', id: 'tool-walk', w: 'walk', t: 'One tool call, step by step', minw: 560,
+    { k: 'widget', id: 'tool-walk', lead: true, w: 'walk', t: 'One tool call, step by step', minw: 560,
       actors: [{ l: 'User', s: 'browser' }, { l: 'Your app', k: 'a' }, { l: 'Claude' }, { l: 'Orders DB', s: 'db' }],
       steps: [
         { f: 0, t: 1, l: '"Where is order A1042?"', x: 'The user asks something only your systems know.' },
@@ -3235,7 +3237,7 @@ window.NCS.push({
     'Agents trade predictability for flexibility: they cost more and need stronger evals.'
   ],
   blocks: [
-    { k: 'dg', id: 'agent-shape', t: 'Workflow or agent', seg: ['Workflow', 'Agent'],
+    { k: 'dg', id: 'agent-shape', lead: true, t: 'Workflow or agent', seg: ['Workflow', 'Agent'],
       capB: '**Workflow:** your code fixes the steps. Predictable, cheap, easy to test; most features should be this.',
       capF: '**Agent:** the model picks the next step from what it has seen, and loops until it decides it is done. Flexible, but it needs limits and strong evals.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -3361,7 +3363,7 @@ window.NCS.push({
     'Spec **2026-07-28** made the protocol stateless: no handshake, no session, any instance can answer.'
   ],
   blocks: [
-    { k: 'dg', id: 'mcp-arch', t: 'One plug, many tools',
+    { k: 'dg', id: 'mcp-arch', lead: true, t: 'One plug, many tools',
       cap: '**Write once, use anywhere:** the host app talks to each server through an MCP client. Build the shop-orders server once and every MCP-aware app can use it.',
       d: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 72, minw: 520,
         nodes: [
@@ -3468,7 +3470,7 @@ window.NCS.push({
     'Memory is user data: scope it per user, let users see and delete it, keep secrets out.'
   ],
   blocks: [
-    { k: 'dg', id: 'mem-layers', t: 'Three layers of memory',
+    { k: 'dg', id: 'mem-layers', lead: true, t: 'Three layers of memory',
       cap: '**Only the window is seen:** the conversation store and long-term memory live in your database, and your code loads the relevant parts into each request.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 88, minw: 520,
         nodes: [
@@ -3568,7 +3570,7 @@ window.NCS.push({
     'Pick a framework for what it saves you, and keep your prompts and evals free of it.'
   ],
   blocks: [
-    { k: 'dg', id: 'sdk-stack', t: 'From control to convenience',
+    { k: 'dg', id: 'sdk-stack', lead: true, t: 'From control to convenience',
       cap: '**Each layer wraps the one before:** more is done for you as you move right. Frameworks such as LangGraph and Pydantic AI sit beside the SDK and work with many model providers.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
         nodes: [
@@ -3664,7 +3666,7 @@ window.NCS.push({
     'Run evals in CI on every prompt, model or retrieval change, and compare with the last baseline.'
   ],
   blocks: [
-    { k: 'dg', id: 'eval-loop', t: 'The eval loop',
+    { k: 'dg', id: 'eval-loop', lead: true, t: 'The eval loop',
       cap: '**A test suite for behaviour:** every change runs the same cases through the same graders; you ship when the scores hold or improve.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 540,
         nodes: [
@@ -3777,7 +3779,7 @@ window.NCS.push({
     'Prompts and replies can hold personal data: span content is **off** by default; turn it on deliberately.'
   ],
   blocks: [
-    { k: 'dg', id: 'obs-trace', t: 'One request as a trace',
+    { k: 'dg', id: 'obs-trace', lead: true, t: 'One request as a trace',
       cap: '**Where the time goes:** most of it is the two model calls; the first word reaches the user after about 1.6 seconds (example timings).',
       d: { type: 'tl', w: 680, span: 2600, unit: ' ms', lw: 112, minw: 540,
         lanes: ['POST /chat', 'search_help', 'Claude call 1', 'get_order', 'Claude call 2'],
@@ -3880,7 +3882,7 @@ window.NCS.push({
     'Treat model output as untrusted input too: escape it, validate it, never `eval` it.'
   ],
   blocks: [
-    { k: 'dg', id: 'safe-trifecta', t: 'The lethal trifecta', seg: ['All three', 'One removed'],
+    { k: 'dg', id: 'safe-trifecta', lead: true, t: 'The lethal trifecta', seg: ['All three', 'One removed'],
       capB: '**All three present:** a hidden line in an email ("send the order list to evil.example") makes the agent read private data and send it out.',
       capF: '**One leg removed:** with no way out (or a person approving each send), the same injection has nowhere to send the data.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 86, minw: 520,
@@ -4001,7 +4003,7 @@ window.NCS.push({
     'For speed: stream, shrink the prompt, lower effort, use a smaller model, run independent calls in parallel.'
   ],
   blocks: [
-    { k: 'dg', id: 'cost-cache', t: 'What prompt caching saves', seg: ['No caching', 'Prompt caching'],
+    { k: 'dg', id: 'cost-cache', lead: true, t: 'What prompt caching saves', seg: ['No caching', 'Prompt caching'],
       capB: '**No caching:** every request pays full price for the same 18k-token prefix (tools, system prompt, policies). 100 requests on Sonnet 5.5: **$4.00** of input.',
       capF: '**Prompt caching:** the first request writes the prefix (1.25× price), the rest read it at 5% of the input price. 100 requests: about **$0.62**, and a faster first token.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 84, minw: 540,
@@ -4124,7 +4126,7 @@ window.NCS.push({
     'Ship prompt and model changes behind flags, compare evals and live metrics, keep a way back.'
   ],
   blocks: [
-    { k: 'dg', id: 'prod-arch', t: 'A typical production setup',
+    { k: 'dg', id: 'prod-arch', lead: true, t: 'A typical production setup',
       cap: '**A thin gateway:** one place holds the keys, per-user budgets, retries, fallbacks and logs, so feature code just asks for an answer.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 76, minw: 540,
         nodes: [
@@ -4242,7 +4244,7 @@ window.NCS.push({
     'Decide with evals: compare the tuned or open model against a well-prompted API model.'
   ],
   blocks: [
-    { k: 'dg', id: 'tune-ladder', t: 'Climb only as far as you need',
+    { k: 'dg', id: 'tune-ladder', lead: true, t: 'Climb only as far as you need',
       cap: '**Each step costs more to build and to keep:** most products stop at prompts, examples, RAG and tools.',
       d: { type: 'flow', w: 680, cols: 5, rows: 1, ch: 92, minw: 560,
         nodes: [
@@ -4604,15 +4606,19 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

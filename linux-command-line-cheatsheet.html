@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>Linux Command Line Cheatsheet</title>
 <meta name="claude:search" content="An interactive cheatsheet for the everyday Linux command line on Ubuntu, with Fedora and RHEL equivalents and WSL for Windows: files, grep, sed, awk and jq, pipes and bash scripts, permissions, packages, processes, systemd, logs, disks, networking, curl, SSH and rsync. It opens with an annotated deploy script whose lines jump to the sections that explain them. Cards of copyable commands, step-through diagrams and live grep, cron and chmod widgets; searchable, in light and dark. Also called a bash or shell reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1262,7 +1264,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'core-walk', t: 'What happens when you press Enter', w: 'walk',
+      k: 'widget', id: 'core-walk', lead: true, t: 'What happens when you press Enter', w: 'walk',
       actors: [{ l: 'You', k: 'a' }, { l: 'bash', k: 's' }, { l: '/usr/bin/ls', k: 'g' }, { l: 'Screen', s: 'browser' }],
       steps: [
         {
@@ -1370,7 +1372,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'terms-map', t: 'The words in one picture',
+      k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Four groups:** typing commands, files and rights, running programs, and programs talking to each other. Each box has its own section below.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 4, ch: 100, minw: 560,
@@ -1466,7 +1468,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'nav-tree', t: 'One tree, two ways to name a place', seg: ['Absolute path', 'Relative path'],
+      k: 'dg', id: 'nav-tree', lead: true, t: 'One tree, two ways to name a place', seg: ['Absolute path', 'Relative path'],
       capB: '**Absolute:** `cd /var/log/nginx` starts at `/` and walks down, so it works from anywhere, whatever folder you are in.',
       capF: '**Relative:** from `~/projects/shop`, `cd ../blog` goes up one level (`..`) to `projects`, then into `blog`. Shorter, but it only works from here.',
       b: {
@@ -1591,7 +1593,7 @@ window.NCS.push({
     '**Ctrl+C** stops the running command, **Ctrl+Z** pauses it (**JOBS**), **Ctrl+D** ends input and, on an empty line, closes the shell.'
   ],
   blocks: [
-    { k: 'widget', id: 'keys-try', t: 'Try the editing keys on a real line', w: 'keys', line: 'git commit -m "Fix rounding" --amend' },
+    { k: 'widget', id: 'keys-try', lead: true, t: 'Try the editing keys on a real line', w: 'keys', line: 'git commit -m "Fix rounding" --amend' },
     {
       k: 'table', id: 'keys-move', half: true, t: 'Move and edit on the line', first: 'mono', cols: ['Keys', 'Does'],
       rows: [
@@ -1662,7 +1664,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'wsl-where', t: 'Where to keep a project', seg: ['In Linux (~)', 'On C: (/mnt/c)'],
+      k: 'dg', id: 'wsl-where', lead: true, t: 'Where to keep a project', seg: ['In Linux (~)', 'On C: (/mnt/c)'],
       capB: '**Fast:** the project lives on the Linux disk. `git`, `npm` and `dotnet` run at full speed, and VS Code and Explorer reach the same files from Windows.',
       capF: '**Slow:** Linux tools reach Windows files through a translation layer (the 9P protocol), so every file `git status` or `npm install` opens crosses it. Builds take several times longer and file watchers miss changes.',
       b: {
@@ -1771,7 +1773,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'file-names', t: 'What cp, mv, ln and rm really do', w: 'frames',
+      k: 'widget', id: 'file-names', lead: true, t: 'What cp, mv, ln and rm really do', w: 'frames',
       frames: [
         {
           x: '**One name, one piece of data.** `report.txt` is an entry in the folder that points to the data on disk, inode 812.',
@@ -1969,7 +1971,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'view-follow', t: 'Following a log when it is rotated', seg: ['tail -f', 'tail -F'],
+      k: 'dg', id: 'view-follow', lead: true, t: 'Following a log when it is rotated', seg: ['tail -f', 'tail -F'],
       capB: '**It follows the open file.** After rotation `tail -f` keeps reading the renamed `app.log.1`, which never grows again, so new lines never show.',
       capF: '**It follows the name.** When `app.log` is replaced, `tail -F` notices, opens the new file and carries on.',
       b: {
@@ -2059,7 +2061,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'find-flow', t: 'find walks, tests, then acts',
+      k: 'dg', id: 'find-flow', lead: true, t: 'find walks, tests, then acts',
       cap: '**Tests are checked left to right, and all must pass:** a file that fails one is skipped. With no action, find prints the files that passed.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 2, ch: 80, minw: 540,
@@ -2208,7 +2210,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'edit-vim', t: 'vim\'s four modes',
+      k: 'dg', id: 'edit-vim', lead: true, t: 'vim\'s four modes',
       cap: '**Stuck?** Press **Esc** (twice if unsure) to get back to Normal mode, then type `:q!` and Enter to quit without saving.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 540,
@@ -2281,7 +2283,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'arch-flow', t: 'Pack, then squeeze', seg: ['Create', 'Extract'],
+      k: 'dg', id: 'arch-flow', lead: true, t: 'Pack, then squeeze', seg: ['Create', 'Extract'],
       capB: '**Both steps in one command:** in `tar -czf shop.tar.gz out/`, `c` creates, `z` runs it through gzip and `f` names the archive file.',
       capF: '**Both steps undone:** `tar -xzf shop.tar.gz -C release/` unsqueezes, unpacks and puts the files into `release/`, which must already exist.',
       b: {
@@ -2384,7 +2386,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'grep-flow', t: 'grep keeps the lines that match', seg: ['grep ERROR', 'grep -v DEBUG'],
+      k: 'dg', id: 'grep-flow', lead: true, t: 'grep keeps the lines that match', seg: ['grep ERROR', 'grep -v DEBUG'],
       capB: '**Only the matches:** `grep ERROR app.log` prints the two lines that contain `ERROR`. The file itself is not changed.',
       capF: '**Everything else:** `grep -v DEBUG app.log` turns it around and prints every line *without* `DEBUG`. Handy for hiding noise.',
       b: {
@@ -2531,7 +2533,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'text-top', t: 'Which status codes does the server return most?', w: 'pipe',
+      k: 'widget', id: 'text-top', lead: true, t: 'Which status codes does the server return most?', w: 'pipe',
       stages: [
         {
           cmd: 'cat access.log', x: 'Start with the raw log: one line per request. Counting spaces, the status code is the 9th field.',
@@ -2674,7 +2676,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'sed-inplace', t: 'Print the change, or change the file', seg: ['sed \'…\'', 'sed -i.bak \'…\''],
+      k: 'dg', id: 'sed-inplace', lead: true, t: 'Print the change, or change the file', seg: ['sed \'…\'', 'sed -i.bak \'…\''],
       capB: '**Only printed:** without `-i`, sed shows the edited text and leaves `shop.env` untouched, so you can check the result first.',
       capF: '**Written back:** with `-i.bak`, sed saves the result into `shop.env` and keeps the original as `shop.env.bak`.',
       b: {
@@ -2764,7 +2766,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'awk-fields', t: 'How awk sees a line', seg: ['Spaces (default)', 'CSV with -F,'],
+      k: 'dg', id: 'awk-fields', lead: true, t: 'How awk sees a line', seg: ['Spaces (default)', 'CSV with -F,'],
       capB: '**Runs of spaces or tabs separate the fields,** so columns line up however they are padded. `$0` is the whole line; `$NF` is the last field.',
       capF: '**Commas instead:** `-F,` splits at each comma, so `Loc Nguyen` stays one field. (Commas inside quoted CSV values need a real CSV tool.)',
       b: {
@@ -2862,7 +2864,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'jq-flow', t: 'A filter is a pipeline',
+      k: 'dg', id: 'jq-flow', lead: true, t: 'A filter is a pipeline',
       cap: '**Each step gets the output of the step before,** like a shell pipe: `jq \'.items[] | select(.status == "failed") | .id\' orders.json` prints `1042` and `1077`.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 560,
@@ -2955,7 +2957,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'pipe-where', t: 'Where does the output go?', w: 'views', label: 'Run',
+      k: 'widget', id: 'pipe-where', lead: true, t: 'Where does the output go?', w: 'views', label: 'Run',
       views: [
         {
           l: 'cmd', code: 'ls /etc /nope',
@@ -3143,7 +3145,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'var-quote', t: 'Why you quote variables', seg: ['rm $f', 'rm "$f"'],
+      k: 'dg', id: 'var-quote', lead: true, t: 'Why you quote variables', seg: ['rm $f', 'rm "$f"'],
       capB: '**Unquoted,** bash splits the value at the space, so `rm` receives two arguments, `my` and `report.txt`. If a file called `report.txt` exists, it is deleted.',
       capF: '**Quoted,** the value stays one argument however many spaces, `*` or `?` it holds.',
       b: {
@@ -3252,7 +3254,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'env-export', t: 'Which variables does a program see?', seg: ['X=1', 'export X=1'],
+      k: 'dg', id: 'env-export', lead: true, t: 'Which variables does a program see?', seg: ['X=1', 'export X=1'],
       capB: '**Not exported:** `X=1` lives only in your shell. A program you start gets a copy of the *exported* variables, and X is not one of them.',
       capF: '**Exported:** the program gets its own copy of X. If it changes it, your shell never sees the change: copies only go from parent to child.',
       b: {
@@ -3364,7 +3366,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'script-walk', t: 'What happens when you run ./backup.sh ~/projects', w: 'walk',
+      k: 'widget', id: 'script-walk', lead: true, t: 'What happens when you run ./backup.sh ~/projects', w: 'walk',
       actors: [{ l: 'Your bash', k: 'a' }, { l: 'Kernel', k: 's' }, { l: 'New bash', k: 'g' }, { l: 'Commands', k: 'm' }],
       steps: [
         {
@@ -3503,7 +3505,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'safe-e', t: 'One failed cd, two endings', seg: ['Without set -e', 'With set -e'],
+      k: 'dg', id: 'safe-e', lead: true, t: 'One failed cd, two endings', seg: ['Without set -e', 'With set -e'],
       capB: '**The script carries on:** without `set -e`, the failed `cd` is only a message. The next line runs in whatever folder you were in, and `rm -rf *` empties it.',
       capF: '**The script stops:** with `set -e`, the first failing command ends it with an error code that cron or CI can see. (Better still: `cd /path || exit 1`, and never `rm -rf *` right after a `cd`.)',
       b: {
@@ -3631,7 +3633,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'cron-line', t: 'Reading a crontab line',
+      k: 'dg', id: 'cron-line', lead: true, t: 'Reading a crontab line',
       cap: '**At 02:30 on weekdays:** `30 2 * * 1-5 /opt/shop/backup.sh` means minute 30 of hour 2, any day of the month, any month, Monday to Friday. `*` means “every”.',
       d: {
         type: 'flow', w: 680, cols: 5, rows: 2, ch: 80, minw: 540,
@@ -3747,7 +3749,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'perm-read', t: 'Reading ls -l',
+      k: 'dg', id: 'perm-read', lead: true, t: 'Reading ls -l',
       cap: '**750 in letters:** `-rwxr-x---` means the owner `loc` can read, change and run `deploy.sh`; members of the group `devs` can read and run it; nobody else can touch it.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 2, ch: 74, minw: 540,
@@ -3833,7 +3835,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'user-sudo', t: 'What sudo does', w: 'walk',
+      k: 'widget', id: 'user-sudo', lead: true, t: 'What sudo does', w: 'walk',
       actors: [{ l: 'You', k: 'a' }, { l: 'sudo', k: 'w' }, { l: '/etc/sudoers', s: 'doc' }, { l: 'systemctl, as root', k: 'g' }],
       steps: [
         { f: 0, t: 1, l: 'sudo systemctl restart nginx', mono: true, x: 'You ask sudo to run one command as root.' },
@@ -3935,7 +3937,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'pkg-update', t: 'update, then upgrade', seg: ['apt update', 'apt upgrade'],
+      k: 'dg', id: 'pkg-update', lead: true, t: 'update, then upgrade', seg: ['apt update', 'apt upgrade'],
       capB: '**Refresh the catalogue:** `apt update` downloads which packages and versions exist. It installs nothing.',
       capF: '**Install what is newer:** `apt upgrade` compares what you have with that catalogue and installs the newer versions. Without a fresh `update` it thinks nothing is new.',
       b: {
@@ -4065,7 +4067,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'proc-kill', t: 'Ask it to stop, or force it', seg: ['kill 4242 (TERM)', 'kill -9 4242 (KILL)'],
+      k: 'dg', id: 'proc-kill', lead: true, t: 'Ask it to stop, or force it', seg: ['kill 4242 (TERM)', 'kill -9 4242 (KILL)'],
       capB: '**SIGTERM asks.** The program can finish what it is doing, save its state and exit by itself. This is what `systemctl stop` and a shutdown send first.',
       capF: '**SIGKILL forces.** The kernel ends the process immediately; it cannot catch or ignore the signal. Use it only after SIGTERM has had a fair chance.',
       b: {
@@ -4166,7 +4168,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'jobs-hup', t: 'When the SSH connection drops', seg: ['Plain SSH', 'Inside tmux'],
+      k: 'dg', id: 'jobs-hup', lead: true, t: 'When the SSH connection drops', seg: ['Plain SSH', 'Inside tmux'],
       capB: '**Without tmux,** your shell and everything it started belong to the SSH session. When the connection drops they get SIGHUP and stop, halfway through the migration.',
       capF: '**With tmux,** the shell runs inside the tmux server, which does not depend on your connection. Reconnect, run `tmux attach`, and you are back where you left off.',
       b: {
@@ -4266,7 +4268,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'svc-walk', t: 'What sudo systemctl restart shop-api does', w: 'walk',
+      k: 'widget', id: 'svc-walk', lead: true, t: 'What sudo systemctl restart shop-api does', w: 'walk',
       actors: [
         { l: 'You', k: 'a' }, { l: 'systemd (PID 1)', k: 's' }, { l: 'shop-api, old', k: 'm' }, { l: 'shop-api, new', k: 'g' },
         { l: 'journal', s: 'db' }
@@ -4389,7 +4391,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'log-map', t: 'Where logs go',
+      k: 'dg', id: 'log-map', lead: true, t: 'Where logs go',
       cap: '**Two stores:** what systemd runs logs to the journal, which `journalctl` searches; programs that write their own files, like nginx, log to `/var/log`, where `logrotate` keeps the files from growing forever.',
       d: {
         type: 'flow', w: 680, cols: 4, rows: 4, ch: 70, minw: 540,
@@ -4485,7 +4487,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'disk-dfdu', t: 'df and du answer different questions', seg: ['df -h', 'du -sh'],
+      k: 'dg', id: 'disk-dfdu', lead: true, t: 'df and du answer different questions', seg: ['df -h', 'du -sh'],
       capB: '**The filesystem’s own totals:** `df` asks each filesystem how big it is and how much is used, instantly. It answers “is this disk full?”, not “who filled it?”.',
       capF: '**A walk through the folders:** `du` adds up the files in the folders you name. Slower, but it finds the culprit: `/home` holds 30G.',
       b: {
@@ -4603,7 +4605,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'net-walk', t: 'What happens when you run curl https://shop.example.com/health', w: 'walk',
+      k: 'widget', id: 'net-walk', lead: true, t: 'What happens when you run curl https://shop.example.com/health', w: 'walk',
       actors: [{ l: 'curl', k: 'a' }, { l: 'DNS resolver', k: 's' }, { l: 'nginx :443', k: 'w' }, { l: 'Shop API :8080', k: 'g' }],
       steps: [
         {
@@ -4713,7 +4715,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'curl-parts', t: 'Which flag sets which part of the request',
+      k: 'dg', id: 'curl-parts', lead: true, t: 'Which flag sets which part of the request',
       cap: '**One flag per part:** `-X` the method, `-H` each header, `-d` (or `--json`) the body. `-i` adds the response headers to what curl prints.',
       d: {
         type: 'seq', w: 680, minw: 520, actors: [{ l: 'curl', k: 'a' }, { l: 'api.example.com', k: 's' }],
@@ -4808,7 +4810,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'widget', id: 'ssh-walk', t: 'Signing in with a key', w: 'walk',
+      k: 'widget', id: 'ssh-walk', lead: true, t: 'Signing in with a key', w: 'walk',
       actors: [{ l: 'ssh, laptop', k: 'a' }, { l: 'ssh-agent', k: 's' }, { l: 'sshd, server', k: 'w' }, { l: 'authorized_keys', s: 'doc' }],
       steps: [
         {
@@ -4934,7 +4936,7 @@ window.NCS.push({
   ],
   blocks: [
     {
-      k: 'dg', id: 'copy-rsync', t: 'Copy everything, or only what changed', seg: ['scp -r', 'rsync -az'],
+      k: 'dg', id: 'copy-rsync', lead: true, t: 'Copy everything, or only what changed', seg: ['scp -r', 'rsync -az'],
       capB: '**Everything, every time:** `scp -r` copies even the files the server already has. Fine for one file, slow for a big folder you send again and again.',
       capF: '**Only what changed:** `rsync` compares first and sends only new or changed files, and only the changed parts of big ones. A second run with nothing new finishes in a second.',
       b: {
@@ -5578,15 +5580,19 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */

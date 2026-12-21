@@ -81,6 +81,10 @@ If the sheet has no annotated file, or its file still opens a group (`group` is 
 before kit 1.1), tell Loc and offer to move it to the top and widen it to the whole topic. Do that only when he
 says yes.
 
+Sheets built before kit 1.4 have no `lead: true` cards. When you update one, give every section you touch its
+opening diagram (step 3): mark the first diagram it already has, or draw a simple one. The registry says which
+sheets still have sections without one.
+
 ## 3. Write the content
 
 What makes these sheets useful, and why:
@@ -91,8 +95,15 @@ What makes these sheets useful, and why:
   first time it appears. A section's `blurb` says what the topic is, as you would to a colleague new to it.
 - **Code first.** Prefer a runnable snippet with a one-line note to a paragraph. Keep lines short enough to fit
   the card; the checks fail on code that scrolls sideways at desktop width.
-- **Every section opens the same way:** `blurb`, then `short` with exactly three takeaways, then the cards. From
-  about eight cards, split the section with sub-headings.
+- **Every section opens with a diagram, before any words.** Loc asked for this on every sheet (21 Dec 2026): "In
+  each section before using words to explain can we have a diagram". Make the section's first card a diagram (or a
+  picture widget such as a step-through) and mark it `lead: true` (kit 1.4): the kit then draws it above the blurb
+  and the takeaways. It must be the section's first block, before any sub-heading, and full width. Keep it to one
+  idea in a few boxes, with the names the section's cards use; when the section is about a wrong way and a right
+  way, make it two-state. Plain beats clever: on the .NET sheet a 12-step walk through a whole request was "too
+  complicated", and the middleware order alone, drawn vertically, was what he wanted.
+- **Then the words, the same way every time:** `blurb`, then `short` with exactly three takeaways, then the cards.
+  From about eight cards, split the section with sub-headings.
 - **Warnings live on the card they are about.** Use `call: { kind: 'trap' | 'tip' | 'key', text }` on the card, not
   a loose callout, so the reader meets it at the right moment.
 - **Use the right card kind.** Wrong versus right is a `gb` card. A choice between options is a `table` or a
@@ -136,6 +147,10 @@ least one light, one dark, one phone, one of the top of the page with the annota
 `light-mob-135`, the page at its largest text size) and look at them properly: is a diagram cramped, a label cut,
 a card mostly empty, a widget confusing, a file line cut off? The checks cannot judge that. Notes printed by the
 build are suggestions worth following.
+
+Look at every lead diagram you added, not a sample. The checks miss two things that happen in them: an edge label
+wider than the gap between two nodes (its plate hides the arrow; narrow the nodes or move the label with `ly`), and
+a timeline bar label that doesn't fit its bar (it is drawn beside the bar, over the next one).
 
 When you update an existing sheet, also confirm that cards you did not touch are unchanged (compare the old and new
 `sheet/` files).

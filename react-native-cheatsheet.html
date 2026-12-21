@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.3">
+<meta name="generator" content="cheatsheet-kit 1.4">
 <title>React Native Cheatsheet</title>
 <meta name="claude:search" content="A React Native cheatsheet for Expo SDK 58: one long reference page with an annotated example app, diagrams, step-through widgets and code cards grouped by task. Readers search or browse sections on components, styling, lists, navigation with Expo Router, server data, storage, sign-in, device features, animation, testing and store releases. A quick reference or study sheet for mobile developers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,6 +319,8 @@ body.wrap .src code{display:block}
 
 /* ---------- additions ---------- */
 .blks > .call{grid-column:1/-1}
+.blks.lead{margin-top:14px}
+.blks.lead + .sec-blurb{margin-top:16px}
 .call.flash{box-shadow:0 0 0 3px var(--accent-soft)}
 body.searching .sec.shut .blks{display:grid}
 .vkey{display:flex;flex-direction:column;gap:6px}
@@ -1214,16 +1216,16 @@ window.NCS.push({
     '**Expo** is the framework on top: tooling, routing, native modules and cloud builds. The React Native docs recommend starting with it.'
   ],
   blocks: [
-    { k: 'dg', id: 'core-flow', t: 'From your code to the screen',
+    { k: 'dg', id: 'core-flow', lead: true, t: 'From your code to the screen',
       cap: '**One app, two worlds:** your components run as JavaScript in Hermes; React works out what changed, and Fabric creates or updates the real native views. Device features such as the camera are native modules, called through JSI.',
-      d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 560,
+      d: { type: 'flow', w: 760, cols: 4, rows: 2, ch: 96, minw: 600,
         nodes: [
-          { id: 'tsx', x: 0, y: 0, l: 'Your component', sub: '<Text>Hi</Text>', s: 'doc', k: 'a' },
-          { id: 'hermes', x: 1, y: 0, l: 'Hermes', sub: 'runs your JavaScript', k: 'a' },
-          { id: 'react', x: 2, y: 0, l: 'React', sub: 'works out what changed', k: 'a' },
-          { id: 'fabric', x: 3, y: 0, l: 'Fabric', sub: 'the native renderer', k: 's' },
-          { id: 'mods', x: 1, y: 1, l: 'Native modules', sub: 'camera, storage, push', k: 'w' },
-          { id: 'views', x: 3, y: 1, l: 'Native views', sub: 'UIView · Android View', k: 'g' }
+          { id: 'tsx', x: -0.15, y: 0, w: 128, l: 'Your component', sub: '<Text>Hi</Text>', s: 'doc', k: 'a' },
+          { id: 'hermes', x: 1, y: 0, w: 128, l: 'Hermes', sub: 'runs your JavaScript', k: 'a' },
+          { id: 'react', x: 2, y: 0, w: 128, l: 'React', sub: 'works out what changed', k: 'a' },
+          { id: 'fabric', x: 3.15, y: 0, w: 128, l: 'Fabric', sub: 'the native renderer', k: 's' },
+          { id: 'mods', x: 1, y: 1, w: 140, l: 'Native modules', sub: 'camera, storage, push', k: 'w' },
+          { id: 'views', x: 3.15, y: 1, w: 140, l: 'Native views', sub: 'UIView · Android View', k: 'g' }
         ],
         edges: [
           { f: 'tsx', t: 'hermes', l: 'bundled' }, { f: 'hermes', t: 'react' }, { f: 'react', t: 'fabric', l: 'commit' },
@@ -1309,7 +1311,7 @@ window.NCS.push({
     '**Native module**: native code your JavaScript can call. **Config plugin**: a script that edits the native project for you.'
   ],
   blocks: [
-    { k: 'dg', id: 'terms-map', t: 'The words in one picture',
+    { k: 'dg', id: 'terms-map', lead: true, t: 'The words in one picture',
       cap: '**Three layers:** the code you write, the runtime on the phone, and the tools that build and ship it. Each box is explained in a section below.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 92, minw: 560,
         nodes: [
@@ -1385,7 +1387,7 @@ window.NCS.push({
     'Styles are objects with sizes in **dp**, Flexbox only and no cascade, and `flexDirection` is `column` by default.'
   ],
   blocks: [
-    { k: 'dg', id: 'web-tree', t: 'The same card on the web and on a phone', seg: ['React on the web', 'React Native'],
+    { k: 'dg', id: 'web-tree', lead: true, t: 'The same card on the web and on a phone', seg: ['React on the web', 'React Native'],
       capB: '**On the web:** the browser turns your elements into DOM nodes and CSS lays them out. Text can sit anywhere, and any element can take a click.',
       capF: '**In React Native:** each component maps to a native view. Text lives only inside `Text`, the image needs a size, and a `Pressable` wraps its own label.',
       b: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 86, minw: 540,
@@ -1466,7 +1468,7 @@ window.NCS.push({
     'Add libraries with `npx expo install`, which picks the version that matches your Expo SDK.'
   ],
   blocks: [
-    { k: 'dg', id: 'setup-go', t: 'Expo Go or a development build', seg: ['Expo Go', 'Development build'],
+    { k: 'dg', id: 'setup-go', lead: true, t: 'Expo Go or a development build', seg: ['Expo Go', 'Development build'],
       capB: '**Expo Go** is a ready-made app from the store. It loads your JavaScript, but its native code is fixed: a library with its own native code, such as `react-native-mmkv`, is simply missing. Fine for a first try, not for a real app.',
       capF: '**A development build** is your own app with a dev menu (`expo-dev-client`). Build it once with `eas build` or `npx expo run:android`, then work on JavaScript as fast as in Expo Go. Rebuild only when native code changes.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 540,
@@ -1561,7 +1563,7 @@ window.NCS.push({
     'Use `expo-image` for pictures: caching, placeholders and a fade-in are built in.'
   ],
   blocks: [
-    { k: 'dg', id: 'ui-map', t: 'Components and the native views they become',
+    { k: 'dg', id: 'ui-map', lead: true, t: 'Components and the native views they become',
       cap: '**Real platform views:** each built-in component is backed by an iOS and an Android view, which is why scrolling and text fields behave exactly like every other app on the phone.',
       d: { type: 'flow', w: 680, cols: 3, rows: 5, ch: 54, minw: 520,
         nodes: [
@@ -1674,7 +1676,7 @@ window.NCS.push({
     'Combine styles with arrays: `[styles.card, selected && styles.selected]`. Later entries win.'
   ],
   blocks: [
-    { k: 'widget', id: 'style-flex', w: 'flexlab', t: 'Flexbox playground',
+    { k: 'widget', id: 'style-flex', lead: true, w: 'flexlab', t: 'Flexbox playground',
       note: 'The boxes are laid out by the browser’s Flexbox, which follows the same rules as React Native’s layout engine for these properties. One difference to remember: React Native’s default is `flexShrink: 0`.' },
     { k: 'sub', t: 'Writing styles' },
     { k: 'snip', id: 'style-sheet', t: 'StyleSheet.create and style arrays', code: `
@@ -1773,7 +1775,7 @@ window.NCS.push({
     'Pull to refresh (`onRefresh`) and infinite scroll (`onEndReached`) are props, not extra libraries.'
   ],
   blocks: [
-    { k: 'dg', id: 'list-window', t: 'ScrollView vs a virtualized list', seg: ['ScrollView', 'FlatList or FlashList'],
+    { k: 'dg', id: 'list-window', lead: true, t: 'ScrollView vs a virtualized list', seg: ['ScrollView', 'FlatList or FlashList'],
       capB: '**ScrollView** renders every row up front. With 1,000 orders that is 1,000 rows of native views in memory, and a slow first render.',
       capF: '**A virtualized list** renders the rows on screen plus a buffer around them. FlatList drops rows that scroll far away; FlashList reuses their views for the rows coming in.',
       b: { type: 'flow', w: 680, cols: 3, rows: 5, ch: 58, minw: 520,
@@ -1900,7 +1902,7 @@ window.NCS.push({
     'For more than two fields use React Hook Form with a Zod schema, as on the web, through `Controller`.'
   ],
   blocks: [
-    { k: 'dg', id: 'form-kbd', t: 'The keyboard covers the field', seg: ['Plain ScrollView', 'KeyboardAwareScrollView'],
+    { k: 'dg', id: 'form-kbd', lead: true, t: 'The keyboard covers the field', seg: ['Plain ScrollView', 'KeyboardAwareScrollView'],
       capB: '**Nothing moves:** the keyboard slides up over the bottom half of the screen, and the field the user is typing into disappears behind it.',
       capF: '**The screen follows the keyboard:** the library reads the keyboard’s height on every frame and scrolls just enough to keep the focused field above it.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'You', k: 'a' }, 'Password field', 'Keyboard', 'Screen'],
@@ -2041,7 +2043,7 @@ window.NCS.push({
     'Branch by platform with `Platform.OS`, `Platform.select` or files named `*.ios.tsx` and `*.android.tsx`.'
   ],
   blocks: [
-    { k: 'dg', id: 'safe-insets', t: 'Content under the notch', seg: ['No insets', 'With insets'],
+    { k: 'dg', id: 'safe-insets', lead: true, t: 'Content under the notch', seg: ['No insets', 'With insets'],
       capB: '**No insets:** the title is drawn behind the status bar and the notch, and the checkout button sits under the home indicator, where a swipe goes to the system.',
       capF: '**With insets:** padding equal to the insets moves content into the safe area. On recent iPhones that is about 60 dp at the top and 34 at the bottom, and it differs per device, so read it instead of guessing.',
       b: { type: 'flow', w: 680, cols: 3, rows: 3, ch: 70, minw: 520,
@@ -2150,7 +2152,7 @@ window.NCS.push({
     'Respect the user’s text size: avoid fixed heights around text, and cap the scale only where a layout really breaks.'
   ],
   blocks: [
-    { k: 'dg', id: 'a11y-reader', t: 'What a screen reader hears', seg: ['No labels', 'Labels and roles'],
+    { k: 'dg', id: 'a11y-reader', lead: true, t: 'What a screen reader hears', seg: ['No labels', 'Labels and roles'],
       capB: '**No labels:** the reader lands on an icon and says only "button". The user cannot tell an add button from a delete button.',
       capF: '**Labels and roles:** the reader says "Add to cart, button", and a double tap presses it. The same label lets a test find it by role and name.',
       b: { type: 'seq', w: 680, minw: 520, actors: [{ l: 'User', k: 'a' }, 'VoiceOver', 'Your screen'],
@@ -2232,7 +2234,7 @@ window.NCS.push({
     'Folders in parentheses, like `(tabs)`, group routes without adding anything to the URL.'
   ],
   blocks: [
-    { k: 'dg', id: 'route-files', t: 'Files become screens',
+    { k: 'dg', id: 'route-files', lead: true, t: 'Files become screens',
       cap: '**The file tree is the app’s map:** `_layout.tsx` files become navigators, the other files become screens, and each screen’s path is its URL, which deep links use for free.',
       d: { type: 'flow', w: 680, cols: 2, rows: 6, ch: 50, minw: 520,
         nodes: [
@@ -2332,7 +2334,7 @@ window.NCS.push({
     'Set titles and header buttons with `<Stack.Screen options>`, in the layout or from inside the screen.'
   ],
   blocks: [
-    { k: 'dg', id: 'stack-tree', t: 'The navigators of the Shop app',
+    { k: 'dg', id: 'stack-tree', lead: true, t: 'The navigators of the Shop app',
       cap: '**Tabs inside a stack:** the tab bar lives in the `(tabs)` group. The order detail is pushed on the root stack, so it covers the tab bar, and the cart slides up as a modal.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 84, minw: 560,
         nodes: [
@@ -2465,7 +2467,7 @@ window.NCS.push({
     'Keep the splash screen up until the session has loaded, so the wrong screen never flashes.'
   ],
   blocks: [
-    { k: 'dg', id: 'guard-flow', t: 'Which routes exist', seg: ['Signed out', 'Signed in'],
+    { k: 'dg', id: 'guard-flow', lead: true, t: 'Which routes exist', seg: ['Signed out', 'Signed in'],
       capB: '**Signed out:** only `sign-in` exists. A link or deep link to `/order/42` lands on sign-in instead.',
       capF: '**Signed in:** the guards flip. The app routes appear and `sign-in` disappears, so the back button cannot return to it.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 90, minw: 520,
@@ -2621,7 +2623,7 @@ window.NCS.push({
     'Test links from the terminal with `npx uri-scheme open`, `xcrun simctl openurl` or `adb shell am start`.'
   ],
   blocks: [
-    { k: 'dg', id: 'link-seq', t: 'Tapping https://shop.dev/order/42',
+    { k: 'dg', id: 'link-seq', lead: true, t: 'Tapping https://shop.dev/order/42',
       cap: '**One URL, two homes:** when the phone has verified that your app owns the domain, it opens the app at that route; otherwise the browser opens the same URL, so the website should handle it too.',
       d: { type: 'seq', w: 680, minw: 540, actors: ['Mail app', 'Phone OS', { l: 'Your app', k: 'a' }, 'Expo Router'],
         steps: [
@@ -2698,7 +2700,7 @@ window.NCS.push({
     'An Android emulator reaches your computer at `10.0.2.2`, not `localhost`; a real phone needs your computer’s LAN address.'
   ],
   blocks: [
-    { k: 'widget', id: 'fetch-walk', w: 'walk', t: 'One query, step by step',
+    { k: 'widget', id: 'fetch-walk', lead: true, w: 'walk', t: 'One query, step by step',
       actors: [{ l: 'Orders screen', k: 'a' }, 'TanStack Query', { l: 'Cache', s: 'db' }, 'Your API'],
       steps: [
         { f: 0, t: 1, l: "useQuery(['orders'])", x: 'The screen asks for the orders. The query key `["orders"]` names this piece of data.' },
@@ -2840,7 +2842,7 @@ window.NCS.push({
     'State that must survive a restart: persist the store to MMKV.'
   ],
   blocks: [
-    { k: 'dg', id: 'state-map', t: 'Where each piece of state lives',
+    { k: 'dg', id: 'state-map', lead: true, t: 'Where each piece of state lives',
       cap: '**One home per kind of state:** server data in the query cache, shared client state in a small store, screen state in the component, the current item in the URL. Persist only what must survive a restart.',
       d: { type: 'flow', w: 680, cols: 4, rows: 3, ch: 78, minw: 560,
         nodes: [
@@ -2953,7 +2955,7 @@ window.NCS.push({
     'Uninstalling deletes files, MMKV and SQLite. On iOS, SecureStore (Keychain) items can survive a reinstall.'
   ],
   blocks: [
-    { k: 'dg', id: 'store-tree', t: 'Pick a store by what you keep',
+    { k: 'dg', id: 'store-tree', lead: true, t: 'Pick a store by what you keep',
       cap: '**Four kinds of data, four stores.** All of them are private to your app, and none is shared with other apps.',
       d: { type: 'flow', w: 680, cols: 3, rows: 4, ch: 58, minw: 540,
         nodes: [
@@ -3064,7 +3066,7 @@ window.NCS.push({
     'On iOS, an app that offers Google or Facebook sign-in must also offer an equivalent privacy-friendly option; Sign in with Apple is the usual choice.'
   ],
   blocks: [
-    { k: 'widget', id: 'auth-walk', w: 'walk', t: 'Sign in with an identity provider (OAuth + PKCE)', minw: 560,
+    { k: 'widget', id: 'auth-walk', lead: true, w: 'walk', t: 'Sign in with an identity provider (OAuth + PKCE)', minw: 560,
       actors: [{ l: 'App', k: 'a' }, 'Browser sheet', 'Identity provider', { l: 'Your API', s: 'db' }],
       steps: [
         { self: 0, l: 'make verifier + challenge', x: '`expo-auth-session` creates a random **code verifier** and its hash, the **code challenge** (PKCE).' },
@@ -3181,7 +3183,7 @@ window.NCS.push({
     'Optimistic updates change the screen immediately; roll back if the server says no.'
   ],
   blocks: [
-    { k: 'dg', id: 'offline-flow', t: 'A change made in a lift', seg: ['Without offline support', 'With paused mutations'],
+    { k: 'dg', id: 'offline-flow', lead: true, t: 'A change made in a lift', seg: ['Without offline support', 'With paused mutations'],
       capB: '**Lost:** the request fails with "Network request failed", the user sees an error, and the change is gone.',
       capF: '**Kept:** the screen updates at once (optimistic), the mutation waits while offline, and it is sent when the network returns.',
       b: { type: 'seq', w: 680, minw: 540, actors: [{ l: 'You', k: 'a' }, 'App', 'TanStack Query', { l: 'API', s: 'db' }],
@@ -3283,7 +3285,7 @@ window.NCS.push({
     'The reason shown in the iOS dialog comes from `app.json` (the module’s config plugin), and Apple reviews it.'
   ],
   blocks: [
-    { k: 'dg', id: 'perm-states', t: 'The life of a permission',
+    { k: 'dg', id: 'perm-states', lead: true, t: 'The life of a permission',
       cap: '**Ask, then respect the answer.** On iOS the first "no" is final; Android allows one more request. After that only the Settings app can change it, so offer a button that opens it.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 96, minw: 560,
         nodes: [
@@ -3394,7 +3396,7 @@ window.NCS.push({
     'Push needs a development or release build, and on Android a notification channel.'
   ],
   blocks: [
-    { k: 'dg', id: 'push-seq', t: 'One push notification, end to end',
+    { k: 'dg', id: 'push-seq', lead: true, t: 'One push notification, end to end',
       cap: '**Token up, message down:** the app registers its push token with your server once. Later your server sends to Expo, which forwards through Apple or Google to the phone, and a tap opens the screen named in `data`.',
       d: { type: 'seq', w: 680, minw: 560, actors: [{ l: 'Your server', s: 'db' }, 'Expo Push', 'APNs / FCM', 'Phone', { l: 'Your app', k: 'a' }],
         steps: [
@@ -3495,7 +3497,7 @@ window.NCS.push({
     'Animate `transform` and `opacity` when you can, since they skip layout, and respect the system’s "Reduce motion" setting.'
   ],
   blocks: [
-    { k: 'dg', id: 'anim-threads', t: 'Who drives each frame', seg: ['JavaScript drives it', 'The UI thread drives it'],
+    { k: 'dg', id: 'anim-threads', lead: true, t: 'Who drives each frame', seg: ['JavaScript drives it', 'The UI thread drives it'],
       capB: '**JavaScript drives it:** each frame waits for JavaScript. While a 48 ms render blocks the thread, three frames are missed and the motion jumps.',
       capF: '**The UI thread drives it:** Reanimated runs the animation on the UI thread, so the same 48 ms render no longer matters and every frame is on time.',
       b: { type: 'tl', w: 680, span: 100, unit: ' ms', lw: 96, minw: 520, lanes: ['JS thread', 'UI thread', 'Screen'],
@@ -3620,7 +3622,7 @@ window.NCS.push({
     'Keep using `Pressable` for ordinary taps; use gestures for drags, swipes, pinches and custom controls.'
   ],
   blocks: [
-    { k: 'dg', id: 'gest-seq', t: 'A drag, frame by frame',
+    { k: 'dg', id: 'gest-seq', lead: true, t: 'A drag, frame by frame',
       cap: '**The drag never waits for JavaScript:** the native recognizer feeds a worklet on the UI thread, which moves the view directly.',
       d: { type: 'seq', w: 680, minw: 540, actors: [{ l: 'Finger', k: 'a' }, 'Native recognizer', 'Worklet (UI thread)', { l: 'View', k: 'g' }],
         steps: [
@@ -3726,7 +3728,7 @@ window.NCS.push({
     'Write your own native code with the **Expo Modules API**: one Swift and one Kotlin file behind the same JavaScript interface.'
   ],
   blocks: [
-    { k: 'dg', id: 'native-cng', t: 'Continuous Native Generation',
+    { k: 'dg', id: 'native-cng', lead: true, t: 'Continuous Native Generation',
       cap: '**Generated, not edited:** prebuild writes the native projects from `app.json` and the plugins, so an SDK upgrade or a clean build never loses a native change. If you rely on it, add `/ios` and `/android` to `.gitignore`.',
       d: { type: 'flow', w: 680, cols: 4, rows: 2, ch: 88, minw: 560,
         nodes: [
@@ -3849,7 +3851,7 @@ window.NCS.push({
     'Background work is scheduled by the system: use `expo-background-task` for a periodic sync, never a timer.'
   ],
   blocks: [
-    { k: 'dg', id: 'life-states', t: 'The states of an app',
+    { k: 'dg', id: 'life-states', lead: true, t: 'The states of an app',
       cap: '**Save on the way out:** a suspended app gets no warning before the system kills it, so save drafts when the app goes to the background, not "on exit".',
       d: { type: 'flow', w: 680, cols: 5, rows: 2, ch: 104, minw: 560,
         nodes: [
@@ -3948,7 +3950,7 @@ window.NCS.push({
     'In production, report crashes with a service such as Sentry, and export an `ErrorBoundary` from routes to show a fallback.'
   ],
   blocks: [
-    { k: 'dg', id: 'debug-tools', t: 'Which tool sees what',
+    { k: 'dg', id: 'debug-tools', lead: true, t: 'Which tool sees what',
       cap: '**Pick the tool by where the problem lives:** JavaScript and React in DevTools, native crashes in the platform logs, real users’ problems in a crash reporter.',
       d: { type: 'flow', w: 680, cols: 2, rows: 4, ch: 62, minw: 520,
         nodes: [
@@ -4042,7 +4044,7 @@ window.NCS.push({
     'Profile with the Performance panel and the React Profiler in DevTools, and watch frame rates with the dev menu’s Perf Monitor.'
   ],
   blocks: [
-    { k: 'dg', id: 'perf-frame', t: 'A tap that waits for a long task', seg: ['One long task', 'Urgent first'],
+    { k: 'dg', id: 'perf-frame', lead: true, t: 'A tap that waits for a long task', seg: ['One long task', 'Urgent first'],
       capB: '**One long task:** the tap filters 5,000 orders and re-renders the whole list at once. For 120 ms nothing else runs, so even the button’s pressed state shows late.',
       capF: '**Urgent first:** the button and the text field update at once; the heavy list update runs in a transition (`startTransition`), which React can split up and interrupt.',
       b: { type: 'tl', w: 680, span: 160, unit: ' ms', lw: 96, minw: 520, lanes: ['JS thread', 'Screen'],
@@ -4121,7 +4123,7 @@ window.NCS.push({
     'Keep a few Maestro flows for the paths that matter most: sign in, browse, check out.'
   ],
   blocks: [
-    { k: 'dg', id: 'test-levels', t: 'What each kind of test runs', seg: ['Component test (Jest)', 'End-to-end test (Maestro)'],
+    { k: 'dg', id: 'test-levels', lead: true, t: 'What each kind of test runs', seg: ['Component test (Jest)', 'End-to-end test (Maestro)'],
       capB: '**Component test:** Jest renders your components in Node. There is no phone and no native code: Expo modules are mocked, and so is the API. Hundreds of tests run in seconds.',
       capF: '**End-to-end test:** Maestro drives the real app on a simulator or a device, through the native views. Slower, but it catches broken builds, permissions and navigation.',
       b: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 90, minw: 520,
@@ -4266,7 +4268,7 @@ window.NCS.push({
     'Let EAS count build numbers: `"appVersionSource": "remote"` and `"autoIncrement": true`.'
   ],
   blocks: [
-    { k: 'dg', id: 'build-flow', t: 'What eas build does',
+    { k: 'dg', id: 'build-flow', lead: true, t: 'What eas build does',
       cap: '**From a commit to a signed binary:** EAS uploads the project, generates the native folders, compiles on a Mac (iOS) or a Linux machine (Android), signs the result, and gives you the file or sends it to the store.',
       d: { type: 'flow', w: 680, cols: 3, rows: 2, ch: 92, minw: 520,
         nodes: [
@@ -4349,7 +4351,7 @@ window.NCS.push({
     'An update only reaches builds with the same **runtime version** (a fingerprint of the native code), so it can never call native code that is not there.'
   ],
   blocks: [
-    { k: 'dg', id: 'release-paths', t: 'Store release or OTA update', seg: ['Store release', 'OTA update'],
+    { k: 'dg', id: 'release-paths', lead: true, t: 'Store release or OTA update', seg: ['Store release', 'OTA update'],
       capB: '**Store release:** needed for native changes, new permissions and SDK upgrades. It takes days: review, then users updating.',
       capF: '**OTA update:** JavaScript and assets only. Builds on the `production` channel with a matching runtime version download it at launch and run it from the next launch.',
       b: { type: 'flow', w: 680, cols: 5, rows: 1, ch: 104, minw: 600,
@@ -4455,7 +4457,7 @@ window.NCS.push({
     'The stores move too: Google Play requires target API 36, and App Store Connect requires the iOS 26 SDK.'
   ],
   blocks: [
-    { k: 'dg', id: 'ver-timeline', t: 'Releases in 2026',
+    { k: 'dg', id: 'ver-timeline', lead: true, t: 'Releases in 2026',
       cap: '**Two release trains:** React Native every two months, Expo SDKs following a few weeks behind. SDK 58 brought React Native 0.88 on the same day.',
       d: { type: 'tl', w: 680, span: 12, lw: 104, minw: 560, ticks: [], lanes: ['React Native', 'Expo SDK'],
         bars: [
@@ -4793,15 +4795,19 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   /* ---- groups, sections, nav ---- */
   var chev = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   /* every section opens the same way: what it is, three takeaways, where to jump, then the cards */
+  /* lead: true on a section's first card draws that card above the blurb, so the section opens with its picture.
+     It sits in a .blks of its own, so search, collapse and the checks treat it like any other card */
   function sectionHTML(s) {
+    var lead = s.blocks.length && s.blocks[0].lead ? s.blocks[0] : null, rest = lead ? s.blocks.slice(1) : s.blocks;
     return '<section class="sec" id="s-' + s.id + '" data-s="' + s.id + '" data-g="' + s.g.id + '" aria-labelledby="h-' + s.id + '"><div class="sec-h"><span class="code">' + s.code + '</span><h2 id="h-' + s.id + '">' + esc(s.name) + '</h2>' +
       '<span class="ct">' + cardsLabel(s.cards) + '</span><button class="sec-tg" type="button" aria-expanded="true" aria-controls="b-' + s.id + '" aria-label="Collapse ' + esc(s.name) + '">' + chev + '</button></div>' +
+      (lead ? '<div class="blks lead" id="l-' + s.id + '">' + blockHTML(lead) + '</div>' : '') +
       '<p class="sec-blurb">' + inl(s.blurb) + '</p>' +
       (s.short ? '<div class="short"><p class="short-k">In short</p><ul>' + s.short.map(function (t) { return '<li>' + inl(t) + '</li>'; }).join('') + '</ul></div>' : '') +
       (s.subs.length ? '<div class="jump"><span class="jump-k">In this section</span>' + s.subs.map(function (b) {
         return '<button class="jchip" type="button" data-to="' + b.id + '">' + inl(b.t) + '<span class="n">' + b.n + '</span></button>';
       }).join('') + '</div>' : '') +
-      '<div class="blks" id="b-' + s.id + '">' + s.blocks.map(blockHTML).join('') + '</div></section>';
+      '<div class="blks" id="b-' + s.id + '">' + rest.map(blockHTML).join('') + '</div></section>';
   }
   /* optional: one annotated file whose lines link to the sections that explain them. With a group it opens
      that group; without one it sits at the top of the page, right under the hero, and comes first in the sidebar */
