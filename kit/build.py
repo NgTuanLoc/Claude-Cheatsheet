@@ -6,7 +6,8 @@ self-contained HTML file, and runs the structural checks first. Nothing is writt
 import argparse, glob, html, json, os, re, subprocess, sys
 from html.parser import HTMLParser
 
-KIT_VERSION = '1.4'
+KIT_VERSION = '1.5'
+HOME = 'https://ngtuanloc.github.io/Claude-Cheatsheet/'     # where the toolbar's Home button goes: the library's homepage
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 
@@ -87,6 +88,7 @@ parts = {
     '/*@@APP@@*/': tagged('kit/30-app.js', read(os.path.join(SRC, '30-app.js'))).rstrip('\n'),
     '@@TITLE@@': html.escape(info['title'] or 'Cheatsheet', quote=False),
     '@@KIT@@': KIT_VERSION,
+    '@@HOME@@': html.escape(HOME),
 }
 page = read(os.path.join(SRC, 'shell.html'))
 for k, v in parts.items():
@@ -96,7 +98,7 @@ for k, v in parts.items():
 
 if chr(0xFFFD) in page:
     errors.append('a U+FFFD replacement character: some text was saved with the wrong encoding')
-if re.search(r'/\*@@[A-Z]+@@\*/|@@(TITLE|KIT)@@', page):
+if re.search(r'/\*@@[A-Z]+@@\*/|@@(TITLE|KIT|HOME)@@', page):
     errors.append('unreplaced placeholder')
 
 # 4. tag balance of the static HTML (scripts and styles stripped) and its jump targets

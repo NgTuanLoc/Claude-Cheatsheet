@@ -20,13 +20,15 @@
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var COPY = {};
 
-  /* inline markup: `code`, **bold**, *italic* — never inside code spans */
+  /* inline markup: `code`, **bold**, *italic*. Bold may hold code spans; nothing is read inside a code span */
   function inl(s) {
-    return String(s == null ? '' : s).split('`').map(function (part, i) {
-      if (i % 2) return '<code>' + esc(part) + '</code>';
-      return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
-    }).join('');
+    var codes = [];
+    return esc(String(s == null ? '' : s).split('`').map(function (part, i) {
+      if (i % 2) { codes.push('<code>' + esc(part) + '</code>'); return '\u0001'; }
+      return part;
+    }).join('')).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[\s(\u0001])\*([^*\s\u0001][^*\u0001]*?)\*(?=[\s).,;:!?\u0001]|$)/g, '$1<i>$2</i>')
+      .replace(/\u0001/g, function () { return codes.shift(); });
   }
   function plain(s) { return String(s || '').replace(/`/g, '').replace(/\*\*/g, ''); }
 
@@ -462,7 +464,8 @@
 
   /* ---- search ---- */
   var q = $('#ncs-q'), hits = $('#hits'), timer;
-  q.placeholder = SEARCH.placeholder && !(window.matchMedia && window.matchMedia('(max-width: 760px)').matches) ? SEARCH.placeholder : 'Search the cheatsheet';
+  var narrow = function (px) { return !!(window.matchMedia && window.matchMedia('(max-width: ' + px + 'px)').matches); };
+  q.placeholder = narrow(560) ? 'Search' : SEARCH.placeholder && !narrow(760) ? SEARCH.placeholder : 'Search the cheatsheet';
   var blocks = $$('.blks > [data-id]'), TEXT = {};
   function btext(b) {
     var parts = [b.sec.code, b.sec.name, b.t, b.v, b.code, b.bad, b.good, b.note, b.badNote, b.goodNote, b.cap, b.capB, b.capF, b.text, b.kw, b.call && b.call.text];

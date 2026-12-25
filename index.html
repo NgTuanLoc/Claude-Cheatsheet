@@ -5,51 +5,258 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Cheatsheet Library</title>
+<meta name="description" content="One-page references for backend languages, web and mobile, databases, cloud, AI, security and interviews, sorted by topic, with a search across every section.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Spline+Sans:wght@400;600&family=Spline+Sans+Mono:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Spline+Sans:wght@400;500;600&family=Spline+Sans+Mono:wght@500;600&display=swap">
+<!-- the same saved theme and text size as every sheet -->
+<script>(function(){try{var t=localStorage.getItem('ncs-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}var f=parseFloat(localStorage.getItem('ncs-font'));if(f>=0.5&&f<=2){document.documentElement.style.setProperty('--fs',String(f));}}catch(e){}})();</script>
 <style>
-:root{--bg:#ffffff;--surface:#faf8f4;--ink:#1d1a16;--ink-2:#4f4940;--ink-3:#81796d;--line:#ebe5da;--accent:#95600a;--accent-fill:#e3a234;--accent-soft:#fbf1dc}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15120e;--surface:#1c1813;--ink:#f2ede5;--ink-2:#c9c1b4;--ink-3:#9a9184;--line:#2d271f;--accent:#ebb65c;--accent-fill:#e3a234;--accent-soft:#34270f}}
-:root[data-theme="dark"]{--bg:#15120e;--surface:#1c1813;--ink:#f2ede5;--ink-2:#c9c1b4;--ink-3:#9a9184;--line:#2d271f;--accent:#ebb65c;--accent-fill:#e3a234;--accent-soft:#34270f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Spline Sans',system-ui,sans-serif}
-main{max-width:760px;margin:0 auto;padding:56px 16px 80px}
-.eyebrow{font:600 11px/1.4 'Spline Sans Mono',ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0}
-h1{font:600 clamp(2.2rem,6vw,3.2rem)/1.05 Fraunces,Georgia,serif;letter-spacing:-.02em;margin:.3em 0 .4em}
-.lede{color:var(--ink-2);margin:0 0 32px;max-width:60ch}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-a.card{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px}
-a.card:hover,a.card:focus-visible{border-color:var(--accent-fill);background:var(--accent-soft);outline:none}
-.card h2{font:600 1.3rem/1.2 Fraunces,Georgia,serif;margin:0 0 4px}
-.card p{margin:0;color:var(--ink-2);font-size:15px}
+/* colours, fonts and controls match the sheets (kit/src/style.css) */
+:root{color-scheme:light;--fs:1;--bg:#ffffff;--surface:#faf8f4;--ink:#1d1a16;--ink-2:#4f4940;--ink-3:#81796d;--line:#ebe5da;--line-2:#d8d0c1;--accent:#95600a;--accent-fill:#e3a234;--accent-soft:#fbf1dc;
+  --f-serif:'Fraunces',Georgia,'Times New Roman',serif;--f-sans:'Spline Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--f-mono:'Spline Sans Mono',ui-monospace,'Cascadia Code',Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#15120e;--surface:#1c1813;--ink:#f2ede5;--ink-2:#c9c1b4;--ink-3:#9a9184;--line:#2d271f;--line-2:#3f372c;--accent:#ebb65c;--accent-soft:#34270f}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#15120e;--surface:#1c1813;--ink:#f2ede5;--ink-2:#c9c1b4;--ink-3:#9a9184;--line:#2d271f;--line-2:#3f372c;--accent:#ebb65c;--accent-soft:#34270f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(15px*var(--fs))/1.55 var(--f-sans);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-fill);outline-offset:2px;border-radius:6px}
+.top,main{max-width:1320px;margin:0 auto;padding-inline:clamp(16px,2.6vw,36px)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 93%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:8px;padding-block:10px}
+.search{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:9px;padding:0 8px 0 10px;background:var(--bg);color:var(--ink-3)}
+.search:focus-within{border-color:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
+.search svg,.tbtn svg{flex:none}
+.search input{flex:1;border:0;background:none;outline:0;padding:8px 0;font:inherit;font-size:16px;line-height:1.3;color:var(--ink)}
+.search input::placeholder{color:var(--ink-3)}
+.search kbd{font:500 11px var(--f-mono);border:1px solid var(--line-2);border-radius:5px;padding:1px 6px}
+#hits{font:500 12px var(--f-mono);white-space:nowrap}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-2);background:var(--bg);border-radius:8px;padding:6px 9px;min-height:36px;font-size:13px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.tbtn:hover{border-color:var(--ink-3);color:var(--ink)}
+.tbtn[aria-disabled="true"]{color:var(--ink-3);opacity:.5;cursor:default}
+.fs{display:flex;flex:none}
+.fs .tbtn{border-radius:0;margin-left:-1px}
+.fs .tbtn:first-child{border-radius:8px 0 0 8px;margin-left:0}
+.fs .tbtn:last-child{border-radius:0 8px 8px 0}
+#fs-val{min-width:52px;font:500 12px var(--f-mono);color:var(--ink-3)}
+.moon{display:none}
+:root[data-theme="dark"] .sun{display:none}:root[data-theme="dark"] .moon{display:block}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sun{display:none}:root:not([data-theme="light"]) .moon{display:block}}
+
+main{padding-block:44px 72px}
+h1{margin:0;font:600 calc(clamp(2.3rem,5.2vw,3.6rem)*var(--fs))/1.02 var(--f-serif);letter-spacing:-.025em}
+.lede{margin:14px 0 0;max-width:62ch;font-size:calc(17px*var(--fs));line-height:1.55;color:var(--ink-2)}
+/* the categories fit on one screen on a desktop, so the jump links are for smaller ones */
+.cats{display:none;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cats a{border:1px solid var(--line-2);border-radius:999px;padding:5px 13px;font-size:calc(14px*var(--fs));color:var(--ink);text-decoration:none}
+.cats a:hover{border-color:var(--accent-fill);background:var(--accent-soft)}
+.lib{columns:3 350px;column-gap:20px;margin-top:34px}
+.cat{break-inside:avoid;margin:0 0 20px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cat header{padding:14px 18px 13px;border-bottom:1px solid var(--line);background:var(--surface)}
+.cat h2{margin:0;font:600 calc(1.32rem*var(--fs))/1.2 var(--f-serif);letter-spacing:-.008em}
+.cat header p{margin:3px 0 0;font-size:calc(14px*var(--fs));line-height:1.4;color:var(--ink-2)}
+.cat ul{list-style:none;margin:0;padding:6px}
+.sheet{display:block;padding:9px 12px 10px;border-radius:8px;color:inherit;text-decoration:none}
+.sheet:hover,.sheet:focus-visible{background:var(--accent-soft)}
+.sheet b{display:block;font-size:calc(16px*var(--fs));font-weight:600;line-height:1.35}
+.sheet span{display:block;margin-top:1px;font-size:calc(13.8px*var(--fs));line-height:1.45;color:var(--ink-2)}
+/* sections that match the search, each a link into the sheet */
+.secs{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.secs a{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--line-2);border-radius:999px;padding:2px 11px 3px;font-size:calc(13px*var(--fs));line-height:1.5;color:var(--ink);text-decoration:none}
+.secs a:hover{border-color:var(--accent-fill);background:var(--accent-soft)}
+.secs i{font:600 calc(10.5px*var(--fs)) var(--f-mono);letter-spacing:.04em;color:var(--accent)}
+.secs small{align-self:center;font-size:calc(13px*var(--fs));color:var(--ink-3)}
+#empty{margin:34px 0 0;padding:26px;border:1px dashed var(--line-2);border-radius:12px;text-align:center;color:var(--ink-2)}
+@media (max-width:1150px){.cats{display:flex}body.searching .cats{display:none}.lib{margin-top:24px}}
+@media (max-width:600px){main{padding-top:28px}.search kbd,#fs-val{display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media print{.bar,.cats{display:none}}
 </style>
 </head>
 <body>
+<div class="bar"><div class="top" role="toolbar" aria-label="Page controls">
+  <label class="search" for="q">
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <input id="q" type="search" placeholder="Search every sheet: “jwt”, “window functions”, “docker”" aria-label="Search every sheet" autocomplete="off" spellcheck="false">
+    <span id="hits" aria-live="polite" hidden></span>
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <div class="fs" role="group" aria-label="Text size">
+    <button class="tbtn" id="fs-dn" type="button" title="Smaller text" aria-label="Smaller text">A−</button>
+    <button class="tbtn" id="fs-val" type="button" title="Text size (click to reset)" aria-label="Text size 100%">100%</button>
+    <button class="tbtn" id="fs-up" type="button" title="Larger text" aria-label="Larger text">A+</button>
+  </div>
+  <button class="tbtn" id="theme" type="button" title="Switch light / dark theme" aria-label="Switch light / dark theme">
+    <svg class="sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg class="moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.2 10.4A5.6 5.6 0 0 1 5.6 2.8a5.6 5.6 0 1 0 7.6 7.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  </button>
+</div></div>
 <main>
-  <p class="eyebrow">Cheatsheet library</p>
   <h1>Cheatsheets</h1>
-  <p class="lede">Reference pages for .NET, Go, SQL Server, React, Angular, Docker, Kubernetes, authentication, system design, interview prep and production engineering. Each one is a single self-contained page with search, diagrams, a text-size control and light/dark themes.</p>
-  <ul>
-    <li><a class="card" href="dotnet-cheatsheet.html"><h2>.NET Cheatsheet</h2><p>Copy-paste C#, ASP.NET Core and data-access patterns for .NET 10 LTS and C# 14, plus what&#39;s new in .NET 11 and C# 15. A diagram opens every section.</p></a></li>
-    <li><a class="card" href="sql-server-cheatsheet.html"><h2>SQL Server Cheatsheet</h2><p>Copy-paste T-SQL for SQL Server 2025 and Azure SQL, from everyday queries to locking, indexing, tuning and deploying with database projects.</p></a></li>
-    <li><a class="card" href="postgresql-cheatsheet.html"><h2>PostgreSQL Cheatsheet</h2><p>Everyday PostgreSQL 19 for application developers: queries, upserts, transactions and MVCC, indexes, JSONB and text search, Npgsql and EF Core, EXPLAIN and tuning, backups, replication and upgrades. A diagram opens every section.</p></a></li>
-    <li><a class="card" href="react-javascript-cheatsheet.html"><h2>React &amp; JavaScript Cheatsheet</h2><p>JavaScript, TypeScript and React patterns for React 19.3, TypeScript 7 and ES2026.</p></a></li>
-    <li><a class="card" href="react-native-cheatsheet.html"><h2>React Native Cheatsheet</h2><p>Everyday iOS and Android apps with Expo SDK 58, React Native 0.88 and Expo Router: screens, lists, navigation, data and sign-in, device features, animation, tests and store releases.</p></a></li>
-    <li><a class="card" href="angular-cheatsheet.html"><h2>Angular Cheatsheet</h2><p>Signal-first, zoneless Angular 22.3 patterns with TypeScript 6, RxJS 7 and NgRx 22.</p></a></li>
-    <li><a class="card" href="go-cheatsheet.html"><h2>Go Cheatsheet</h2><p>Everyday Go 1.27, from syntax to a production web service: types, generics, errors, concurrency, HTTP, JSON, databases, testing and shipping.</p></a></li>
-    <li><a class="card" href="rust-cheatsheet.html"><h2>Rust Cheatsheet</h2><p>Everyday Rust 1.100 for C# and TypeScript developers: ownership and borrowing, traits and enums, iterators, errors and tests, async Tokio and an axum web API.</p></a></li>
-    <li><a class="card" href="linux-command-line-cheatsheet.html"><h2>Linux Command Line Cheatsheet</h2><p>The everyday Linux command line on Ubuntu 26.04 LTS: files, grep, sed, awk and jq, pipes and bash scripts, permissions and packages, processes, systemd and logs, networking, curl, SSH and rsync, with Fedora and RHEL equivalents and WSL.</p></a></li>
-    <li><a class="card" href="docker-kubernetes-cheatsheet.html"><h2>Docker &amp; Kubernetes Cheatsheet</h2><p>Docker, Compose, kubectl and manifest patterns for shipping .NET 10 services to AKS on Kubernetes 1.37.</p></a></li>
-    <li><a class="card" href="azure-cheatsheet.html"><h2>Azure Cheatsheet</h2><p>Everyday Azure for .NET developers: managed identities and Key Vault, App Service, Functions, Container Apps and AKS, SQL, Cosmos DB and Foundry models, Service Bus and private networking, OIDC deploys, monitoring and cost, in C#, az CLI and Terraform.</p></a></li>
-    <li><a class="card" href="claude-code-cheatsheet.html"><h2>Claude Code Cheatsheet</h2><p>Everyday Claude Code: prompting and plan mode, context and rewind, CLAUDE.md and permissions, skills, subagents, hooks, MCP, and claude -p in CI.</p></a></li>
-    <li><a class="card" href="ai-engineer-cheatsheet.html"><h2>AI Engineer Cheatsheet</h2><p>Building on LLMs in Python with the Claude API: calls, streaming and structured output, prompting, RAG with pgvector, tools, agents and MCP, evals, safety, cost and production.</p></a></li>
-    <li><a class="card" href="auth-workflows-cheatsheet.html"><h2>Auth Workflows Cheatsheet</h2><p>API keys, sessions and cookies, passkeys, JWTs, OAuth 2, OpenID Connect, single sign-on and SAML, in pictures and plain words, with ASP.NET Core and TypeScript code.</p></a></li>
-    <li><a class="card" href="system-design-cheatsheet.html"><h2>System Design Interview Cheatsheet</h2><p>The 45-minute design round: one request’s journey from tap to database, then the framework, numbers, building blocks, patterns from caching to domain-driven design and micro-frontends, and 51 worked case studies.</p></a></li>
-    <li><a class="card" href="coding-interview-cheatsheet.html"><h2>Coding Interview Cheatsheet</h2><p>The method, complexity budget, C# that saves minutes, data structures and the patterns behind most problems.</p></a></li>
-    <li><a class="card" href="english-fluency-cheatsheet.html"><h2>English Fluency Cheatsheet</h2><p>Grammar, sounds and structures for Vietnamese speakers heading for C1, with the typical mistake and the fix for each, drills and example lines read aloud.</p></a></li>
-    <li><a class="card" href="failure-modes-and-fixes.html"><h2>Failure Modes &amp; Fixes</h2><p>Production bugs as a lookup table: symptom, broken/fixed diagram, fix, and how to detect it.</p></a></li>
-  </ul>
+  <p class="lede">One-page references for building software and talking about it, sorted by topic. Each sheet has diagrams, code to copy and its own search, and its Home button brings you back here.</p>
+<!-- sheets:start (written by home.py from manifest.json, do not edit by hand) -->
+  <nav class="cats" aria-label="Categories">
+    <a href="#backend">Backend languages</a>
+    <a href="#web">Web and mobile</a>
+    <a href="#data">Databases</a>
+    <a href="#cloud">Cloud and DevOps</a>
+    <a href="#ai">AI</a>
+    <a href="#safe">Security and reliability</a>
+    <a href="#career">Interviews and English</a>
+  </nav>
+  <div class="lib" id="lib">
+    <section class="cat" id="backend" aria-labelledby="h-backend">
+      <header><h2 id="h-backend">Backend languages</h2><p>What do I build the service in?</p></header>
+      <ul>
+        <li><a class="sheet" href="dotnet-cheatsheet.html"><b>.NET</b><span>C# 14, ASP.NET Core, EF Core and dependency injection on .NET 10 LTS, plus what’s new in .NET 11</span></a></li>
+        <li><a class="sheet" href="python-cheatsheet.html"><b>Python</b><span>Python 3.15 from syntax to FastAPI: typing, asyncio, SQLAlchemy, pandas, pytest and uv</span></a></li>
+        <li><a class="sheet" href="go-cheatsheet.html"><b>Go</b><span>Go 1.27: types, errors, goroutines, HTTP services, databases, testing and shipping</span></a></li>
+        <li><a class="sheet" href="rust-cheatsheet.html"><b>Rust</b><span>Rust 1.100 for C# and TypeScript developers: ownership, traits, errors, async Tokio and axum</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="web" aria-labelledby="h-web">
+      <header><h2 id="h-web">Web and mobile</h2><p>What do people see and tap?</p></header>
+      <ul>
+        <li><a class="sheet" href="react-javascript-cheatsheet.html"><b>React &amp; JavaScript</b><span>JavaScript, TypeScript 7 and React 19.3: hooks, effects, forms, routing, Next.js and Tailwind</span></a></li>
+        <li><a class="sheet" href="react-native-cheatsheet.html"><b>React Native</b><span>iOS and Android apps with Expo SDK 58: screens, navigation, offline data, store releases</span></a></li>
+        <li><a class="sheet" href="angular-cheatsheet.html"><b>Angular</b><span>Angular 22.3 with signals: components, RxJS, resources, forms, router, server rendering</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="data" aria-labelledby="h-data">
+      <header><h2 id="h-data">Databases</h2><p>Where does the data live?</p></header>
+      <ul>
+        <li><a class="sheet" href="sql-server-cheatsheet.html"><b>SQL Server</b><span>T-SQL on SQL Server 2025 and Azure SQL: queries, locking, indexes, tuning, database projects</span></a></li>
+        <li><a class="sheet" href="postgresql-cheatsheet.html"><b>PostgreSQL</b><span>PostgreSQL 19: queries, MVCC, indexes, JSONB, text search, EXPLAIN, backups, replication</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="cloud" aria-labelledby="h-cloud">
+      <header><h2 id="h-cloud">Cloud and DevOps</h2><p>How does it reach a server and stay up?</p></header>
+      <ul>
+        <li><a class="sheet" href="linux-command-line-cheatsheet.html"><b>Linux Command Line</b><span>Files, grep and awk, bash scripts, systemd, SSH and curl on Ubuntu 26.04, Fedora and WSL</span></a></li>
+        <li><a class="sheet" href="docker-kubernetes-cheatsheet.html"><b>Docker &amp; Kubernetes</b><span>Dockerfiles, Compose, kubectl, manifests, Helm and AKS on Kubernetes 1.37</span></a></li>
+        <li><a class="sheet" href="azure-cheatsheet.html"><b>Azure</b><span>Managed identities, App Service, Functions, Container Apps, Service Bus and Terraform</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="ai" aria-labelledby="h-ai">
+      <header><h2 id="h-ai">AI</h2><p>How do I build with AI, and code with it?</p></header>
+      <ul>
+        <li><a class="sheet" href="claude-code-cheatsheet.html"><b>Claude Code</b><span>Prompting, plan mode, CLAUDE.md, permissions, skills, subagents, hooks, MCP and CI</span></a></li>
+        <li><a class="sheet" href="ai-engineer-cheatsheet.html"><b>AI Engineer</b><span>LLM apps in Python with the Claude API: prompting, RAG, tools, agents, evals and cost</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="safe" aria-labelledby="h-safe">
+      <header><h2 id="h-safe">Security and reliability</h2><p>Who is calling, and what can go wrong?</p></header>
+      <ul>
+        <li><a class="sheet" href="auth-workflows-cheatsheet.html"><b>Auth Workflows</b><span>Sessions, passkeys, JWTs, OAuth 2, OpenID Connect, single sign-on and SAML in pictures</span></a></li>
+        <li><a class="sheet" href="failure-modes-and-fixes.html"><b>Failure Modes &amp; Fixes</b><span>Production bugs as a lookup table: the symptom, a broken and fixed diagram, and the fix</span></a></li>
+      </ul>
+    </section>
+    <section class="cat" id="career" aria-labelledby="h-career">
+      <header><h2 id="h-career">Interviews and English</h2><p>How do I get the job and speak up in it?</p></header>
+      <ul>
+        <li><a class="sheet" href="system-design-cheatsheet.html"><b>System Design Interview</b><span>The 45-minute round: a framework, the numbers, building blocks and 51 worked case studies</span></a></li>
+        <li><a class="sheet" href="coding-interview-cheatsheet.html"><b>Coding Interview</b><span>The patterns behind most problems, and 160 solved in C# with a picture for each</span></a></li>
+        <li><a class="sheet" href="english-fluency-cheatsheet.html"><b>English Fluency</b><span>Speaking and writing at work, for Vietnamese speakers heading for C1</span></a></li>
+      </ul>
+    </section>
+  </div>
+  <script type="application/json" id="idx">{"dotnet-cheatsheet.html":[["s-pipe","PIPE","Middleware order, top to bottom"],["s-cs","CS","Modern C#"],["s-typ","TYP","Types and equality"],["s-pat","PAT","Pattern matching"],["s-gen","GEN","Generics and generic math"],["s-col","COL","Collections and LINQ"],["s-bcl","BCL","Strings, money and time"],["s-thr","THR","Processes and threads"],["s-asy","ASY","Async and concurrency"],["s-mem","MEM","Memory and performance"],["s-aot","AOT","Source generators and Native AOT"],["s-di","DI","Dependency injection"],["s-cfg","CFG","Configuration and options"],["s-log","LOG","Logging and OpenTelemetry"],["s-host","HOST","Background work and hosting"],["s-mw","MW","Middleware pipeline"],["s-api","API","Minimal APIs"],["s-ctr","CTR","API contracts"],["s-sec","SEC","Security building blocks"],["s-ef","EF","EF Core"],["s-dap","DAP","Dapper and ADO.NET"],["s-cache","CACHE","Caching"],["s-http","HTTP","HttpClient, JSON and resilience"],["s-msg","MSG","Messaging and the outbox"],["s-tst","TST","Testing"],["s-cli","CLI","CLI, build and tooling"],["s-dep","DEP","Aspire and deployment"],["s-ver","VER","Versions and support"],["s-net11","NET11","What's new in .NET 11"]],
+"python-cheatsheet.html":[["s-run","RUN","How Python runs your code"],["s-setup","SETUP","Set up with uv"],["s-from","FROM","Coming from C# or TypeScript"],["s-basic","BASIC","Values and operators"],["s-flow","FLOW","Decisions and loops"],["s-func","FUNC","Functions"],["s-mod","MOD","Modules and imports"],["s-list","LIST","Lists and tuples"],["s-dict","DICT","Dicts and sets"],["s-str","STR","Strings and text"],["s-comp","COMP","Comprehensions"],["s-iter","ITER","Iterators and generators"],["s-num","NUM","Numbers, dates and time"],["s-ref","REF","Names, objects and copies"],["s-cls","CLS","Classes"],["s-dc","DC","Dataclasses and enums"],["s-typ","TYPE","Type hints"],["s-proto","PROTO","Protocols and generics"],["s-deco","DECO","Decorators"],["s-err","ERR","Exceptions"],["s-ctx","WITH","Context managers"],["s-file","FILE","Files, JSON and CSV"],["s-cli","CLI","Command-line tools"],["s-auto","AUTO","Automation scripts"],["s-log","LOG","Logging"],["s-par","PAR","Threads and processes"],["s-async","ASYNC","asyncio"],["s-http","HTTP","Calling APIs with httpx"],["s-api","API","Web APIs with FastAPI"],["s-pyd","PYD","Pydantic models"],["s-sql","SQL","Databases with SQLAlchemy"],["s-np","NP","NumPy arrays"],["s-pd","PD","pandas"],["s-pl","PL","Polars"],["s-test","TEST","Testing with pytest"],["s-lint","LINT","Lint, format and type check"],["s-perf","PERF","Debug and profile"],["s-ship","SHIP","Package and deploy"],["s-ver","VER","Versions and what’s new"]],
+"go-cheatsheet.html":[["s-core","CORE","How Go works"],["s-terms","TERMS","Words you need"],["s-basic","BASIC","Syntax basics"],["s-func","FUNC","Functions and defer"],["s-ptr","PTR","Values and pointers"],["s-struct","STRUCT","Structs and methods"],["s-slice","SLICE","Slices and arrays"],["s-map","MAP","Maps"],["s-str","STR","Strings, bytes and runes"],["s-iface","IFACE","Interfaces"],["s-gen","GEN","Generics"],["s-err","ERR","Errors"],["s-iter","ITER","Iterators"],["s-goroutine","GO","Goroutines"],["s-chan","CHAN","Channels and select"],["s-sync","SYNC","Mutexes and atomics"],["s-ctx","CTX","Context"],["s-pat","PAT","Concurrency patterns"],["s-http","HTTP","HTTP server"],["s-json","JSON","JSON"],["s-client","CLIENT","HTTP client"],["s-log","LOG","Logging and config"],["s-db","DB","Databases"],["s-test","TEST","Testing"],["s-perf","PERF","Benchmarks and profiling"],["s-mod","MOD","Modules and dependencies"],["s-tool","TOOL","The go command and tooling"],["s-ship","SHIP","Deploying a service"],["s-ver","VER","Versions and what’s new"]],
+"rust-cheatsheet.html":[["s-cargo","CARGO","Cargo and the toolchain"],["s-from","FROM","Coming from C# or TypeScript"],["s-types","TYPE","Variables and types"],["s-flow","FLOW","Functions and control flow"],["s-mods","MOD","Modules and crates"],["s-own","OWN","Ownership and moves"],["s-borrow","BOR","Borrowing"],["s-life","LIFE","Lifetimes"],["s-fix","FIX","Fixing common compiler errors"],["s-str","STR","Strings and text"],["s-ptr","PTR","Smart pointers"],["s-struct","STRUCT","Structs and methods"],["s-enum","ENUM","Enums and pattern matching"],["s-opt","OPT","Option and Result"],["s-trait","TRAIT","Traits"],["s-gen","GEN","Generics"],["s-coll","COLL","Collections"],["s-iter","ITER","Iterators"],["s-clos","CLOS","Closures"],["s-err","ERR","Error handling"],["s-test","TEST","Testing"],["s-tool","TOOL","Lints, docs and logging"],["s-thread","THR","Threads"],["s-sync","SYNC","Shared state"],["s-async","ASYNC","Async and Tokio"],["s-serde","SERDE","JSON with serde"],["s-web","WEB","Web APIs with axum"],["s-io","IO","Files, input and config"]],
+"react-javascript-cheatsheet.html":[["s-js","JS","Everyday syntax"],["s-val","VAL","Values, equality and copies"],["s-arr","ARR","Arrays, Map and Set"],["s-str","STR","Numbers, text and dates"],["s-ts","TS","TypeScript types"],["s-asy","ASY","Promises and async/await"],["s-net","NET","Calling APIs"],["s-dom","DOM","Browser APIs"],["s-jsx","JSX","Components and JSX"],["s-state","STATE","State and updates"],["s-eff","EFF","Effects"],["s-hook","HOOK","Custom hooks"],["s-perf","PERF","Rendering performance"],["s-data","DATA","Server data"],["s-form","FORM","Forms and validation"],["s-store","STORE","Shared state"],["s-route","ROUTE","Routing"],["s-rsc","RSC","Server Components and Next.js"],["s-css","CSS","Styling with Tailwind"],["s-tst","TST","Testing"],["s-sec","SEC","Security in the browser"],["s-tool","TOOL","Project setup and tooling"],["s-ver","VER","Versions and support"]],
+"react-native-cheatsheet.html":[["s-core","CORE","How React Native works"],["s-terms","TERMS","Words you need"],["s-web","WEB","Coming from React on the web"],["s-setup","SETUP","Create and run an app"],["s-ui","UI","Core components"],["s-style","STYLE","Styling and layout"],["s-list","LIST","Lists"],["s-form","FORM","Text input and forms"],["s-safe","SAFE","Safe areas and platform differences"],["s-a11y","A11Y","Accessibility"],["s-route","ROUTE","Expo Router basics"],["s-stack","STACK","Stacks, tabs and modals"],["s-guard","GUARD","Protected routes and sign-in"],["s-link","LINK","Deep links"],["s-fetch","FETCH","Server data"],["s-state","STATE","App state"],["s-store","STORE","Storage on the device"],["s-auth","AUTH","Signing in"],["s-offline","SYNC","Offline and sync"],["s-perm","PERM","Permissions and device features"],["s-push","PUSH","Notifications"],["s-anim","ANIM","Animations"],["s-gest","GEST","Gestures"],["s-native","NATIVE","Native code and config plugins"],["s-life","LIFE","App lifecycle and background work"],["s-debug","DEBUG","Debugging"],["s-perf","PERF","Performance"],["s-test","TEST","Testing"],["s-build","BUILD","Builds and signing"],["s-release","SHIP","Store releases and OTA updates"],["s-ver","VER","Versions"]],
+"angular-cheatsheet.html":[["s-cmp","CMP","Components, inputs and outputs"],["s-tpl","TPL","Template syntax"],["s-flow","FLOW","Control flow and @defer"],["s-dir","DIR","Directives and pipes"],["s-sig","SIG","Signals"],["s-cd","CD","Change detection"],["s-rx","RX","RxJS and signals"],["s-di","DI","Services and dependency injection"],["s-http","HTTP","HttpClient"],["s-res","RES","Resources: loading data"],["s-state","STATE","Sharing state"],["s-rt","RT","Router"],["s-form","FORM","Forms"],["s-ui","UI","Styles, animations and accessibility"],["s-perf","PERF","Loading fast"],["s-ssr","SSR","Server rendering and hydration"],["s-tst","TST","Testing"],["s-cli","CLI","CLI and workspace"],["s-ng1","NG1","Coming from AngularJS"],["s-ver","VER","Versions and support"]],
+"sql-server-cheatsheet.html":[["s-run","RUN","How a query or command runs"],["s-sel","SEL","SELECT basics"],["s-join","JOIN","Joins, APPLY and set operators"],["s-agg","AGG","GROUP BY and aggregates"],["s-win","WIN","Window functions"],["s-cte","CTE","CTEs and subqueries"],["s-fn","FN","Text, date and number functions"],["s-dml","DML","Insert, update, delete and upsert"],["s-tx","TX","Transactions and errors"],["s-iso","ISO","Isolation levels"],["s-lock","LOCK","Blocking, deadlocks and lock hints"],["s-type","TYPE","Data types"],["s-tbl","TABLE","Tables, keys and schema changes"],["s-idx","IDX","Indexes"],["s-json","JSON","JSON"],["s-hist","HIST","History and change tracking"],["s-proc","PROC","Procedures, functions, views, triggers"],["s-dyn","DYN","Dynamic SQL"],["s-tmp","TMP","Temp tables and table parameters"],["s-plan","PLAN","Execution plans and statistics"],["s-sarg","SARG","Filters that can use an index"],["s-sniff","SNIFF","Parameter sniffing"],["s-qs","QS","Query Store and live activity"],["s-proj","PROJ","Database projects"],["s-sec","SEC","Security"],["s-bak","BAK","Backup and restore"],["s-az","AZ","Azure SQL and connections"],["s-adm","ADM","Admin queries"],["s-ver","VER","Versions and support"]],
+"postgresql-cheatsheet.html":[["s-run","RUN","How a query or a change runs"],["s-psql","PSQL","psql, the command line"],["s-obj","OBJ","Databases, schemas and roles"],["s-type","TYPE","Data types"],["s-sel","SEL","SELECT, filter and sort"],["s-join","JOIN","Joins"],["s-agg","AGG","Group and summarize"],["s-win","WIN","Window functions"],["s-cte","CTE","CTEs and subqueries"],["s-fn","FN","Text, dates and casts"],["s-dml","DML","Insert, update and upsert"],["s-tx","TX","Transactions and isolation"],["s-mvcc","MVCC","MVCC and VACUUM"],["s-lock","LOCK","Locks and queues"],["s-table","TABLE","Tables and constraints"],["s-idx","IDX","Indexes"],["s-json","JSON","JSONB"],["s-srch","SRCH","Text search"],["s-part","PART","Partitioning"],["s-view","VIEW","Views"],["s-func","FUNC","Functions and procedures"],["s-trig","TRIG","Triggers"],["s-ext","EXT","Extensions"],["s-npg","NPG","Npgsql"],["s-ef","EF","EF Core"],["s-plan","PLAN","Read EXPLAIN"],["s-sarg","SARG","Index-friendly queries"],["s-stat","STAT","Statistics and pg_stat_statements"],["s-conf","CONF","Memory, config and pooling"],["s-sec","SEC","Roles, privileges and RLS"],["s-mig","MIG","Safe schema changes"],["s-bak","BAK","Backup and restore"],["s-repl","REPL","Replication and failover"],["s-adm","ADM","Monitoring and maintenance"],["s-ver","VER","Versions and upgrades"]],
+"linux-command-line-cheatsheet.html":[["s-core","CORE","How a command runs"],["s-terms","TERMS","Words you need"],["s-nav","NAV","Moving around the file tree"],["s-keys","KEYS","Shortcuts and history"],["s-wsl","WSL","Linux on Windows with WSL"],["s-file","FILE","Create, copy, move, delete"],["s-view","VIEW","Reading files"],["s-find","FIND","Finding files"],["s-edit","EDIT","Editing files in the terminal"],["s-arch","ARCH","Archives and compression"],["s-grep","GREP","Searching with grep"],["s-text","TEXT","Sort, count and cut"],["s-sed","SED","Find and replace with sed"],["s-awk","AWK","Columns, filters and sums with awk"],["s-jq","JQ","JSON with jq"],["s-pipe","PIPE","Redirection and pipes"],["s-var","VAR","Variables, quoting and expansion"],["s-env","ENV","Environment, PATH and startup files"],["s-script","SCRIPT","Bash scripts"],["s-safe","SAFE","Scripts that fail safely"],["s-cron","CRON","Run on a schedule"],["s-perm","PERM","Permissions"],["s-user","USER","Users, groups and sudo"],["s-pkg","PKG","Installing software"],["s-proc","PROC","Processes and signals"],["s-jobs","JOBS","Background jobs and tmux"],["s-svc","SVC","Services with systemd"],["s-log","LOG","Logs and the journal"],["s-disk","DISK","Disk, memory and load"],["s-net","NET","Network checks"],["s-curl","CURL","HTTP with curl"],["s-ssh","SSH","SSH and keys"],["s-copy","COPY","Copying between machines"]],
+"docker-kubernetes-cheatsheet.html":[["s-core","CORE","Core ideas"],["s-tools","TOOLS","Tools and terms"],["s-run","RUN","Run containers"],["s-df","DF","Write a Dockerfile"],["s-img","IMG","Build and share images"],["s-vol","VOL","Data and networks"],["s-cmp","CMP","Compose"],["s-k8s","K8S","How Kubernetes works"],["s-lab","LAB","A practice cluster"],["s-ctl","CTL","kubectl"],["s-yaml","YAML","Manifests and labels"],["s-wl","WL","Workloads"],["s-cfg","CFG","Config, secrets and storage"],["s-svc","SVC","Services and DNS"],["s-edge","EDGE","Traffic from outside"],["s-roll","ROLL","Updates without downtime"],["s-res","RES","CPU, memory and autoscaling"],["s-probe","PROBE","Health checks"],["s-sch","SCHED","Scheduling: where Pods run"],["s-life","LIFE","Pod status"],["s-dbg","DBG","Debugging"],["s-obs","OBS","Logs, metrics and traces"],["s-helm","HELM","Helm and Kustomize"],["s-cicd","CICD","CI/CD and GitOps"],["s-sec","SEC","Security"],["s-aks","AKS","AKS and ACR"]],
+"azure-cheatsheet.html":[["s-core","CORE","How Azure is organised"],["s-terms","TERMS","Words you need"],["s-cli","CLI","The az CLI, azd and the portal"],["s-iac","IAC","Infrastructure as code with Terraform"],["s-entra","ENTRA","Microsoft Entra ID"],["s-mi","MI","Managed identities and DefaultAzureCredential"],["s-rbac","RBAC","Role assignments: who can do what"],["s-kv","KV","Key Vault"],["s-cfg","CFG","App Configuration and feature flags"],["s-pick","PICK","Choose where your code runs"],["s-app","APP","App Service"],["s-func","FUNC","Azure Functions"],["s-aca","ACA","Azure Container Apps"],["s-aks","AKS","Azure Kubernetes Service"],["s-acr","ACR","Azure Container Registry"],["s-stor","STOR","Storage accounts and Blob Storage"],["s-sql","SQL","Azure SQL Database and PostgreSQL"],["s-cosmos","COSMOS","Azure Cosmos DB"],["s-cache","CACHE","Azure Managed Redis"],["s-ai","AI","AI models with Microsoft Foundry"],["s-msg","MSG","Choose a messaging service"],["s-sb","SB","Service Bus"],["s-eh","EH","Event Hubs"],["s-eg","EG","Event Grid"],["s-apim","APIM","API Management"],["s-net","NET","Networking: VNets, private endpoints, front doors"],["s-cicd","CICD","Deploy from CI with OIDC"],["s-mon","MON","Azure Monitor: metrics, logs, alerts"],["s-appi","APPI","Application Insights and OpenTelemetry"],["s-kql","KQL","Query logs with KQL"],["s-rel","REL","Reliability: zones, backups, retries"],["s-cost","COST","Cost: budgets, tags and cheaper choices"]],
+"claude-code-cheatsheet.html":[["s-core","CORE","How it works"],["s-terms","TERMS","Words you need"],["s-inst","INST","Install and sign in"],["s-keys","KEYS","The prompt box and keys"],["s-prompt","PROMPT","Prompts that work"],["s-plan","PLAN","Plan before you build"],["s-cmd","CMD","Everyday commands"],["s-ctx","CTX","The context window"],["s-rew","REW","Undo with checkpoints"],["s-sess","SESS","Resume, name and branch sessions"],["s-model","MODEL","Models, effort and cost"],["s-mem","MEM","CLAUDE.md, rules and memory"],["s-mode","MODE","Permission modes"],["s-perm","PERM","Allow, ask and deny rules"],["s-set","SET","Settings files"],["s-ext","EXT","Pick the right feature"],["s-skill","SKILL","Skills and custom commands"],["s-agent","AGENT","Subagents"],["s-hook","HOOK","Hooks"],["s-mcp","MCP","MCP servers"],["s-plug","PLUG","Plugins"],["s-head","HEAD","Scripts with claude -p"],["s-ci","CI","GitHub Actions"],["s-par","PAR","Parallel and long-running work"],["s-dbg","DBG","When things go wrong"]],
+"ai-engineer-cheatsheet.html":[["s-core","CORE","How an LLM app works"],["s-terms","TERMS","Words you need"],["s-tok","TOK","Tokens, context and cost"],["s-model","MODEL","Choosing a model"],["s-api","API","The Messages API"],["s-stream","STREAM","Streaming"],["s-json","JSON","Structured output"],["s-media","MEDIA","Images, PDFs and files"],["s-rely","RELY","Errors, retries and limits"],["s-prompt","PROMPT","Prompt basics"],["s-shots","FEW","Examples and templates"],["s-think","THINK","Thinking and effort"],["s-ctx","CTX","Context engineering"],["s-emb","EMB","Embeddings"],["s-chunk","CHUNK","Loading and chunking"],["s-vec","VEC","Vector store with pgvector"],["s-rag","RAG","The RAG pipeline"],["s-srch","SRCH","Better retrieval"],["s-tool","TOOL","Tool use"],["s-agent","AGENT","Agents and workflow patterns"],["s-mcp","MCP","MCP: plug-in tools"],["s-mem","MEM","Memory and state"],["s-sdk","SDK","Frameworks and SDKs"],["s-eval","EVAL","Evals"],["s-obs","OBS","Tracing and monitoring"],["s-safe","SAFE","Prompt injection and guardrails"],["s-cost","COST","Cost and latency"],["s-prod","PROD","Production patterns"],["s-tune","TUNE","Fine-tuning and open models"]],
+"auth-workflows-cheatsheet.html":[["s-big","BIG","Sign-in in one picture"],["s-core","CORE","Core ideas"],["s-terms","TERMS","Words you need"],["s-http","HTTP","HTTP auth: Basic and Bearer"],["s-pick","PICK","Choosing a method"],["s-pwd","PWD","Passwords"],["s-sess","SESS","Sessions and cookies"],["s-mfa","MFA","Multi-factor authentication"],["s-passk","PASSK","Passkeys (WebAuthn)"],["s-jwt","JWT","JSON Web Tokens (JWT)"],["s-key","KEY","API keys"],["s-sig","SIG","Signed requests and webhooks"],["s-oauth","OAUTH","OAuth 2 in plain words"],["s-code","CODE","Authorization code + PKCE"],["s-token","TOKEN","Access and refresh tokens"],["s-spa","SPA","Browser apps and the BFF"],["s-native","NATIVE","Mobile, desktop, CLI and TV apps"],["s-s2s","S2S","Service to service"],["s-oidc","OIDC","OpenID Connect"],["s-sso","SSO","Single sign-on and sign-out"],["s-saml","SAML","SAML 2.0"],["s-ent","ENT","Company directories: Entra ID, Kerberos, LDAP, SCIM"],["s-dbg","DBG","Debugging 401s, 403s and redirects"],["s-atk","ATK","Attacks and defences"],["s-test","TEST","Testing auth"]],
+"failure-modes-and-fixes.html":[["g-con","CON","Concurrency & Consistency"],["g-net","NET",".NET Async & Runtime"],["g-db","DB","Data & Queries"],["g-perf","PERF","Performance & Resources"],["g-msg","MSG","Messaging & Events"],["g-res","RES","Resilience & Distributed State"],["g-az","AZ","Azure Platform"],["g-sec","SEC","Security & Identity"],["g-fe","FE","Frontend & React"],["g-ops","OPS","Delivery, Testing & Operations"],["g-cor","COR","Correctness Traps"],["g-arc","ARC","Architecture & Code Health"]],
+"system-design-cheatsheet.html":[["s-flow","FLOW","The 45-minute framework"],["s-num","NUM","Numbers to know"],["s-est","EST","Back-of-envelope estimation"],["s-blk","BLK","Building blocks"],["s-api","API","APIs and real-time"],["s-db","DB","Databases"],["s-cache","CACHE","Caching"],["s-msg","MSG","Messaging and async work"],["s-tech","TECH","Key technologies"],["s-idx","IDX","Storage engines and indexes"],["s-pat","PAT","Recurring problems"],["s-rel","REL","Reliability and resilience"],["s-dist","DIST","Distributed systems"],["s-style","STYLE","Architecture styles and data pipelines"],["s-ddd","DDD","Domain-driven design"],["s-mfe","MFE","Micro-frontends"],["s-sec","SEC","Security essentials"],["s-obs","OBS","Observability"],["s-ops","OPS","Deploy, migrate, run in regions"],["s-play","PLAY","Case studies at a glance"],["s-feed","FEED","Read-heavy: feeds, lookups, search"],["s-rtm","RTM","Real-time: chat, live updates, collaboration"],["s-geo","GEO","Location: nearby, matching, maps"],["s-txn","TXN","Correctness: money, stock, bookings"],["s-media","MEDIA","Large objects: video, photos, files"],["s-data","DATA","Write-heavy: pipelines, counters, rankings"],["s-inf","INF","Infrastructure: design the building block"],["s-ai","AI","LLM-backed systems"],["s-real","REAL","How real systems did it"],["s-trade","TRADE","Trade-offs to say out loud"],["s-check","CHECK","Final checklist"],["s-terms","TERMS","Glossary: terms in plain words"]],
+"coding-interview-cheatsheet.html":[["s-mth","MTH","The coding round"],["s-big","BIG","Complexity and constraints"],["s-pick","PICK","Which pattern?"],["s-test","TEST","Test, debug and finish"],["s-prac","PRAC","Problem list and practice plan"],["s-terms","TERMS","Glossary"],["s-cs","CS","C# for interviews"],["s-coll","COLL","Collections for algorithms"],["s-trap","TRAP","C# traps that cost the round"],["s-arr","ARR","Arrays and prefix sums"],["s-hash","HASH","Hash maps and sets"],["s-two","TWO","Two pointers"],["s-win","WIN","Sliding window"],["s-stk","STK","Stacks and monotonic stacks"],["s-str","STR","Tries and string algorithms"],["s-sort","SORT","Sorting and selection"],["s-bin","BIN","Binary search"],["s-heap","HEAP","Heaps and PriorityQueue"],["s-int","INT","Intervals and sweep line"],["s-des","DES","Design a data structure"],["s-ll","LL","Linked lists"],["s-tree","TREE","Binary trees"],["s-bst","BST","BSTs and traversal order"],["s-graph","GRAPH","Graph traversal"],["s-sp","SP","Shortest paths and spanning trees"],["s-dsu","DSU","Union-find"],["s-bt","BT","Backtracking"],["s-dp","DP","Dynamic programming"],["s-dp2","DP2","DP on amounts, strings and grids"],["s-grd","GRD","Greedy"],["s-bit","BIT","Bit manipulation"],["s-math","MATH","Math and big numbers"]],
+"english-fluency-cheatsheet.html":[["s-big","BIG","From idea to sentence"],["s-flu","FLU","How fluency works"],["s-chk","CHK","Chunks & collocations"],["s-drl","DRL","Daily practice"],["s-plan","PLAN","Track your progress"],["s-vn","VN","Vietnamese → English"],["s-tns","TNS","Tenses that carry meaning"],["s-art","ART","Articles & countable nouns"],["s-vrb","VRB","Verb patterns"],["s-qst","QST","Questions"],["s-mod","MOD","Modals: certainty & politeness"],["s-lnk","LNK","Linking words"],["s-cpx","CPX","Longer sentences"],["s-frm","FRM","Answer frames"],["s-sig","SIG","Long turns: signposts & emphasis"],["s-fil","FIL","Keep talking: buy time, repair, describe"],["s-cnv","CNV","Conversation moves"],["s-snd","SND","Sounds that change meaning"],["s-str","STR","Word & sentence stress"],["s-rhy","RHY","Rhythm, linking & intonation"],["s-sen","SEN","Sentence mechanics"],["s-cnc","CNC","Clear & concise"],["s-par","PAR","Paragraphs & message structure"],["s-tone","TONE","Tone & register"],["s-edt","EDT","Self-editing"]]}</script>
+  <!-- sheets:end -->
+  <p id="empty" hidden>No sheet or section matches that search. Try one word, such as “cache” or “tests”.</p>
 </main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  function save(key, value) { try { localStorage.setItem(key, value); } catch (e) { } }
+
+  /* theme and text size: the same keys and steps as the sheets */
+  var root = document.documentElement;
+  $('#theme').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next); save('ncs-theme', next);
+  });
+  var FS = [0.9, 1, 1.1, 1.2, 1.35], at = 1;
+  try { var saved = FS.indexOf(parseFloat(localStorage.getItem('ncs-font'))); if (saved > -1) at = saved; } catch (e) { }
+  function size(i, keep) {
+    at = Math.max(0, Math.min(FS.length - 1, i));
+    var pct = Math.round(FS[at] * 100) + '%';
+    root.style.setProperty('--fs', String(FS[at]));
+    $('#fs-val').textContent = pct; $('#fs-val').setAttribute('aria-label', 'Text size ' + pct);
+    $('#fs-dn').setAttribute('aria-disabled', String(at === 0)); $('#fs-up').setAttribute('aria-disabled', String(at === FS.length - 1));
+    if (keep) save('ncs-font', String(FS[at]));
+  }
+  size(at);
+  $('#fs-dn').addEventListener('click', function () { size(at - 1, true); });
+  $('#fs-up').addEventListener('click', function () { size(at + 1, true); });
+  $('#fs-val').addEventListener('click', function () { size(1, true); });
+
+  /* search: a sheet matches by its name and blurb, or by its sections; matching sections become links into the sheet */
+  var IDX = JSON.parse($('#idx').textContent), q = $('#q'), MAX = 4;
+  if (window.matchMedia('(max-width: 600px)').matches) q.placeholder = 'Search every sheet';
+  var rows = $$('.sheet').map(function (a) {
+    var href = a.getAttribute('href');
+    return { a: a, li: a.parentNode, href: href, name: $('b', a).textContent.toLowerCase(), text: a.textContent.toLowerCase(),
+      secs: (IDX[href] || []).map(function (s) { return { id: s[0], code: s[1], name: s[2], text: (s[1] + ' ' + s[2]).toLowerCase() }; }) };
+  });
+  function has(text, t) { return text.indexOf(t) > -1; }
+  function filter() {
+    var terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean), on = terms.length > 0, n = 0;
+    rows.forEach(function (r) {
+      var old = $('.secs', r.li); if (old) old.remove();
+      /* "postgres index": every word is in the section or the sheet's name, and at least one is in the section */
+      var secs = !on ? [] : r.secs.filter(function (s) {
+        return terms.every(function (t) { return has(s.text, t) || has(r.name, t); }) && terms.some(function (t) { return has(s.text, t); });
+      });
+      var ok = !on || secs.length > 0 || terms.every(function (t) { return has(r.text, t); });
+      r.li.hidden = !ok; if (!ok) return;
+      if (on) n++;
+      if (!secs.length) return;
+      var box = document.createElement('div'); box.className = 'secs';
+      secs.slice(0, MAX).forEach(function (s) {
+        var a = document.createElement('a'), c = document.createElement('i');
+        a.href = r.href + '#' + s.id; c.textContent = s.code; a.append(c, s.name); box.append(a);
+      });
+      if (secs.length > MAX) { var m = document.createElement('small'); m.textContent = '+' + (secs.length - MAX) + ' more'; box.append(m); }
+      r.li.append(box);
+    });
+    $$('.cat').forEach(function (c) { c.hidden = !$$('li', c).some(function (li) { return !li.hidden; }); });
+    document.body.classList.toggle('searching', on);
+    $('#hits').hidden = !on; $('#hits').textContent = n + (n === 1 ? ' sheet' : ' sheets');
+    $('#empty').hidden = !on || n > 0;
+  }
+  q.addEventListener('input', filter);
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { q.value = ''; filter(); q.blur(); }
+    if (e.key === 'Enter') { var first = rows.filter(function (r) { return !r.li.hidden; })[0]; if (q.value.trim() && first) location.href = ($('.secs a', first.li) || first.a).href; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+  });
+  filter();   /* the browser may bring back a typed search with the Back button */
+})();
+</script>
 </body>
 </html>

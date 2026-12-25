@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="generator" content="cheatsheet-kit 1.4">
+<meta name="generator" content="cheatsheet-kit 1.5">
 <title>Go Cheatsheet</title>
 <meta name="claude:search" content="The Go Cheatsheet: everyday Go 1.27 from syntax to a production web service, with a Coming from C# table. It opens with an orders service in one annotated listing, then cards on types, interfaces and generics, errors, goroutines and channels, HTTP and JSON, databases, testing and shipping. Every section opens with a picture and a glossary explains each term; a long reference page with search and light and dark themes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -104,10 +104,12 @@ svg{flex:none}
 .tbtn:hover{border-color:var(--ink-3);color:var(--ink)}
 .tbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-fill);color:var(--ink)}
 .tbtn.icon{padding:6px 8px}
+a.tbtn{text-decoration:none}
 .search{flex:1 1 240px;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:9px;padding:0 8px 0 10px;background:var(--bg);color:var(--ink-3)}
 .search:focus-within{border-color:var(--accent-fill);box-shadow:0 0 0 3px var(--accent-soft)}
 .search input{flex:1;min-width:0;border:0;background:none;outline:0;padding:8px 0;font:inherit;font-size:14px;color:var(--ink)}
 .search input::placeholder{color:var(--ink-3)}
+.search input:placeholder-shown{text-overflow:ellipsis}
 .search kbd{font-size:11px;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;color:var(--ink-3)}
 .hits{font:500 12px var(--f-mono);color:var(--ink-3);white-space:nowrap}
 .fs-ctl{display:inline-flex;flex:none}
@@ -342,6 +344,21 @@ body.searching .sec.shut .blks{display:grid}
 @media (max-width:420px){
   .top .fs-ctl .fs-v{display:none}
 }
+/* the home link: icon only once space is short. On a phone the search box takes the whole bar while it is in use */
+@media (max-width:1120px){
+  .home-btn{padding:6px 8px}
+  .home-btn .lbl{display:none}
+  .top .search{flex-basis:180px}
+}
+@media (max-width:345px){ .top{gap:4px} }
+@media (max-width:430px){ .top .search input::placeholder{font-size:13px} }
+.top .search input:placeholder-shown::-webkit-search-cancel-button{display:none}
+@media (max-width:380px){ .top .search:not(:focus-within) input::placeholder{color:transparent} }
+@media (max-width:560px){
+  .top .search{gap:6px;padding:0 4px 0 8px}
+  .top:has(.search:focus-within) > :not(.search):not(.menu-btn):not(.home-btn),
+  .top:has(.search input:not(:placeholder-shown)) > :not(.search):not(.menu-btn):not(.home-btn){display:none}
+}
 
 @media (max-width:1259px){
   .gb{grid-template-columns:minmax(0,1fr)}
@@ -362,6 +379,7 @@ body.searching .sec.shut .blks{display:grid}
   .tbl tr:last-child{border-bottom:0}
   .tbl td{border:0;padding:1px 0;min-width:0}
   .tbl td:first-child{margin-bottom:2px}
+  .tbl td:empty{display:none}
   .tbl td:not(:first-child)::before{content:attr(data-l) " ";font:600 calc(10px*var(--fs,1))/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);margin-right:4px}
   .tbl tbody tr:hover td{background:none}
 }
@@ -551,7 +569,10 @@ body.searching .short,body.searching .jump{display:none}
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="top">
     <div class="top" role="toolbar" aria-label="Page controls">
-      <button class="tbtn menu-btn" id="menu-btn" type="button" aria-controls="side" aria-expanded="false">
+      <a class="tbtn home-btn" id="home-btn" href="index.html" title="All cheatsheets" aria-label="Home: all cheatsheets">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 7.7 8 2.4l6.2 5.3M3.7 6.4v7h8.6v-7M6.5 13.4V9.7h3v3.7" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Home</span>
+      </a>
+      <button class="tbtn menu-btn" id="menu-btn" type="button" aria-controls="side" aria-expanded="false" title="Contents">
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="lbl">Contents</span>
       </button>
       <label class="search" for="ncs-q">
@@ -563,7 +584,7 @@ body.searching .short,body.searching .jump{display:none}
       <button class="tbtn" id="wrap-btn" type="button" aria-pressed="false" title="Wrap long code lines">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 3.5h11M1.5 7h8.5a2 2 0 0 1 0 4H7m0 0 1.6-1.6M7 11l1.6 1.6M1.5 10.5h3" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Wrap</span>
       </button>
-      <button class="tbtn" id="collapse-all" type="button" aria-pressed="false">
+      <button class="tbtn" id="collapse-all" type="button" aria-pressed="false" title="Collapse or open every section">
         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl" id="collapse-lbl">Collapse all</span>
       </button>
       <div class="fs-ctl" role="group" aria-label="Text size">
@@ -4197,13 +4218,15 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var COPY = {};
 
-  /* inline markup: `code`, **bold**, *italic* — never inside code spans */
+  /* inline markup: `code`, **bold**, *italic*. Bold may hold code spans; nothing is read inside a code span */
   function inl(s) {
-    return String(s == null ? '' : s).split('`').map(function (part, i) {
-      if (i % 2) return '<code>' + esc(part) + '</code>';
-      return esc(part).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-        .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, '$1<i>$2</i>');
-    }).join('');
+    var codes = [];
+    return esc(String(s == null ? '' : s).split('`').map(function (part, i) {
+      if (i % 2) { codes.push('<code>' + esc(part) + '</code>'); return '\u0001'; }
+      return part;
+    }).join('')).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/(^|[\s(\u0001])\*([^*\s\u0001][^*\u0001]*?)\*(?=[\s).,;:!?\u0001]|$)/g, '$1<i>$2</i>')
+      .replace(/\u0001/g, function () { return codes.shift(); });
   }
   function plain(s) { return String(s || '').replace(/`/g, '').replace(/\*\*/g, ''); }
 
@@ -4639,7 +4662,8 @@ window.NCS_WIDGETS = window.NCS_WIDGETS || {};
 
   /* ---- search ---- */
   var q = $('#ncs-q'), hits = $('#hits'), timer;
-  q.placeholder = SEARCH.placeholder && !(window.matchMedia && window.matchMedia('(max-width: 760px)').matches) ? SEARCH.placeholder : 'Search the cheatsheet';
+  var narrow = function (px) { return !!(window.matchMedia && window.matchMedia('(max-width: ' + px + 'px)').matches); };
+  q.placeholder = narrow(560) ? 'Search' : SEARCH.placeholder && !narrow(760) ? SEARCH.placeholder : 'Search the cheatsheet';
   var blocks = $$('.blks > [data-id]'), TEXT = {};
   function btext(b) {
     var parts = [b.sec.code, b.sec.name, b.t, b.v, b.code, b.bad, b.good, b.note, b.badNote, b.goodNote, b.cap, b.capB, b.capF, b.text, b.kw, b.call && b.call.text];

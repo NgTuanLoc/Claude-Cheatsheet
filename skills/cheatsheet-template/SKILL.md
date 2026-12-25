@@ -176,16 +176,19 @@ site and its README never fall behind the artifacts.
    the artifact is published but the repo is not, and stop.
 2. Follow the repo's own procedure for this one sheet: `.claude/skills/sync-cheatsheets/SKILL.md`, which loads as
    the `sync-cheatsheets` skill once the repo is registered. It rewrites claude.ai links, updates `manifest.json`,
-   adds the `index.html` card and README row for a new sheet, runs the link check, commits and pushes to `main`,
-   which redeploys the site. For a sheet you just built:
+   adds a README row for a new sheet, rebuilds the homepage with `home.py`, runs the link check, commits and pushes
+   to `main`, which redeploys the site. For a sheet you just built:
    - Relink your local build: it is exactly what you published, without the wrapper line an Artifact `read` adds.
    - The manifest `version` is the version id in your publish result. A new sheet's row needs both ids: the short
      one from its URL and the long one in the header of an Artifact `read` of that URL.
-   - If the sheet's scope or versions changed, update its README row and `index.html` card to match its new lede.
+   - The homepage sorts the sheets by topic. A new sheet's row also needs a `category` from the list at the top of
+     `manifest.json`, a `short` name and a `blurb` of at most 100 characters. If no category fits, add one and tell Loc.
+   - If the sheet's scope or versions changed, update its README row and its `blurb` to match its new lede.
    - If the link check flags pages you did not touch, leave them alone and mention them to Loc.
 3. In the same commit, if you changed the kit, copy your `kit/` over the repo's. If the repo's
    `skills/cheatsheet-template/SKILL.md` differs from this skill's own `SKILL.md` (in the base directory shown when
-   the skill loaded), copy this file over it.
+   the skill loaded), compare them first: the repo's copy is the newer one when Loc has not saved a proposed change yet.
+   Keep the newer text in the repo, and propose it to him again if this skill is behind.
 4. Check that the `Deploy to GitHub Pages` run for your commit succeeds
    (`gh api 'repos/NgTuanLoc/claude-cheatsheet/actions/runs?per_page=3'`).
 
@@ -206,6 +209,10 @@ next. He prefers short, direct answers with concrete evidence over long explanat
   holds a label an `em` width. `shot.py` fails on sideways scrolling, a card wider than its column or a label wider
   than its box at 135%. The pages not built from the kit (System Design Interview, Failure Modes & Fixes, the older
   System Design page) carry their own copy of the control: change them by hand to match.
+- **A page without a way back.** Loc wants to reach the homepage from every page (25 Dec 2026). Since kit 1.5 the
+  toolbar starts with a Home button, so there is nothing to do per sheet; the three pages above have their own copy of
+  it. If a sheet adds its own control to the toolbar, make sure the bar still fits on one row at tablet and phone
+  widths: `shot.py` fails when it doesn't, and labels can give way to icons in `sheet.css` (as on Auth Workflows).
 - **Wanting a feature the kit lacks.** A custom widget goes in the sheet (`80-widgets.js`, `sheet.css`; see
   KIT.md). Change the kit itself only when every sheet should get the change, and follow "Changing the kit" in
   KIT.md, because it affects all published sheets.

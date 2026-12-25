@@ -3,7 +3,9 @@
 One cheatsheet = the kit's engine (`kit/src`, never edited per sheet) + one **sheet** folder you write.
 `kit/starter/` is a small complete sheet that uses every feature except top groups and lead cards. Copy it and replace the content.
 
-Kit version 1.4: a section's first card can be marked `lead: true` to sit above the section's text.
+Kit version 1.5: the toolbar starts with a **Home** button that opens the library's homepage, on every page. Bold text
+may hold code spans.
+Kit 1.4 added the lead card: a section's first card can be marked `lead: true` to sit above the section's text.
 Kit 1.3 added a text-size control to the toolbar (A− / A+, 90% to 135%), remembered per browser.
 Kit 1.2 added a group that sits at the top of the page (`top: true`), right under the hero.
 Kit 1.1 added the annotated file at the top of the page (`prog` without `group`).
@@ -31,6 +33,11 @@ python3 kit/split.py page.html sheet           # recover a sheet's sources from 
 ```
 
 `build.py` needs `node`; `shot.py` needs Python `playwright` with Chromium.
+
+The Home button's address is `HOME` in `build.py`, the same for every sheet. It opens in a new tab, because a page inside
+claude.ai can't leave its frame. The GitHub copy points at `index.html` instead: the repo's `relink.py` rewrites it, and
+finds it by `class="tbtn home-btn"`, so keep that markup. On narrow screens the button shows only its icon, and on a phone
+the search box takes the whole bar while it is in use. `shot.py` fails when the button is missing or the bar wraps.
 
 ## Meta
 
@@ -111,7 +118,8 @@ a lone backslash (write `\\n`, `\\d`) and `${` (split it: `'$' + '{x}'`, or rewo
 
 ## Inline markup
 
-Titles, notes, captions, table cells, callouts: `` `code` ``, `**bold**`, `*italic*`. Everything else is escaped.
+Titles, notes, captions, table cells, callouts: `` `code` ``, `**bold**`, `*italic*`. Bold may hold code (since 1.5); italic
+may not. A code span can't hold a backtick. Everything else is escaped.
 Meta `lede`, `map` and `foot` also take `[label](https://…)`.
 
 ## Diagrams

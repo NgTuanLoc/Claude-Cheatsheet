@@ -63,6 +63,10 @@ LIGHT_IN_DARK_JS = r'''
 WIDE_JS = '''() => [...document.querySelectorAll('.blk, .call, .gcard')].filter(e => e.getClientRects().length && e.scrollWidth > e.clientWidth + 2 && !e.querySelector('.src, .tbl-wrap, .dg-scroll, .pmap, .wdg-code')).map(e => e.id || e.className).slice(0, 10)'''
 # the reader's text size: body text and code, as rendered
 FSZ_JS = "() => [document.querySelector('.sec-blurb') || document.body, document.querySelector('.blks .src') || document.body].map(e => parseFloat(getComputedStyle(e).fontSize))"
+# the way back to the library: the first button of the toolbar, on every width, with the bar on one row
+HOME_JS = '''() => { const h = document.querySelector('.top .home-btn'), t = document.querySelector('.top').getBoundingClientRect(); if (!h) return { ok: false, why: 'no .home-btn' };
+  const r = h.getBoundingClientRect(), href = h.getAttribute('href') || '';
+  return { ok: r.width > 24 && r.left >= 0 && r.right <= innerWidth && t.height < 80 && /^(https:\\/\\/|index\\.html$)/.test(href), href: href, width: Math.round(r.width), bar: Math.round(t.height) }; }'''
 FLIP_JS = "s => document.querySelectorAll('.blk[data-state]').forEach(c => c.setAttribute('data-state', s))"
 
 def listen(pg, errs):
@@ -88,6 +92,8 @@ def run():
                 if missing: problems.append((where, 'links to something that does not exist', sorted(set(missing))[:10]))
                 ov = pg.evaluate('() => [document.documentElement.scrollWidth, window.innerWidth]')
                 if ov[0] > ov[1] + 1: problems.append((where, 'the page scrolls sideways', ov))
+                home = pg.evaluate(HOME_JS)
+                if not home['ok']: problems.append((where, 'the Home button is missing, hidden or has no link, or the toolbar takes two rows', home))
                 if scheme == 'dark':
                     lit = pg.evaluate(LIGHT_IN_DARK_JS); pg.evaluate(FLIP_JS, 'f')
                     lit = sorted(set(lit + pg.evaluate(LIGHT_IN_DARK_JS))); pg.evaluate(FLIP_JS, 'b')
@@ -223,6 +229,9 @@ def run():
         if ov[0] > ov[1] + 1 or pg.evaluate("() => document.body.classList.contains('nav-open')"): problems.append(('phone', 'the menu left the page scrolled sideways or open', ov))
         bar = pg.evaluate("() => { const t = document.querySelector('.top'); return [t.scrollWidth, t.clientWidth]; }")
         if bar[0] > bar[1] + 1: problems.append(('phone', 'the toolbar does not fit the screen', bar))
+        pg.focus('#ncs-q'); box = pg.evaluate("() => Math.round(document.getElementById('ncs-q').getBoundingClientRect().width)")
+        if box < 160: problems.append(('phone', f'the search box is only {box}px wide while it is in use'))
+        pg.evaluate("() => document.activeElement.blur()")
         for _ in range(6):
             if pg.get_attribute('#fs-up', 'aria-disabled') == 'true': break
             pg.click('#fs-up')
